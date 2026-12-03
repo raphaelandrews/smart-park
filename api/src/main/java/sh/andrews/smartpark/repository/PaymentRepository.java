@@ -20,6 +20,8 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
 
   Optional<Payment> findByTicketId(Long ticketId);
 
+  Optional<Payment> findByTicketIdAndActiveTrue(Long ticketId);
+
   Optional<Payment> findByIdAndActiveTrue(Long id);
 
   Optional<Payment> findByIdAndActiveTrueAndTicketVehicleOwnerId(Long id, Long ownerId);

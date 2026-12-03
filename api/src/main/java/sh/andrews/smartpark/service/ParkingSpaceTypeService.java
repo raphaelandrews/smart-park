@@ -47,8 +47,7 @@ public class ParkingSpaceTypeService {
   public ParkingSpaceTypeResponseDTO update(Long id, ParkingSpaceTypeUpdateRequestDTO request) {
     ParkingSpaceType type = findActiveEntity(id);
 
-    if (!type.getName().equals(request.getName())
-        && parkingSpaceTypeRepository.existsByName(request.getName())) {
+    if (parkingSpaceTypeRepository.existsByNameAndIdNot(request.getName(), id)) {
       throw new DuplicateResourceException("tipo de vaga", "nome", request.getName());
     }
 

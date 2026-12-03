@@ -7,8 +7,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -56,6 +58,29 @@ public class GlobalExceptionHandler {
       BusinessRuleException ex,
       HttpServletRequest request) {
     return response(HttpStatus.UNPROCESSABLE_ENTITY, "Regra de negócio", ex.getMessage(), request);
+  }
+
+  @ExceptionHandler(InvalidRequestException.class)
+  public ResponseEntity<StandardError> invalidRequest(
+      InvalidRequestException ex,
+      HttpServletRequest request) {
+    return response(HttpStatus.BAD_REQUEST, "Requisição inválida", ex.getMessage(), request);
+  }
+
+  @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+  public ResponseEntity<StandardError> typeMismatch(
+      MethodArgumentTypeMismatchException ex,
+      HttpServletRequest request) {
+    return response(HttpStatus.BAD_REQUEST, "Parâmetro inválido",
+        "O parâmetro '" + ex.getName() + "' possui um valor inválido.", request);
+  }
+
+  @ExceptionHandler(MissingServletRequestParameterException.class)
+  public ResponseEntity<StandardError> missingParameter(
+      MissingServletRequestParameterException ex,
+      HttpServletRequest request) {
+    return response(HttpStatus.BAD_REQUEST, "Parâmetro obrigatório",
+        "O parâmetro '" + ex.getParameterName() + "' é obrigatório.", request);
   }
 
   @ExceptionHandler(MethodArgumentNotValidException.class)

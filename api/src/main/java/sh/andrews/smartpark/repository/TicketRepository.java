@@ -18,6 +18,8 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
 
   Optional<Ticket> findByQrCodeToken(UUID qrCodeToken);
 
+  Optional<Ticket> findByQrCodeTokenAndActiveTrue(UUID qrCodeToken);
+
   Optional<Ticket> findByIdAndActiveTrue(Long id);
 
   Optional<Ticket> findByIdAndActiveTrueAndVehicleOwnerId(Long id, Long ownerId);

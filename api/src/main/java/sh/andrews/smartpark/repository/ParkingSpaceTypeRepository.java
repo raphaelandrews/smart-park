@@ -15,6 +15,8 @@ public interface ParkingSpaceTypeRepository extends JpaRepository<ParkingSpaceTy
 
   boolean existsByName(String name);
 
+  boolean existsByNameAndIdNot(String name, Long id);
+
   Optional<ParkingSpaceType> findByName(String name);
 
   Optional<ParkingSpaceType> findByIdAndActiveTrue(Long id);
@@ -22,6 +24,9 @@ public interface ParkingSpaceTypeRepository extends JpaRepository<ParkingSpaceTy
   List<ParkingSpaceType> findByActiveTrueOrderByNameAsc();
 
   List<ParkingSpaceType> findByRequiresCredentialAndActiveTrue(Boolean requiresCredential);
+
+  Page<ParkingSpaceType> findByActiveTrueAndRequiresCredential(Boolean requiresCredential,
+      Pageable pageable);
 
   List<ParkingSpaceType> findByNameContainingIgnoreCase(String fragment);
 

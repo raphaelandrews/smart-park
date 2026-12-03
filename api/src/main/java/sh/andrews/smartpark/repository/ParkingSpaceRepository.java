@@ -43,4 +43,6 @@ public interface ParkingSpaceRepository extends JpaRepository<ParkingSpace, Long
   List<ParkingSpace> findAvailable();
 
   Page<ParkingSpace> findByActiveTrue(Pageable pageable);
+
+  Page<ParkingSpace> findByActiveTrueAndType_Id(Long typeId, Pageable pageable);
 }

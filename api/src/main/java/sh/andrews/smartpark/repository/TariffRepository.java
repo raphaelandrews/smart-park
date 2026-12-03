@@ -1,5 +1,6 @@
 package sh.andrews.smartpark.repository;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -37,4 +38,10 @@ public interface TariffRepository extends JpaRepository<Tariff, Long> {
   List<Tariff> findByDescriptionContainingIgnoreCase(String fragment);
 
   Page<Tariff> findByActiveTrue(Pageable pageable);
+
+  Page<Tariff> findByActiveTrueAndFirstHourRateBetween(BigDecimal minimum, BigDecimal maximum,
+      Pageable pageable);
+
+  Page<Tariff> findByActiveTrueAndToleranceMinutesBetween(Short minimum, Short maximum,
+      Pageable pageable);
 }
