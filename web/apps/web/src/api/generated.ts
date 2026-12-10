@@ -5,7 +5,10 @@
  * Parking management API.
  * OpenAPI spec version: 0.0.1
  */
-import { useMutation, useQuery } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQuery
+} from '@tanstack/react-query';
 import type {
   DataTag,
   DefinedInitialDataOptions,
@@ -18,42 +21,42 @@ import type {
   UseMutationOptions,
   UseMutationResult,
   UseQueryOptions,
-  UseQueryResult,
-} from "@tanstack/react-query";
+  UseQueryResult
+} from '@tanstack/react-query';
 
-import { customFetch } from "./fetcher";
-export type VehicleUpdateRequestDTOVehicleType =
-  (typeof VehicleUpdateRequestDTOVehicleType)[keyof typeof VehicleUpdateRequestDTOVehicleType];
+import { customFetch } from './fetcher';
+export type VehicleUpdateRequestDTOVehicleType = typeof VehicleUpdateRequestDTOVehicleType[keyof typeof VehicleUpdateRequestDTOVehicleType];
+
 
 export const VehicleUpdateRequestDTOVehicleType = {
-  CAR: "CAR",
-  MOTORCYCLE: "MOTORCYCLE",
-  TRUCK: "TRUCK",
-  BUS: "BUS",
+  CAR: 'CAR',
+  MOTORCYCLE: 'MOTORCYCLE',
+  TRUCK: 'TRUCK',
+  BUS: 'BUS',
 } as const;
 
 export interface VehicleUpdateRequestDTO {
   /**
-   * @minLength 0
-   * @maxLength 100
-   */
+     * @minLength 0
+     * @maxLength 100
+     */
   model: string;
   /**
-   * @minLength 0
-   * @maxLength 50
-   */
+     * @minLength 0
+     * @maxLength 50
+     */
   color: string;
   vehicleType: VehicleUpdateRequestDTOVehicleType;
 }
 
-export type VehicleResponseDTOVehicleType =
-  (typeof VehicleResponseDTOVehicleType)[keyof typeof VehicleResponseDTOVehicleType];
+export type VehicleResponseDTOVehicleType = typeof VehicleResponseDTOVehicleType[keyof typeof VehicleResponseDTOVehicleType];
+
 
 export const VehicleResponseDTOVehicleType = {
-  CAR: "CAR",
-  MOTORCYCLE: "MOTORCYCLE",
-  TRUCK: "TRUCK",
-  BUS: "BUS",
+  CAR: 'CAR',
+  MOTORCYCLE: 'MOTORCYCLE',
+  TRUCK: 'TRUCK',
+  BUS: 'BUS',
 } as const;
 
 export interface VehicleResponseDTO {
@@ -67,21 +70,63 @@ export interface VehicleResponseDTO {
   updatedAt?: string;
 }
 
-export type TariffUpdateRequestDTOVehicleType =
-  (typeof TariffUpdateRequestDTOVehicleType)[keyof typeof TariffUpdateRequestDTOVehicleType];
+export interface TicketRequestDTO {
+  /** @exclusiveMinimum 0 */
+  vehicleId: number;
+  /** @exclusiveMinimum 0 */
+  parkingSpaceId?: number;
+  entryTime?: string;
+  exitTime?: string;
+  active?: boolean;
+}
+
+export interface TicketResponseDTO {
+  id?: number;
+  qrCodeToken?: string;
+  vehicleId?: number;
+  licensePlate?: string;
+  parkingSpaceId?: number;
+  parkingSpaceCode?: string;
+  tariffId?: number;
+  tariffDescription?: string;
+  entryTime?: string;
+  exitTime?: string;
+  active?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface PaymentRequestDTO {
+  /** @exclusiveMinimum 0 */
+  ticketId: number;
+  paymentDateTime?: string;
+}
+
+export interface PaymentResponseDTO {
+  id?: number;
+  ticketId?: number;
+  amount?: number;
+  paymentDateTime?: string;
+  active?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export type TariffUpdateRequestDTOVehicleType = typeof TariffUpdateRequestDTOVehicleType[keyof typeof TariffUpdateRequestDTOVehicleType];
+
 
 export const TariffUpdateRequestDTOVehicleType = {
-  CAR: "CAR",
-  MOTORCYCLE: "MOTORCYCLE",
-  TRUCK: "TRUCK",
-  BUS: "BUS",
+  CAR: 'CAR',
+  MOTORCYCLE: 'MOTORCYCLE',
+  TRUCK: 'TRUCK',
+  BUS: 'BUS',
 } as const;
 
 export interface TariffUpdateRequestDTO {
   /**
-   * @minLength 0
-   * @maxLength 255
-   */
+     * @minLength 0
+     * @maxLength 255
+     */
   description: string;
   /** @minimum 0 */
   firstHourRate: number;
@@ -92,14 +137,14 @@ export interface TariffUpdateRequestDTO {
   vehicleType?: TariffUpdateRequestDTOVehicleType;
 }
 
-export type TariffResponseDTOVehicleType =
-  (typeof TariffResponseDTOVehicleType)[keyof typeof TariffResponseDTOVehicleType];
+export type TariffResponseDTOVehicleType = typeof TariffResponseDTOVehicleType[keyof typeof TariffResponseDTOVehicleType];
+
 
 export const TariffResponseDTOVehicleType = {
-  CAR: "CAR",
-  MOTORCYCLE: "MOTORCYCLE",
-  TRUCK: "TRUCK",
-  BUS: "BUS",
+  CAR: 'CAR',
+  MOTORCYCLE: 'MOTORCYCLE',
+  TRUCK: 'TRUCK',
+  BUS: 'BUS',
 } as const;
 
 export interface TariffResponseDTO {
@@ -119,9 +164,9 @@ export interface ParkingSpaceUpdateRequestDTO {
   parkingSpaceTypeId: number;
   blocked: boolean;
   /**
-   * @minLength 0
-   * @maxLength 255
-   */
+     * @minLength 0
+     * @maxLength 255
+     */
   blockingReason?: string;
 }
 
@@ -139,14 +184,14 @@ export interface ParkingSpaceResponseDTO {
 
 export interface ParkingSpaceTypeUpdateRequestDTO {
   /**
-   * @minLength 0
-   * @maxLength 100
-   */
+     * @minLength 0
+     * @maxLength 100
+     */
   name: string;
   /**
-   * @minLength 0
-   * @maxLength 255
-   */
+     * @minLength 0
+     * @maxLength 255
+     */
   description?: string;
   requiresCredential: boolean;
 }
@@ -161,73 +206,50 @@ export interface ParkingSpaceTypeResponseDTO {
   updatedAt?: string;
 }
 
-export type VehicleRequestDTOVehicleType =
-  (typeof VehicleRequestDTOVehicleType)[keyof typeof VehicleRequestDTOVehicleType];
+export type VehicleRequestDTOVehicleType = typeof VehicleRequestDTOVehicleType[keyof typeof VehicleRequestDTOVehicleType];
+
 
 export const VehicleRequestDTOVehicleType = {
-  CAR: "CAR",
-  MOTORCYCLE: "MOTORCYCLE",
-  TRUCK: "TRUCK",
-  BUS: "BUS",
+  CAR: 'CAR',
+  MOTORCYCLE: 'MOTORCYCLE',
+  TRUCK: 'TRUCK',
+  BUS: 'BUS',
 } as const;
 
 export interface VehicleRequestDTO {
   /**
-   * @minLength 1
-   * @pattern [A-Z]{3}[0-9][A-Z0-9][0-9]{2}
-   */
+     * @minLength 1
+     * @pattern [A-Z]{3}[0-9][A-Z0-9][0-9]{2}
+     */
   licensePlate: string;
   /**
-   * @minLength 0
-   * @maxLength 100
-   */
+     * @minLength 0
+     * @maxLength 100
+     */
   model: string;
   /**
-   * @minLength 0
-   * @maxLength 50
-   */
+     * @minLength 0
+     * @maxLength 50
+     */
   color: string;
   vehicleType: VehicleRequestDTOVehicleType;
 }
 
-export interface TicketRequestDTO {
-  /** @exclusiveMinimum 0 */
-  vehicleId: number;
-  /** @exclusiveMinimum 0 */
-  parkingSpaceId: number;
-}
+export type TariffRequestDTOVehicleType = typeof TariffRequestDTOVehicleType[keyof typeof TariffRequestDTOVehicleType];
 
-export interface TicketResponseDTO {
-  id?: number;
-  qrCodeToken?: string;
-  vehicleId?: number;
-  licensePlate?: string;
-  parkingSpaceId?: number;
-  parkingSpaceCode?: string;
-  tariffId?: number;
-  tariffDescription?: string;
-  entryTime?: string;
-  exitTime?: string;
-  active?: boolean;
-  createdAt?: string;
-  updatedAt?: string;
-}
-
-export type TariffRequestDTOVehicleType =
-  (typeof TariffRequestDTOVehicleType)[keyof typeof TariffRequestDTOVehicleType];
 
 export const TariffRequestDTOVehicleType = {
-  CAR: "CAR",
-  MOTORCYCLE: "MOTORCYCLE",
-  TRUCK: "TRUCK",
-  BUS: "BUS",
+  CAR: 'CAR',
+  MOTORCYCLE: 'MOTORCYCLE',
+  TRUCK: 'TRUCK',
+  BUS: 'BUS',
 } as const;
 
 export interface TariffRequestDTO {
   /**
-   * @minLength 0
-   * @maxLength 255
-   */
+     * @minLength 0
+     * @maxLength 255
+     */
   description: string;
   /** @minimum 0 */
   firstHourRate: number;
@@ -238,74 +260,60 @@ export interface TariffRequestDTO {
   vehicleType?: TariffRequestDTOVehicleType;
 }
 
-export interface PaymentRequestDTO {
-  /** @exclusiveMinimum 0 */
-  ticketId: number;
-}
-
-export interface PaymentResponseDTO {
-  id?: number;
-  ticketId?: number;
-  amount?: number;
-  paymentDateTime?: string;
-  active?: boolean;
-  createdAt?: string;
-  updatedAt?: string;
-}
-
 export interface ParkingSpaceRequestDTO {
   /**
-   * @minLength 0
-   * @maxLength 20
-   */
+     * @minLength 0
+     * @maxLength 20
+     */
   code: string;
   /** @exclusiveMinimum 0 */
   parkingSpaceTypeId: number;
   blocked?: boolean;
   /**
-   * @minLength 0
-   * @maxLength 255
-   */
+     * @minLength 0
+     * @maxLength 255
+     */
   blockingReason?: string;
 }
 
 export interface ParkingSpaceTypeRequestDTO {
   /**
-   * @minLength 0
-   * @maxLength 100
-   */
+     * @minLength 0
+     * @maxLength 100
+     */
   name: string;
   /**
-   * @minLength 0
-   * @maxLength 255
-   */
+     * @minLength 0
+     * @maxLength 255
+     */
   description?: string;
   requiresCredential: boolean;
 }
 
 export interface RegisterRequestDTO {
   /**
-   * @minLength 0
-   * @maxLength 100
-   */
+     * @minLength 0
+     * @maxLength 100
+     */
   name: string;
   /**
-   * @minLength 0
-   * @maxLength 255
-   */
+     * @minLength 0
+     * @maxLength 255
+     */
   email: string;
   /**
-   * @minLength 8
-   * @maxLength 72
-   */
+     * @minLength 8
+     * @maxLength 72
+     */
   password: string;
 }
 
-export type UserResponseDTORole = (typeof UserResponseDTORole)[keyof typeof UserResponseDTORole];
+export type UserResponseDTORole = typeof UserResponseDTORole[keyof typeof UserResponseDTORole];
+
 
 export const UserResponseDTORole = {
-  USER: "USER",
-  ADMIN: "ADMIN",
+  USER: 'USER',
+  ADMIN: 'ADMIN',
 } as const;
 
 export interface UserResponseDTO {
@@ -337,6 +345,15 @@ export interface GoogleLoginRequestDTO {
   idToken: string;
 }
 
+export interface TicketParkingSpaceRequestDTO {
+  parkingSpaceId?: number;
+}
+
+export interface ParkingSpaceBlockRequestDTO {
+  blocked?: boolean;
+  blockingReason?: string;
+}
+
 export interface SortObject {
   empty?: boolean;
   sorted?: boolean;
@@ -366,6 +383,35 @@ export interface PageVehicleResponseDTO {
   empty?: boolean;
 }
 
+export type VehicleTypeTotalResponseDTOVehicleType = typeof VehicleTypeTotalResponseDTOVehicleType[keyof typeof VehicleTypeTotalResponseDTOVehicleType];
+
+
+export const VehicleTypeTotalResponseDTOVehicleType = {
+  CAR: 'CAR',
+  MOTORCYCLE: 'MOTORCYCLE',
+  TRUCK: 'TRUCK',
+  BUS: 'BUS',
+} as const;
+
+export interface VehicleTypeTotalResponseDTO {
+  vehicleType?: VehicleTypeTotalResponseDTOVehicleType;
+  total?: number;
+}
+
+export interface PagePaymentResponseDTO {
+  totalPages?: number;
+  totalElements?: number;
+  size?: number;
+  content?: PaymentResponseDTO[];
+  number?: number;
+  sort?: SortObject;
+  pageable?: PageableObject;
+  numberOfElements?: number;
+  first?: boolean;
+  last?: boolean;
+  empty?: boolean;
+}
+
 export interface PageTicketResponseDTO {
   totalPages?: number;
   totalElements?: number;
@@ -378,18 +424,6 @@ export interface PageTicketResponseDTO {
   first?: boolean;
   last?: boolean;
   empty?: boolean;
-}
-
-export interface TicketQuoteResponseDTO {
-  ticketId?: number;
-  amount?: number;
-  durationMinutes?: number;
-  billableMinutes?: number;
-  chargedHours?: number;
-  toleranceMinutes?: number;
-  firstHourRate?: number;
-  additionalHourRate?: number;
-  open?: boolean;
 }
 
 export interface PageTariffResponseDTO {
@@ -406,11 +440,11 @@ export interface PageTariffResponseDTO {
   empty?: boolean;
 }
 
-export interface PagePaymentResponseDTO {
+export interface PageParkingSpaceTypeResponseDTO {
   totalPages?: number;
   totalElements?: number;
   size?: number;
-  content?: PaymentResponseDTO[];
+  content?: ParkingSpaceTypeResponseDTO[];
   number?: number;
   sort?: SortObject;
   pageable?: PageableObject;
@@ -434,18 +468,16 @@ export interface PageParkingSpaceResponseDTO {
   empty?: boolean;
 }
 
-export interface PageParkingSpaceTypeResponseDTO {
-  totalPages?: number;
-  totalElements?: number;
-  size?: number;
-  content?: ParkingSpaceTypeResponseDTO[];
-  number?: number;
-  sort?: SortObject;
-  pageable?: PageableObject;
-  numberOfElements?: number;
-  first?: boolean;
-  last?: boolean;
-  empty?: boolean;
+export interface TicketQuoteResponseDTO {
+  ticketId?: number;
+  amount?: number;
+  durationMinutes?: number;
+  billableMinutes?: number;
+  chargedHours?: number;
+  toleranceMinutes?: number;
+  firstHourRate?: number;
+  additionalHourRate?: number;
+  open?: boolean;
 }
 
 export type ListVehiclesParams = {
@@ -538,24 +570,138 @@ export type ListParkingSpaceTypesParams = {
   sort?: string[];
 };
 
+export type FindPaymentsByPeriodParams = {
+  start: string;
+  end: string;
+  /**
+   * Zero-based page index (0..N)
+   * @minimum 0
+   */
+  page?: number;
+  /**
+   * The size of the page to be returned
+   * @minimum 1
+   */
+  size?: number;
+  /** Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+  sort?: string[];
+};
+
+export type FindTicketsByEntryPeriodParams = {
+  start: string;
+  end: string;
+  /**
+   * Zero-based page index (0..N)
+   * @minimum 0
+   */
+  page?: number;
+  /**
+   * The size of the page to be returned
+   * @minimum 1
+   */
+  size?: number;
+  /** Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+  sort?: string[];
+};
+
+export type FindTariffsByToleranceParams = {
+  minMinutes: number;
+  maxMinutes: number;
+  /**
+   * Zero-based page index (0..N)
+   * @minimum 0
+   */
+  page?: number;
+  /**
+   * The size of the page to be returned
+   * @minimum 1
+   */
+  size?: number;
+  /** Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+  sort?: string[];
+};
+
+export type FindVehiclesByModelParams = {
+  model: string;
+  /**
+   * Zero-based page index (0..N)
+   * @minimum 0
+   */
+  page?: number;
+  /**
+   * The size of the page to be returned
+   * @minimum 1
+   */
+  size?: number;
+  /** Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+  sort?: string[];
+};
+
+export type FindParkingSpaceTypesByCredentialParams = {
+  requiresCredential: string;
+  /**
+   * Zero-based page index (0..N)
+   * @minimum 0
+   */
+  page?: number;
+  /**
+   * The size of the page to be returned
+   * @minimum 1
+   */
+  size?: number;
+  /** Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+  sort?: string[];
+};
+
+export type FindTariffsByPriceRangeParams = {
+  minimum: number;
+  maximum: number;
+  /**
+   * Zero-based page index (0..N)
+   * @minimum 0
+   */
+  page?: number;
+  /**
+   * The size of the page to be returned
+   * @minimum 1
+   */
+  size?: number;
+  /** Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+  sort?: string[];
+};
+
+export type FindParkingSpacesByTypeParams = {
+  /**
+   * Zero-based page index (0..N)
+   * @minimum 0
+   */
+  page?: number;
+  /**
+   * The size of the page to be returned
+   * @minimum 1
+   */
+  size?: number;
+  /** Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+  sort?: string[];
+};
+
+export type FindVehicleByLicensePlateParams = {
+  licensePlate: string;
+};
+
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
-const getHeaders = (
-  ...sources: (RequestInit["headers"] | Record<string, string | undefined>)[]
-) => {
+
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | undefined>)[]) => {
   const seen = new Set<string>();
   const layers: [string, string | readonly string[]][][] = [];
   for (const source of sources.reverse()) {
     if (!source) continue;
-    const entries =
-      source instanceof Headers
-        ? source.entries()
-        : Symbol.iterator in source
-          ? Array.from(
-              source as Iterable<Iterable<string>>,
-              (entry) => Array.from(entry) as [string, string],
-            )
-          : Object.entries<string | readonly string[] | undefined>(source);
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | readonly string[] | undefined>(source);
     const layer: [string, string | readonly string[]][] = [];
     for (const [name, value] of entries) {
       if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, value]);
@@ -563,18 +709,16 @@ const getHeaders = (
     for (const [name] of layer) seen.add(name.toLowerCase());
     layers.push(layer);
   }
-  return Object.fromEntries(layers.reverse().flat()) as Extract<
-    RequestInit["headers"],
-    Record<string, unknown>
-  >;
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
+
 
 const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
   const result = { queryKey } as T & { queryKey: K };
   for (const key of Object.keys(query)) {
     // The explicit queryKey always wins, matching the previous
     // `{ ...query, queryKey }` spread where it was set last.
-    if (key === "queryKey") continue;
+    if (key === 'queryKey') continue;
     Object.defineProperty(result, key, {
       enumerable: true,
       configurable: true,
@@ -585,1303 +729,1401 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
 };
 
 export type getVehicleResponse200 = {
-  data: VehicleResponseDTO;
-  status: 200;
-};
+  data: VehicleResponseDTO
+  status: 200
+}
 
-export type getVehicleResponseSuccess = getVehicleResponse200 & {
+export type getVehicleResponseSuccess = (getVehicleResponse200) & {
   headers: Headers;
 };
+;
 
-export type getVehicleResponse = getVehicleResponseSuccess;
+export type getVehicleResponse = (getVehicleResponseSuccess)
 
-export const getGetVehicleUrl = (id: number) => {
-  return `/vehicle/${id}`;
-};
+export const getGetVehicleUrl = (id: number,) => {
+
+
+
+
+  return `/vehicle/${id}`
+}
 
 /**
  * @summary Find a vehicle by ID
  */
-export const getVehicle = async (
-  id: number,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getVehicleResponse> => {
-  return customFetch<getVehicleResponse>(getGetVehicleUrl(id), {
+export const getVehicle = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<getVehicleResponse> => {
+
+  return customFetch<getVehicleResponse>(getGetVehicleUrl(id),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export const getGetVehicleQueryKey = (id: number) => {
-  return [`/vehicle/${id}`] as const;
-};
 
-export const getGetVehicleQueryOptions = <
-  TData = Awaited<ReturnType<typeof getVehicle>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getVehicle>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
+  }
+);}
+
+
+
+
+
+export const getGetVehicleQueryKey = (id: number,) => {
+    return [
+    `/vehicle/${id}`
+    ] as const;
+    }
+
+
+export const getGetVehicleQueryOptions = <TData = Awaited<ReturnType<typeof getVehicle>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getVehicle>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getGetVehicleQueryKey(id);
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof getVehicle>>> = ({ signal }) =>
-    getVehicle(id, { signal, ...requestOptions });
+  const queryKey =  queryOptions?.queryKey ?? getGetVehicleQueryKey(id);
 
-  return {
-    queryKey,
-    queryFn,
-    enabled: id !== null && id !== undefined,
-    ...queryOptions,
-  } as UseQueryOptions<Awaited<ReturnType<typeof getVehicle>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
-};
 
-export type GetVehicleQueryResult = NonNullable<Awaited<ReturnType<typeof getVehicle>>>;
-export type GetVehicleQueryError = unknown;
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getVehicle>>> = ({ signal }) => getVehicle(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getVehicle>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetVehicleQueryResult = NonNullable<Awaited<ReturnType<typeof getVehicle>>>
+export type GetVehicleQueryError = unknown
+
 
 /** @summary Find a vehicle by ID */
 export function useGetVehicle<TData = Awaited<ReturnType<typeof getVehicle>>, TError = unknown>(
-  id: number,
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getVehicle>>, TError, TData>> &
-      Pick<
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getVehicle>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getVehicle>>,
           TError,
           Awaited<ReturnType<typeof getVehicle>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a vehicle by ID */
 export function useGetVehicle<TData = Awaited<ReturnType<typeof getVehicle>>, TError = unknown>(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getVehicle>>, TError, TData>> &
-      Pick<
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getVehicle>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getVehicle>>,
           TError,
           Awaited<ReturnType<typeof getVehicle>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a vehicle by ID */
 export function useGetVehicle<TData = Awaited<ReturnType<typeof getVehicle>>, TError = unknown>(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getVehicle>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getVehicle>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a vehicle by ID */
 export function useGetVehicle<TData = Awaited<ReturnType<typeof getVehicle>>, TError = unknown>(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getVehicle>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getGetVehicleQueryOptions(id, options);
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getVehicle>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getGetVehicleQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type updateVehicleResponse200 = {
-  data: VehicleResponseDTO;
-  status: 200;
-};
 
-export type updateVehicleResponseSuccess = updateVehicleResponse200 & {
+
+
+
+
+
+export type updateVehicleResponse200 = {
+  data: VehicleResponseDTO
+  status: 200
+}
+
+export type updateVehicleResponseSuccess = (updateVehicleResponse200) & {
   headers: Headers;
 };
+;
 
-export type updateVehicleResponse = updateVehicleResponseSuccess;
+export type updateVehicleResponse = (updateVehicleResponseSuccess)
 
-export const getUpdateVehicleUrl = (id: number) => {
-  return `/vehicle/${id}`;
-};
+export const getUpdateVehicleUrl = (id: number,) => {
+
+
+
+
+  return `/vehicle/${id}`
+}
 
 /**
  * @summary Update a vehicle
  */
-export const updateVehicle = async (
-  id: number,
-  vehicleUpdateRequestDTO: VehicleUpdateRequestDTO,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<updateVehicleResponse> => {
-  return customFetch<updateVehicleResponse>(getUpdateVehicleUrl(id), {
+export const updateVehicle = async (id: number,
+    vehicleUpdateRequestDTO: VehicleUpdateRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<updateVehicleResponse> => {
+
+  return customFetch<updateVehicleResponse>(getUpdateVehicleUrl(id),
+  {
     ...options,
-    method: "PUT",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(vehicleUpdateRequestDTO),
-  });
-};
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(vehicleUpdateRequestDTO)
+  }
+);}
 
-export const getUpdateVehicleMutationKey = () => ["updateVehicle"] as const;
 
-export const getUpdateVehicleMutationOptions = <TError = unknown, TContext = unknown>(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof updateVehicle>>,
-    TError,
-    UpdateVehicleMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof updateVehicle>>,
-  TError,
-  UpdateVehicleMutationVariables,
-  TContext
-> => {
-  const mutationKey = getUpdateVehicleMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof updateVehicle>>,
-    UpdateVehicleMutationVariables
-  > = (props) => {
-    const { id, data } = props ?? {};
 
-    return updateVehicle(id, data, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getUpdateVehicleMutationKey = () => ['updateVehicle'] as const;
 
-export type UpdateVehicleMutationResult = NonNullable<Awaited<ReturnType<typeof updateVehicle>>>;
-export type UpdateVehicleMutationBody = VehicleUpdateRequestDTO;
-export type UpdateVehicleMutationError = unknown;
-export type UpdateVehicleMutationVariables = { id: number; data: VehicleUpdateRequestDTO };
+export const getUpdateVehicleMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateVehicle>>, TError,UpdateVehicleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateVehicle>>, TError,UpdateVehicleMutationVariables, TContext> => {
 
-/** @summary Update a vehicle */
-export const useUpdateVehicle = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof updateVehicle>>,
-      TError,
-      UpdateVehicleMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof updateVehicle>>,
-  TError,
-  UpdateVehicleMutationVariables,
-  TContext
-> => {
-  return useMutation(getUpdateVehicleMutationOptions(options), queryClient);
-};
+const mutationKey = getUpdateVehicleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateVehicle>>, UpdateVehicleMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateVehicle(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateVehicleMutationResult = NonNullable<Awaited<ReturnType<typeof updateVehicle>>>
+    export type UpdateVehicleMutationBody = VehicleUpdateRequestDTO
+    export type UpdateVehicleMutationError = unknown
+    export type UpdateVehicleMutationVariables = {id: number;data: VehicleUpdateRequestDTO}
+
+    /** @summary Update a vehicle */
+export const useUpdateVehicle = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateVehicle>>, TError,UpdateVehicleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateVehicle>>,
+        TError,
+        UpdateVehicleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateVehicleMutationOptions(options), queryClient);
+    }
 
 export type deactivateVehicleResponse200 = {
-  data: void;
-  status: 200;
-};
+  data: void
+  status: 200
+}
 
-export type deactivateVehicleResponseSuccess = deactivateVehicleResponse200 & {
+export type deactivateVehicleResponseSuccess = (deactivateVehicleResponse200) & {
   headers: Headers;
 };
+;
 
-export type deactivateVehicleResponse = deactivateVehicleResponseSuccess;
+export type deactivateVehicleResponse = (deactivateVehicleResponseSuccess)
 
-export const getDeactivateVehicleUrl = (id: number) => {
-  return `/vehicle/${id}`;
-};
+export const getDeactivateVehicleUrl = (id: number,) => {
+
+
+
+
+  return `/vehicle/${id}`
+}
 
 /**
  * @summary Deactivate a vehicle
  */
-export const deactivateVehicle = async (
-  id: number,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<deactivateVehicleResponse> => {
-  return customFetch<deactivateVehicleResponse>(getDeactivateVehicleUrl(id), {
+export const deactivateVehicle = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<deactivateVehicleResponse> => {
+
+  return customFetch<deactivateVehicleResponse>(getDeactivateVehicleUrl(id),
+  {
     ...options,
-    method: "DELETE",
-  });
-};
+    method: 'DELETE'
 
-export const getDeactivateVehicleMutationKey = () => ["deactivateVehicle"] as const;
 
-export const getDeactivateVehicleMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof deactivateVehicle>>,
-    TError,
-    DeactivateVehicleMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof deactivateVehicle>>,
-  TError,
-  DeactivateVehicleMutationVariables,
-  TContext
-> => {
-  const mutationKey = getDeactivateVehicleMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
+  }
+);}
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof deactivateVehicle>>,
-    DeactivateVehicleMutationVariables
-  > = (props) => {
-    const { id } = props ?? {};
 
-    return deactivateVehicle(id, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
 
-export type DeactivateVehicleMutationResult = NonNullable<
-  Awaited<ReturnType<typeof deactivateVehicle>>
->;
 
-export type DeactivateVehicleMutationError = unknown;
-export type DeactivateVehicleMutationVariables = { id: number };
+export const getDeactivateVehicleMutationKey = () => ['deactivateVehicle'] as const;
 
-/** @summary Deactivate a vehicle */
-export const useDeactivateVehicle = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof deactivateVehicle>>,
-      TError,
-      DeactivateVehicleMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof deactivateVehicle>>,
-  TError,
-  DeactivateVehicleMutationVariables,
-  TContext
-> => {
-  return useMutation(getDeactivateVehicleMutationOptions(options), queryClient);
-};
+export const getDeactivateVehicleMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deactivateVehicle>>, TError,DeactivateVehicleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deactivateVehicle>>, TError,DeactivateVehicleMutationVariables, TContext> => {
 
-export type getTariffResponse200 = {
-  data: TariffResponseDTO;
-  status: 200;
-};
+const mutationKey = getDeactivateVehicleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
 
-export type getTariffResponseSuccess = getTariffResponse200 & {
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deactivateVehicle>>, DeactivateVehicleMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  deactivateVehicle(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeactivateVehicleMutationResult = NonNullable<Awaited<ReturnType<typeof deactivateVehicle>>>
+
+    export type DeactivateVehicleMutationError = unknown
+    export type DeactivateVehicleMutationVariables = {id: number}
+
+    /** @summary Deactivate a vehicle */
+export const useDeactivateVehicle = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deactivateVehicle>>, TError,DeactivateVehicleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deactivateVehicle>>,
+        TError,
+        DeactivateVehicleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeactivateVehicleMutationOptions(options), queryClient);
+    }
+
+export type updateTicketResponse200 = {
+  data: TicketResponseDTO
+  status: 200
+}
+
+export type updateTicketResponseSuccess = (updateTicketResponse200) & {
   headers: Headers;
 };
+;
 
-export type getTariffResponse = getTariffResponseSuccess;
+export type updateTicketResponse = (updateTicketResponseSuccess)
 
-export const getGetTariffUrl = (id: number) => {
-  return `/tariff/${id}`;
+export const getUpdateTicketUrl = (id: number,) => {
+
+
+
+
+  return `/usecases/uc14/tickets/${id}`
+}
+
+/**
+ * @summary Update a ticket if the vehicle has no other open ticket
+ */
+export const updateTicket = async (id: number,
+    ticketRequestDTO: TicketRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<updateTicketResponse> => {
+
+  return customFetch<updateTicketResponse>(getUpdateTicketUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(ticketRequestDTO)
+  }
+);}
+
+
+
+
+
+export const getUpdateTicketMutationKey = () => ['updateTicket'] as const;
+
+export const getUpdateTicketMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTicket>>, TError,UpdateTicketMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateTicket>>, TError,UpdateTicketMutationVariables, TContext> => {
+
+const mutationKey = getUpdateTicketMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateTicket>>, UpdateTicketMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateTicket(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateTicketMutationResult = NonNullable<Awaited<ReturnType<typeof updateTicket>>>
+    export type UpdateTicketMutationBody = TicketRequestDTO
+    export type UpdateTicketMutationError = unknown
+    export type UpdateTicketMutationVariables = {id: number;data: TicketRequestDTO}
+
+    /** @summary Update a ticket if the vehicle has no other open ticket */
+export const useUpdateTicket = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTicket>>, TError,UpdateTicketMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateTicket>>,
+        TError,
+        UpdateTicketMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateTicketMutationOptions(options), queryClient);
+    }
+
+export type updateTicket1Response200 = {
+  data: TicketResponseDTO
+  status: 200
+}
+
+export type updateTicket1ResponseSuccess = (updateTicket1Response200) & {
+  headers: Headers;
 };
+;
+
+export type updateTicket1Response = (updateTicket1ResponseSuccess)
+
+export const getUpdateTicket1Url = (id: number,) => {
+
+
+
+
+  return `/usecases/uc12/tickets/${id}`
+}
+
+/**
+ * @summary Update a ticket after validating its time sequence
+ */
+export const updateTicket1 = async (id: number,
+    ticketRequestDTO: TicketRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<updateTicket1Response> => {
+
+  return customFetch<updateTicket1Response>(getUpdateTicket1Url(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(ticketRequestDTO)
+  }
+);}
+
+
+
+
+
+export const getUpdateTicket1MutationKey = () => ['updateTicket1'] as const;
+
+export const getUpdateTicket1MutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTicket1>>, TError,UpdateTicket1MutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateTicket1>>, TError,UpdateTicket1MutationVariables, TContext> => {
+
+const mutationKey = getUpdateTicket1MutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateTicket1>>, UpdateTicket1MutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateTicket1(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateTicket1MutationResult = NonNullable<Awaited<ReturnType<typeof updateTicket1>>>
+    export type UpdateTicket1MutationBody = TicketRequestDTO
+    export type UpdateTicket1MutationError = unknown
+    export type UpdateTicket1MutationVariables = {id: number;data: TicketRequestDTO}
+
+    /** @summary Update a ticket after validating its time sequence */
+export const useUpdateTicket1 = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTicket1>>, TError,UpdateTicket1MutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateTicket1>>,
+        TError,
+        UpdateTicket1MutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateTicket1MutationOptions(options), queryClient);
+    }
+
+export type updatePaymentResponse200 = {
+  data: PaymentResponseDTO
+  status: 200
+}
+
+export type updatePaymentResponseSuccess = (updatePaymentResponse200) & {
+  headers: Headers;
+};
+;
+
+export type updatePaymentResponse = (updatePaymentResponseSuccess)
+
+export const getUpdatePaymentUrl = (id: number,) => {
+
+
+
+
+  return `/usecases/uc12/payments/${id}`
+}
+
+/**
+ * @summary Update a payment after validating its time sequence
+ */
+export const updatePayment = async (id: number,
+    paymentRequestDTO: PaymentRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<updatePaymentResponse> => {
+
+  return customFetch<updatePaymentResponse>(getUpdatePaymentUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(paymentRequestDTO)
+  }
+);}
+
+
+
+
+
+export const getUpdatePaymentMutationKey = () => ['updatePayment'] as const;
+
+export const getUpdatePaymentMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePayment>>, TError,UpdatePaymentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updatePayment>>, TError,UpdatePaymentMutationVariables, TContext> => {
+
+const mutationKey = getUpdatePaymentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updatePayment>>, UpdatePaymentMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updatePayment(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdatePaymentMutationResult = NonNullable<Awaited<ReturnType<typeof updatePayment>>>
+    export type UpdatePaymentMutationBody = PaymentRequestDTO
+    export type UpdatePaymentMutationError = unknown
+    export type UpdatePaymentMutationVariables = {id: number;data: PaymentRequestDTO}
+
+    /** @summary Update a payment after validating its time sequence */
+export const useUpdatePayment = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePayment>>, TError,UpdatePaymentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updatePayment>>,
+        TError,
+        UpdatePaymentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdatePaymentMutationOptions(options), queryClient);
+    }
+
+export type getTariffResponse200 = {
+  data: TariffResponseDTO
+  status: 200
+}
+
+export type getTariffResponseSuccess = (getTariffResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getTariffResponse = (getTariffResponseSuccess)
+
+export const getGetTariffUrl = (id: number,) => {
+
+
+
+
+  return `/tariff/${id}`
+}
 
 /**
  * @summary Find a tariff by ID
  */
-export const getTariff = async (
-  id: number,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getTariffResponse> => {
-  return customFetch<getTariffResponse>(getGetTariffUrl(id), {
+export const getTariff = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<getTariffResponse> => {
+
+  return customFetch<getTariffResponse>(getGetTariffUrl(id),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export const getGetTariffQueryKey = (id: number) => {
-  return [`/tariff/${id}`] as const;
-};
 
-export const getGetTariffQueryOptions = <
-  TData = Awaited<ReturnType<typeof getTariff>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTariff>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
+  }
+);}
+
+
+
+
+
+export const getGetTariffQueryKey = (id: number,) => {
+    return [
+    `/tariff/${id}`
+    ] as const;
+    }
+
+
+export const getGetTariffQueryOptions = <TData = Awaited<ReturnType<typeof getTariff>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTariff>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getGetTariffQueryKey(id);
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof getTariff>>> = ({ signal }) =>
-    getTariff(id, { signal, ...requestOptions });
+  const queryKey =  queryOptions?.queryKey ?? getGetTariffQueryKey(id);
 
-  return {
-    queryKey,
-    queryFn,
-    enabled: id !== null && id !== undefined,
-    ...queryOptions,
-  } as UseQueryOptions<Awaited<ReturnType<typeof getTariff>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
-};
 
-export type GetTariffQueryResult = NonNullable<Awaited<ReturnType<typeof getTariff>>>;
-export type GetTariffQueryError = unknown;
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getTariff>>> = ({ signal }) => getTariff(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTariff>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetTariffQueryResult = NonNullable<Awaited<ReturnType<typeof getTariff>>>
+export type GetTariffQueryError = unknown
+
 
 /** @summary Find a tariff by ID */
 export function useGetTariff<TData = Awaited<ReturnType<typeof getTariff>>, TError = unknown>(
-  id: number,
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTariff>>, TError, TData>> &
-      Pick<
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTariff>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getTariff>>,
           TError,
           Awaited<ReturnType<typeof getTariff>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a tariff by ID */
 export function useGetTariff<TData = Awaited<ReturnType<typeof getTariff>>, TError = unknown>(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTariff>>, TError, TData>> &
-      Pick<
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTariff>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getTariff>>,
           TError,
           Awaited<ReturnType<typeof getTariff>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a tariff by ID */
 export function useGetTariff<TData = Awaited<ReturnType<typeof getTariff>>, TError = unknown>(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTariff>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTariff>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a tariff by ID */
 export function useGetTariff<TData = Awaited<ReturnType<typeof getTariff>>, TError = unknown>(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTariff>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getGetTariffQueryOptions(id, options);
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTariff>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getGetTariffQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type updateTariffResponse200 = {
-  data: TariffResponseDTO;
-  status: 200;
-};
 
-export type updateTariffResponseSuccess = updateTariffResponse200 & {
+
+
+
+
+
+export type updateTariffResponse200 = {
+  data: TariffResponseDTO
+  status: 200
+}
+
+export type updateTariffResponseSuccess = (updateTariffResponse200) & {
   headers: Headers;
 };
+;
 
-export type updateTariffResponse = updateTariffResponseSuccess;
+export type updateTariffResponse = (updateTariffResponseSuccess)
 
-export const getUpdateTariffUrl = (id: number) => {
-  return `/tariff/${id}`;
-};
+export const getUpdateTariffUrl = (id: number,) => {
+
+
+
+
+  return `/tariff/${id}`
+}
 
 /**
  * @summary Update a tariff
  */
-export const updateTariff = async (
-  id: number,
-  tariffUpdateRequestDTO: TariffUpdateRequestDTO,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<updateTariffResponse> => {
-  return customFetch<updateTariffResponse>(getUpdateTariffUrl(id), {
+export const updateTariff = async (id: number,
+    tariffUpdateRequestDTO: TariffUpdateRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<updateTariffResponse> => {
+
+  return customFetch<updateTariffResponse>(getUpdateTariffUrl(id),
+  {
     ...options,
-    method: "PUT",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(tariffUpdateRequestDTO),
-  });
-};
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(tariffUpdateRequestDTO)
+  }
+);}
 
-export const getUpdateTariffMutationKey = () => ["updateTariff"] as const;
 
-export const getUpdateTariffMutationOptions = <TError = unknown, TContext = unknown>(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof updateTariff>>,
-    TError,
-    UpdateTariffMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof updateTariff>>,
-  TError,
-  UpdateTariffMutationVariables,
-  TContext
-> => {
-  const mutationKey = getUpdateTariffMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof updateTariff>>,
-    UpdateTariffMutationVariables
-  > = (props) => {
-    const { id, data } = props ?? {};
 
-    return updateTariff(id, data, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getUpdateTariffMutationKey = () => ['updateTariff'] as const;
 
-export type UpdateTariffMutationResult = NonNullable<Awaited<ReturnType<typeof updateTariff>>>;
-export type UpdateTariffMutationBody = TariffUpdateRequestDTO;
-export type UpdateTariffMutationError = unknown;
-export type UpdateTariffMutationVariables = { id: number; data: TariffUpdateRequestDTO };
+export const getUpdateTariffMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTariff>>, TError,UpdateTariffMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateTariff>>, TError,UpdateTariffMutationVariables, TContext> => {
 
-/** @summary Update a tariff */
-export const useUpdateTariff = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof updateTariff>>,
-      TError,
-      UpdateTariffMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof updateTariff>>,
-  TError,
-  UpdateTariffMutationVariables,
-  TContext
-> => {
-  return useMutation(getUpdateTariffMutationOptions(options), queryClient);
-};
+const mutationKey = getUpdateTariffMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateTariff>>, UpdateTariffMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateTariff(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateTariffMutationResult = NonNullable<Awaited<ReturnType<typeof updateTariff>>>
+    export type UpdateTariffMutationBody = TariffUpdateRequestDTO
+    export type UpdateTariffMutationError = unknown
+    export type UpdateTariffMutationVariables = {id: number;data: TariffUpdateRequestDTO}
+
+    /** @summary Update a tariff */
+export const useUpdateTariff = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTariff>>, TError,UpdateTariffMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateTariff>>,
+        TError,
+        UpdateTariffMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateTariffMutationOptions(options), queryClient);
+    }
 
 export type deactivateTariffResponse200 = {
-  data: void;
-  status: 200;
-};
+  data: void
+  status: 200
+}
 
-export type deactivateTariffResponseSuccess = deactivateTariffResponse200 & {
+export type deactivateTariffResponseSuccess = (deactivateTariffResponse200) & {
   headers: Headers;
 };
+;
 
-export type deactivateTariffResponse = deactivateTariffResponseSuccess;
+export type deactivateTariffResponse = (deactivateTariffResponseSuccess)
 
-export const getDeactivateTariffUrl = (id: number) => {
-  return `/tariff/${id}`;
-};
+export const getDeactivateTariffUrl = (id: number,) => {
+
+
+
+
+  return `/tariff/${id}`
+}
 
 /**
  * @summary Deactivate a tariff
  */
-export const deactivateTariff = async (
-  id: number,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<deactivateTariffResponse> => {
-  return customFetch<deactivateTariffResponse>(getDeactivateTariffUrl(id), {
+export const deactivateTariff = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<deactivateTariffResponse> => {
+
+  return customFetch<deactivateTariffResponse>(getDeactivateTariffUrl(id),
+  {
     ...options,
-    method: "DELETE",
-  });
-};
+    method: 'DELETE'
 
-export const getDeactivateTariffMutationKey = () => ["deactivateTariff"] as const;
 
-export const getDeactivateTariffMutationOptions = <TError = unknown, TContext = unknown>(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof deactivateTariff>>,
-    TError,
-    DeactivateTariffMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof deactivateTariff>>,
-  TError,
-  DeactivateTariffMutationVariables,
-  TContext
-> => {
-  const mutationKey = getDeactivateTariffMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
+  }
+);}
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof deactivateTariff>>,
-    DeactivateTariffMutationVariables
-  > = (props) => {
-    const { id } = props ?? {};
 
-    return deactivateTariff(id, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
 
-export type DeactivateTariffMutationResult = NonNullable<
-  Awaited<ReturnType<typeof deactivateTariff>>
->;
 
-export type DeactivateTariffMutationError = unknown;
-export type DeactivateTariffMutationVariables = { id: number };
+export const getDeactivateTariffMutationKey = () => ['deactivateTariff'] as const;
 
-/** @summary Deactivate a tariff */
-export const useDeactivateTariff = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof deactivateTariff>>,
-      TError,
-      DeactivateTariffMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof deactivateTariff>>,
-  TError,
-  DeactivateTariffMutationVariables,
-  TContext
-> => {
-  return useMutation(getDeactivateTariffMutationOptions(options), queryClient);
-};
+export const getDeactivateTariffMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deactivateTariff>>, TError,DeactivateTariffMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deactivateTariff>>, TError,DeactivateTariffMutationVariables, TContext> => {
+
+const mutationKey = getDeactivateTariffMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deactivateTariff>>, DeactivateTariffMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  deactivateTariff(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeactivateTariffMutationResult = NonNullable<Awaited<ReturnType<typeof deactivateTariff>>>
+
+    export type DeactivateTariffMutationError = unknown
+    export type DeactivateTariffMutationVariables = {id: number}
+
+    /** @summary Deactivate a tariff */
+export const useDeactivateTariff = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deactivateTariff>>, TError,DeactivateTariffMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deactivateTariff>>,
+        TError,
+        DeactivateTariffMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeactivateTariffMutationOptions(options), queryClient);
+    }
 
 export type getParkingSpaceResponse200 = {
-  data: ParkingSpaceResponseDTO;
-  status: 200;
-};
+  data: ParkingSpaceResponseDTO
+  status: 200
+}
 
-export type getParkingSpaceResponseSuccess = getParkingSpaceResponse200 & {
+export type getParkingSpaceResponseSuccess = (getParkingSpaceResponse200) & {
   headers: Headers;
 };
+;
 
-export type getParkingSpaceResponse = getParkingSpaceResponseSuccess;
+export type getParkingSpaceResponse = (getParkingSpaceResponseSuccess)
 
-export const getGetParkingSpaceUrl = (id: number) => {
-  return `/parking-space/${id}`;
-};
+export const getGetParkingSpaceUrl = (id: number,) => {
+
+
+
+
+  return `/parking-space/${id}`
+}
 
 /**
  * @summary Find a parking space by ID
  */
-export const getParkingSpace = async (
-  id: number,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getParkingSpaceResponse> => {
-  return customFetch<getParkingSpaceResponse>(getGetParkingSpaceUrl(id), {
+export const getParkingSpace = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<getParkingSpaceResponse> => {
+
+  return customFetch<getParkingSpaceResponse>(getGetParkingSpaceUrl(id),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export const getGetParkingSpaceQueryKey = (id: number) => {
-  return [`/parking-space/${id}`] as const;
-};
 
-export const getGetParkingSpaceQueryOptions = <
-  TData = Awaited<ReturnType<typeof getParkingSpace>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpace>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
+  }
+);}
+
+
+
+
+
+export const getGetParkingSpaceQueryKey = (id: number,) => {
+    return [
+    `/parking-space/${id}`
+    ] as const;
+    }
+
+
+export const getGetParkingSpaceQueryOptions = <TData = Awaited<ReturnType<typeof getParkingSpace>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpace>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getGetParkingSpaceQueryKey(id);
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof getParkingSpace>>> = ({ signal }) =>
-    getParkingSpace(id, { signal, ...requestOptions });
+  const queryKey =  queryOptions?.queryKey ?? getGetParkingSpaceQueryKey(id);
 
-  return {
-    queryKey,
-    queryFn,
-    enabled: id !== null && id !== undefined,
-    ...queryOptions,
-  } as UseQueryOptions<Awaited<ReturnType<typeof getParkingSpace>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
-};
 
-export type GetParkingSpaceQueryResult = NonNullable<Awaited<ReturnType<typeof getParkingSpace>>>;
-export type GetParkingSpaceQueryError = unknown;
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getParkingSpace>>> = ({ signal }) => getParkingSpace(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getParkingSpace>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetParkingSpaceQueryResult = NonNullable<Awaited<ReturnType<typeof getParkingSpace>>>
+export type GetParkingSpaceQueryError = unknown
+
 
 /** @summary Find a parking space by ID */
-export function useGetParkingSpace<
-  TData = Awaited<ReturnType<typeof getParkingSpace>>,
-  TError = unknown,
->(
-  id: number,
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpace>>, TError, TData>> &
-      Pick<
+export function useGetParkingSpace<TData = Awaited<ReturnType<typeof getParkingSpace>>, TError = unknown>(
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpace>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getParkingSpace>>,
           TError,
           Awaited<ReturnType<typeof getParkingSpace>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a parking space by ID */
-export function useGetParkingSpace<
-  TData = Awaited<ReturnType<typeof getParkingSpace>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpace>>, TError, TData>> &
-      Pick<
+export function useGetParkingSpace<TData = Awaited<ReturnType<typeof getParkingSpace>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpace>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getParkingSpace>>,
           TError,
           Awaited<ReturnType<typeof getParkingSpace>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a parking space by ID */
-export function useGetParkingSpace<
-  TData = Awaited<ReturnType<typeof getParkingSpace>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpace>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetParkingSpace<TData = Awaited<ReturnType<typeof getParkingSpace>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpace>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a parking space by ID */
-export function useGetParkingSpace<
-  TData = Awaited<ReturnType<typeof getParkingSpace>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpace>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getGetParkingSpaceQueryOptions(id, options);
+export function useGetParkingSpace<TData = Awaited<ReturnType<typeof getParkingSpace>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpace>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getGetParkingSpaceQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type updateParkingSpaceResponse200 = {
-  data: ParkingSpaceResponseDTO;
-  status: 200;
-};
 
-export type updateParkingSpaceResponseSuccess = updateParkingSpaceResponse200 & {
+
+
+
+
+
+export type updateParkingSpaceResponse200 = {
+  data: ParkingSpaceResponseDTO
+  status: 200
+}
+
+export type updateParkingSpaceResponseSuccess = (updateParkingSpaceResponse200) & {
   headers: Headers;
 };
+;
 
-export type updateParkingSpaceResponse = updateParkingSpaceResponseSuccess;
+export type updateParkingSpaceResponse = (updateParkingSpaceResponseSuccess)
 
-export const getUpdateParkingSpaceUrl = (id: number) => {
-  return `/parking-space/${id}`;
-};
+export const getUpdateParkingSpaceUrl = (id: number,) => {
+
+
+
+
+  return `/parking-space/${id}`
+}
 
 /**
  * @summary Update a parking space
  */
-export const updateParkingSpace = async (
-  id: number,
-  parkingSpaceUpdateRequestDTO: ParkingSpaceUpdateRequestDTO,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<updateParkingSpaceResponse> => {
-  return customFetch<updateParkingSpaceResponse>(getUpdateParkingSpaceUrl(id), {
+export const updateParkingSpace = async (id: number,
+    parkingSpaceUpdateRequestDTO: ParkingSpaceUpdateRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<updateParkingSpaceResponse> => {
+
+  return customFetch<updateParkingSpaceResponse>(getUpdateParkingSpaceUrl(id),
+  {
     ...options,
-    method: "PUT",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(parkingSpaceUpdateRequestDTO),
-  });
-};
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(parkingSpaceUpdateRequestDTO)
+  }
+);}
 
-export const getUpdateParkingSpaceMutationKey = () => ["updateParkingSpace"] as const;
 
-export const getUpdateParkingSpaceMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof updateParkingSpace>>,
-    TError,
-    UpdateParkingSpaceMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof updateParkingSpace>>,
-  TError,
-  UpdateParkingSpaceMutationVariables,
-  TContext
-> => {
-  const mutationKey = getUpdateParkingSpaceMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof updateParkingSpace>>,
-    UpdateParkingSpaceMutationVariables
-  > = (props) => {
-    const { id, data } = props ?? {};
 
-    return updateParkingSpace(id, data, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getUpdateParkingSpaceMutationKey = () => ['updateParkingSpace'] as const;
 
-export type UpdateParkingSpaceMutationResult = NonNullable<
-  Awaited<ReturnType<typeof updateParkingSpace>>
->;
-export type UpdateParkingSpaceMutationBody = ParkingSpaceUpdateRequestDTO;
-export type UpdateParkingSpaceMutationError = unknown;
-export type UpdateParkingSpaceMutationVariables = {
-  id: number;
-  data: ParkingSpaceUpdateRequestDTO;
-};
+export const getUpdateParkingSpaceMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateParkingSpace>>, TError,UpdateParkingSpaceMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateParkingSpace>>, TError,UpdateParkingSpaceMutationVariables, TContext> => {
 
-/** @summary Update a parking space */
-export const useUpdateParkingSpace = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof updateParkingSpace>>,
-      TError,
-      UpdateParkingSpaceMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof updateParkingSpace>>,
-  TError,
-  UpdateParkingSpaceMutationVariables,
-  TContext
-> => {
-  return useMutation(getUpdateParkingSpaceMutationOptions(options), queryClient);
-};
+const mutationKey = getUpdateParkingSpaceMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateParkingSpace>>, UpdateParkingSpaceMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateParkingSpace(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateParkingSpaceMutationResult = NonNullable<Awaited<ReturnType<typeof updateParkingSpace>>>
+    export type UpdateParkingSpaceMutationBody = ParkingSpaceUpdateRequestDTO
+    export type UpdateParkingSpaceMutationError = unknown
+    export type UpdateParkingSpaceMutationVariables = {id: number;data: ParkingSpaceUpdateRequestDTO}
+
+    /** @summary Update a parking space */
+export const useUpdateParkingSpace = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateParkingSpace>>, TError,UpdateParkingSpaceMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateParkingSpace>>,
+        TError,
+        UpdateParkingSpaceMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateParkingSpaceMutationOptions(options), queryClient);
+    }
 
 export type deactivateParkingSpaceResponse200 = {
-  data: void;
-  status: 200;
-};
+  data: void
+  status: 200
+}
 
-export type deactivateParkingSpaceResponseSuccess = deactivateParkingSpaceResponse200 & {
+export type deactivateParkingSpaceResponseSuccess = (deactivateParkingSpaceResponse200) & {
   headers: Headers;
 };
+;
 
-export type deactivateParkingSpaceResponse = deactivateParkingSpaceResponseSuccess;
+export type deactivateParkingSpaceResponse = (deactivateParkingSpaceResponseSuccess)
 
-export const getDeactivateParkingSpaceUrl = (id: number) => {
-  return `/parking-space/${id}`;
-};
+export const getDeactivateParkingSpaceUrl = (id: number,) => {
+
+
+
+
+  return `/parking-space/${id}`
+}
 
 /**
  * @summary Deactivate a parking space
  */
-export const deactivateParkingSpace = async (
-  id: number,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<deactivateParkingSpaceResponse> => {
-  return customFetch<deactivateParkingSpaceResponse>(getDeactivateParkingSpaceUrl(id), {
+export const deactivateParkingSpace = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<deactivateParkingSpaceResponse> => {
+
+  return customFetch<deactivateParkingSpaceResponse>(getDeactivateParkingSpaceUrl(id),
+  {
     ...options,
-    method: "DELETE",
-  });
-};
+    method: 'DELETE'
 
-export const getDeactivateParkingSpaceMutationKey = () => ["deactivateParkingSpace"] as const;
 
-export const getDeactivateParkingSpaceMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof deactivateParkingSpace>>,
-    TError,
-    DeactivateParkingSpaceMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof deactivateParkingSpace>>,
-  TError,
-  DeactivateParkingSpaceMutationVariables,
-  TContext
-> => {
-  const mutationKey = getDeactivateParkingSpaceMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
+  }
+);}
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof deactivateParkingSpace>>,
-    DeactivateParkingSpaceMutationVariables
-  > = (props) => {
-    const { id } = props ?? {};
 
-    return deactivateParkingSpace(id, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
 
-export type DeactivateParkingSpaceMutationResult = NonNullable<
-  Awaited<ReturnType<typeof deactivateParkingSpace>>
->;
 
-export type DeactivateParkingSpaceMutationError = unknown;
-export type DeactivateParkingSpaceMutationVariables = { id: number };
+export const getDeactivateParkingSpaceMutationKey = () => ['deactivateParkingSpace'] as const;
 
-/** @summary Deactivate a parking space */
-export const useDeactivateParkingSpace = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof deactivateParkingSpace>>,
-      TError,
-      DeactivateParkingSpaceMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof deactivateParkingSpace>>,
-  TError,
-  DeactivateParkingSpaceMutationVariables,
-  TContext
-> => {
-  return useMutation(getDeactivateParkingSpaceMutationOptions(options), queryClient);
-};
+export const getDeactivateParkingSpaceMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deactivateParkingSpace>>, TError,DeactivateParkingSpaceMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deactivateParkingSpace>>, TError,DeactivateParkingSpaceMutationVariables, TContext> => {
+
+const mutationKey = getDeactivateParkingSpaceMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deactivateParkingSpace>>, DeactivateParkingSpaceMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  deactivateParkingSpace(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeactivateParkingSpaceMutationResult = NonNullable<Awaited<ReturnType<typeof deactivateParkingSpace>>>
+
+    export type DeactivateParkingSpaceMutationError = unknown
+    export type DeactivateParkingSpaceMutationVariables = {id: number}
+
+    /** @summary Deactivate a parking space */
+export const useDeactivateParkingSpace = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deactivateParkingSpace>>, TError,DeactivateParkingSpaceMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deactivateParkingSpace>>,
+        TError,
+        DeactivateParkingSpaceMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeactivateParkingSpaceMutationOptions(options), queryClient);
+    }
 
 export type getParkingSpaceTypeResponse200 = {
-  data: ParkingSpaceTypeResponseDTO;
-  status: 200;
-};
+  data: ParkingSpaceTypeResponseDTO
+  status: 200
+}
 
-export type getParkingSpaceTypeResponseSuccess = getParkingSpaceTypeResponse200 & {
+export type getParkingSpaceTypeResponseSuccess = (getParkingSpaceTypeResponse200) & {
   headers: Headers;
 };
+;
 
-export type getParkingSpaceTypeResponse = getParkingSpaceTypeResponseSuccess;
+export type getParkingSpaceTypeResponse = (getParkingSpaceTypeResponseSuccess)
 
-export const getGetParkingSpaceTypeUrl = (id: number) => {
-  return `/parking-space-type/${id}`;
-};
+export const getGetParkingSpaceTypeUrl = (id: number,) => {
+
+
+
+
+  return `/parking-space-type/${id}`
+}
 
 /**
  * @summary Find a parking space type by ID
  */
-export const getParkingSpaceType = async (
-  id: number,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getParkingSpaceTypeResponse> => {
-  return customFetch<getParkingSpaceTypeResponse>(getGetParkingSpaceTypeUrl(id), {
+export const getParkingSpaceType = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<getParkingSpaceTypeResponse> => {
+
+  return customFetch<getParkingSpaceTypeResponse>(getGetParkingSpaceTypeUrl(id),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export const getGetParkingSpaceTypeQueryKey = (id: number) => {
-  return [`/parking-space-type/${id}`] as const;
-};
 
-export const getGetParkingSpaceTypeQueryOptions = <
-  TData = Awaited<ReturnType<typeof getParkingSpaceType>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof getParkingSpaceType>>, TError, TData>
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
+  }
+);}
+
+
+
+
+
+export const getGetParkingSpaceTypeQueryKey = (id: number,) => {
+    return [
+    `/parking-space-type/${id}`
+    ] as const;
+    }
+
+
+export const getGetParkingSpaceTypeQueryOptions = <TData = Awaited<ReturnType<typeof getParkingSpaceType>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpaceType>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getGetParkingSpaceTypeQueryKey(id);
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof getParkingSpaceType>>> = ({ signal }) =>
-    getParkingSpaceType(id, { signal, ...requestOptions });
+  const queryKey =  queryOptions?.queryKey ?? getGetParkingSpaceTypeQueryKey(id);
 
-  return {
-    queryKey,
-    queryFn,
-    enabled: id !== null && id !== undefined,
-    ...queryOptions,
-  } as UseQueryOptions<Awaited<ReturnType<typeof getParkingSpaceType>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
-};
 
-export type GetParkingSpaceTypeQueryResult = NonNullable<
-  Awaited<ReturnType<typeof getParkingSpaceType>>
->;
-export type GetParkingSpaceTypeQueryError = unknown;
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getParkingSpaceType>>> = ({ signal }) => getParkingSpaceType(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getParkingSpaceType>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetParkingSpaceTypeQueryResult = NonNullable<Awaited<ReturnType<typeof getParkingSpaceType>>>
+export type GetParkingSpaceTypeQueryError = unknown
+
 
 /** @summary Find a parking space type by ID */
-export function useGetParkingSpaceType<
-  TData = Awaited<ReturnType<typeof getParkingSpaceType>>,
-  TError = unknown,
->(
-  id: number,
-  options: {
-    query: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof getParkingSpaceType>>, TError, TData>
-    > &
-      Pick<
+export function useGetParkingSpaceType<TData = Awaited<ReturnType<typeof getParkingSpaceType>>, TError = unknown>(
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpaceType>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getParkingSpaceType>>,
           TError,
           Awaited<ReturnType<typeof getParkingSpaceType>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a parking space type by ID */
-export function useGetParkingSpaceType<
-  TData = Awaited<ReturnType<typeof getParkingSpaceType>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof getParkingSpaceType>>, TError, TData>
-    > &
-      Pick<
+export function useGetParkingSpaceType<TData = Awaited<ReturnType<typeof getParkingSpaceType>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpaceType>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getParkingSpaceType>>,
           TError,
           Awaited<ReturnType<typeof getParkingSpaceType>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a parking space type by ID */
-export function useGetParkingSpaceType<
-  TData = Awaited<ReturnType<typeof getParkingSpaceType>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof getParkingSpaceType>>, TError, TData>
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetParkingSpaceType<TData = Awaited<ReturnType<typeof getParkingSpaceType>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpaceType>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a parking space type by ID */
-export function useGetParkingSpaceType<
-  TData = Awaited<ReturnType<typeof getParkingSpaceType>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof getParkingSpaceType>>, TError, TData>
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getGetParkingSpaceTypeQueryOptions(id, options);
+export function useGetParkingSpaceType<TData = Awaited<ReturnType<typeof getParkingSpaceType>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getParkingSpaceType>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getGetParkingSpaceTypeQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type updateParkingSpaceTypeResponse200 = {
-  data: ParkingSpaceTypeResponseDTO;
-  status: 200;
-};
 
-export type updateParkingSpaceTypeResponseSuccess = updateParkingSpaceTypeResponse200 & {
+
+
+
+
+
+export type updateParkingSpaceTypeResponse200 = {
+  data: ParkingSpaceTypeResponseDTO
+  status: 200
+}
+
+export type updateParkingSpaceTypeResponseSuccess = (updateParkingSpaceTypeResponse200) & {
   headers: Headers;
 };
+;
 
-export type updateParkingSpaceTypeResponse = updateParkingSpaceTypeResponseSuccess;
+export type updateParkingSpaceTypeResponse = (updateParkingSpaceTypeResponseSuccess)
 
-export const getUpdateParkingSpaceTypeUrl = (id: number) => {
-  return `/parking-space-type/${id}`;
-};
+export const getUpdateParkingSpaceTypeUrl = (id: number,) => {
+
+
+
+
+  return `/parking-space-type/${id}`
+}
 
 /**
  * @summary Update a parking space type
  */
-export const updateParkingSpaceType = async (
-  id: number,
-  parkingSpaceTypeUpdateRequestDTO: ParkingSpaceTypeUpdateRequestDTO,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<updateParkingSpaceTypeResponse> => {
-  return customFetch<updateParkingSpaceTypeResponse>(getUpdateParkingSpaceTypeUrl(id), {
+export const updateParkingSpaceType = async (id: number,
+    parkingSpaceTypeUpdateRequestDTO: ParkingSpaceTypeUpdateRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<updateParkingSpaceTypeResponse> => {
+
+  return customFetch<updateParkingSpaceTypeResponse>(getUpdateParkingSpaceTypeUrl(id),
+  {
     ...options,
-    method: "PUT",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(parkingSpaceTypeUpdateRequestDTO),
-  });
-};
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(parkingSpaceTypeUpdateRequestDTO)
+  }
+);}
 
-export const getUpdateParkingSpaceTypeMutationKey = () => ["updateParkingSpaceType"] as const;
 
-export const getUpdateParkingSpaceTypeMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof updateParkingSpaceType>>,
-    TError,
-    UpdateParkingSpaceTypeMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof updateParkingSpaceType>>,
-  TError,
-  UpdateParkingSpaceTypeMutationVariables,
-  TContext
-> => {
-  const mutationKey = getUpdateParkingSpaceTypeMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof updateParkingSpaceType>>,
-    UpdateParkingSpaceTypeMutationVariables
-  > = (props) => {
-    const { id, data } = props ?? {};
 
-    return updateParkingSpaceType(id, data, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getUpdateParkingSpaceTypeMutationKey = () => ['updateParkingSpaceType'] as const;
 
-export type UpdateParkingSpaceTypeMutationResult = NonNullable<
-  Awaited<ReturnType<typeof updateParkingSpaceType>>
->;
-export type UpdateParkingSpaceTypeMutationBody = ParkingSpaceTypeUpdateRequestDTO;
-export type UpdateParkingSpaceTypeMutationError = unknown;
-export type UpdateParkingSpaceTypeMutationVariables = {
-  id: number;
-  data: ParkingSpaceTypeUpdateRequestDTO;
-};
+export const getUpdateParkingSpaceTypeMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateParkingSpaceType>>, TError,UpdateParkingSpaceTypeMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateParkingSpaceType>>, TError,UpdateParkingSpaceTypeMutationVariables, TContext> => {
 
-/** @summary Update a parking space type */
-export const useUpdateParkingSpaceType = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof updateParkingSpaceType>>,
-      TError,
-      UpdateParkingSpaceTypeMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof updateParkingSpaceType>>,
-  TError,
-  UpdateParkingSpaceTypeMutationVariables,
-  TContext
-> => {
-  return useMutation(getUpdateParkingSpaceTypeMutationOptions(options), queryClient);
-};
+const mutationKey = getUpdateParkingSpaceTypeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateParkingSpaceType>>, UpdateParkingSpaceTypeMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateParkingSpaceType(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateParkingSpaceTypeMutationResult = NonNullable<Awaited<ReturnType<typeof updateParkingSpaceType>>>
+    export type UpdateParkingSpaceTypeMutationBody = ParkingSpaceTypeUpdateRequestDTO
+    export type UpdateParkingSpaceTypeMutationError = unknown
+    export type UpdateParkingSpaceTypeMutationVariables = {id: number;data: ParkingSpaceTypeUpdateRequestDTO}
+
+    /** @summary Update a parking space type */
+export const useUpdateParkingSpaceType = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateParkingSpaceType>>, TError,UpdateParkingSpaceTypeMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateParkingSpaceType>>,
+        TError,
+        UpdateParkingSpaceTypeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateParkingSpaceTypeMutationOptions(options), queryClient);
+    }
 
 export type deactivateParkingSpaceTypeResponse200 = {
-  data: void;
-  status: 200;
-};
+  data: void
+  status: 200
+}
 
-export type deactivateParkingSpaceTypeResponseSuccess = deactivateParkingSpaceTypeResponse200 & {
+export type deactivateParkingSpaceTypeResponseSuccess = (deactivateParkingSpaceTypeResponse200) & {
   headers: Headers;
 };
+;
 
-export type deactivateParkingSpaceTypeResponse = deactivateParkingSpaceTypeResponseSuccess;
+export type deactivateParkingSpaceTypeResponse = (deactivateParkingSpaceTypeResponseSuccess)
 
-export const getDeactivateParkingSpaceTypeUrl = (id: number) => {
-  return `/parking-space-type/${id}`;
-};
+export const getDeactivateParkingSpaceTypeUrl = (id: number,) => {
+
+
+
+
+  return `/parking-space-type/${id}`
+}
 
 /**
  * @summary Deactivate a parking space type
  */
-export const deactivateParkingSpaceType = async (
-  id: number,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<deactivateParkingSpaceTypeResponse> => {
-  return customFetch<deactivateParkingSpaceTypeResponse>(getDeactivateParkingSpaceTypeUrl(id), {
+export const deactivateParkingSpaceType = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<deactivateParkingSpaceTypeResponse> => {
+
+  return customFetch<deactivateParkingSpaceTypeResponse>(getDeactivateParkingSpaceTypeUrl(id),
+  {
     ...options,
-    method: "DELETE",
-  });
-};
+    method: 'DELETE'
 
-export const getDeactivateParkingSpaceTypeMutationKey = () =>
-  ["deactivateParkingSpaceType"] as const;
 
-export const getDeactivateParkingSpaceTypeMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof deactivateParkingSpaceType>>,
-    TError,
-    DeactivateParkingSpaceTypeMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof deactivateParkingSpaceType>>,
-  TError,
-  DeactivateParkingSpaceTypeMutationVariables,
-  TContext
-> => {
-  const mutationKey = getDeactivateParkingSpaceTypeMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
+  }
+);}
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof deactivateParkingSpaceType>>,
-    DeactivateParkingSpaceTypeMutationVariables
-  > = (props) => {
-    const { id } = props ?? {};
 
-    return deactivateParkingSpaceType(id, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
 
-export type DeactivateParkingSpaceTypeMutationResult = NonNullable<
-  Awaited<ReturnType<typeof deactivateParkingSpaceType>>
->;
 
-export type DeactivateParkingSpaceTypeMutationError = unknown;
-export type DeactivateParkingSpaceTypeMutationVariables = { id: number };
+export const getDeactivateParkingSpaceTypeMutationKey = () => ['deactivateParkingSpaceType'] as const;
 
-/** @summary Deactivate a parking space type */
-export const useDeactivateParkingSpaceType = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof deactivateParkingSpaceType>>,
-      TError,
-      DeactivateParkingSpaceTypeMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof deactivateParkingSpaceType>>,
-  TError,
-  DeactivateParkingSpaceTypeMutationVariables,
-  TContext
-> => {
-  return useMutation(getDeactivateParkingSpaceTypeMutationOptions(options), queryClient);
-};
+export const getDeactivateParkingSpaceTypeMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deactivateParkingSpaceType>>, TError,DeactivateParkingSpaceTypeMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deactivateParkingSpaceType>>, TError,DeactivateParkingSpaceTypeMutationVariables, TContext> => {
+
+const mutationKey = getDeactivateParkingSpaceTypeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deactivateParkingSpaceType>>, DeactivateParkingSpaceTypeMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  deactivateParkingSpaceType(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeactivateParkingSpaceTypeMutationResult = NonNullable<Awaited<ReturnType<typeof deactivateParkingSpaceType>>>
+
+    export type DeactivateParkingSpaceTypeMutationError = unknown
+    export type DeactivateParkingSpaceTypeMutationVariables = {id: number}
+
+    /** @summary Deactivate a parking space type */
+export const useDeactivateParkingSpaceType = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deactivateParkingSpaceType>>, TError,DeactivateParkingSpaceTypeMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deactivateParkingSpaceType>>,
+        TError,
+        DeactivateParkingSpaceTypeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeactivateParkingSpaceTypeMutationOptions(options), queryClient);
+    }
 
 export type listVehiclesResponse200 = {
-  data: PageVehicleResponseDTO;
-  status: 200;
-};
+  data: PageVehicleResponseDTO
+  status: 200
+}
 
-export type listVehiclesResponseSuccess = listVehiclesResponse200 & {
+export type listVehiclesResponseSuccess = (listVehiclesResponse200) & {
   headers: Headers;
 };
+;
 
-export type listVehiclesResponse = listVehiclesResponseSuccess;
+export type listVehiclesResponse = (listVehiclesResponseSuccess)
 
-export const getListVehiclesUrl = (params?: ListVehiclesParams) => {
+export const getListVehiclesUrl = (params?: ListVehiclesParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -1889,231 +2131,463 @@ export const getListVehiclesUrl = (params?: ListVehiclesParams) => {
 
     if (Array.isArray(value) && explodeParameters.includes(key)) {
       value.forEach((v) => {
-        normalizedParams.append(key, v === null ? "null" : String(v));
+        normalizedParams.append(key, v === null ? 'null' : String(v));
       });
       return;
     }
 
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/vehicle?${stringifiedParams}` : `/vehicle`;
-};
+  return stringifiedParams.length > 0 ? `/vehicle?${stringifiedParams}` : `/vehicle`
+}
 
 /**
  * @summary List all active vehicles
  */
-export const listVehicles = async (
-  params?: ListVehiclesParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<listVehiclesResponse> => {
-  return customFetch<listVehiclesResponse>(getListVehiclesUrl(params), {
+export const listVehicles = async (params?: ListVehiclesParams, options?: Parameters<typeof customFetch>[1]): Promise<listVehiclesResponse> => {
+
+  return customFetch<listVehiclesResponse>(getListVehiclesUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export const getListVehiclesQueryKey = (params?: ListVehiclesParams) => {
-  return [`/vehicle`, ...(params ? [params] : [])] as const;
-};
 
-export const getListVehiclesQueryOptions = <
-  TData = Awaited<ReturnType<typeof listVehicles>>,
-  TError = unknown,
->(
-  params?: ListVehiclesParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listVehicles>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
+  }
+);}
+
+
+
+
+
+export const getListVehiclesQueryKey = (params?: ListVehiclesParams,) => {
+    return [
+    `/vehicle`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListVehiclesQueryOptions = <TData = Awaited<ReturnType<typeof listVehicles>>, TError = unknown>(params?: ListVehiclesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listVehicles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getListVehiclesQueryKey(params);
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof listVehicles>>> = ({ signal }) =>
-    listVehicles(params, { signal, ...requestOptions });
+  const queryKey =  queryOptions?.queryKey ?? getListVehiclesQueryKey(params);
 
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof listVehicles>>,
-    TError,
-    TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
-};
 
-export type ListVehiclesQueryResult = NonNullable<Awaited<ReturnType<typeof listVehicles>>>;
-export type ListVehiclesQueryError = unknown;
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listVehicles>>> = ({ signal }) => listVehicles(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listVehicles>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListVehiclesQueryResult = NonNullable<Awaited<ReturnType<typeof listVehicles>>>
+export type ListVehiclesQueryError = unknown
+
 
 /** @summary List all active vehicles */
 export function useListVehicles<TData = Awaited<ReturnType<typeof listVehicles>>, TError = unknown>(
-  params: undefined | ListVehiclesParams,
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof listVehicles>>, TError, TData>> &
-      Pick<
+ params: undefined |  ListVehiclesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listVehicles>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof listVehicles>>,
           TError,
           Awaited<ReturnType<typeof listVehicles>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active vehicles */
 export function useListVehicles<TData = Awaited<ReturnType<typeof listVehicles>>, TError = unknown>(
-  params?: ListVehiclesParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listVehicles>>, TError, TData>> &
-      Pick<
+ params?: ListVehiclesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listVehicles>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof listVehicles>>,
           TError,
           Awaited<ReturnType<typeof listVehicles>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active vehicles */
 export function useListVehicles<TData = Awaited<ReturnType<typeof listVehicles>>, TError = unknown>(
-  params?: ListVehiclesParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listVehicles>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+ params?: ListVehiclesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listVehicles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active vehicles */
 export function useListVehicles<TData = Awaited<ReturnType<typeof listVehicles>>, TError = unknown>(
-  params?: ListVehiclesParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listVehicles>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getListVehiclesQueryOptions(params, options);
+ params?: ListVehiclesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listVehicles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getListVehiclesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type registerVehicleResponse200 = {
-  data: VehicleResponseDTO;
-  status: 200;
-};
 
-export type registerVehicleResponseSuccess = registerVehicleResponse200 & {
+
+
+
+
+
+export type registerVehicleResponse200 = {
+  data: VehicleResponseDTO
+  status: 200
+}
+
+export type registerVehicleResponseSuccess = (registerVehicleResponse200) & {
   headers: Headers;
 };
+;
 
-export type registerVehicleResponse = registerVehicleResponseSuccess;
+export type registerVehicleResponse = (registerVehicleResponseSuccess)
 
 export const getRegisterVehicleUrl = () => {
-  return `/vehicle`;
-};
+
+
+
+
+  return `/vehicle`
+}
 
 /**
  * @summary Register a vehicle
  */
-export const registerVehicle = async (
-  vehicleRequestDTO: VehicleRequestDTO,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<registerVehicleResponse> => {
-  return customFetch<registerVehicleResponse>(getRegisterVehicleUrl(), {
+export const registerVehicle = async (vehicleRequestDTO: VehicleRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<registerVehicleResponse> => {
+
+  return customFetch<registerVehicleResponse>(getRegisterVehicleUrl(),
+  {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(vehicleRequestDTO),
-  });
-};
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(vehicleRequestDTO)
+  }
+);}
 
-export const getRegisterVehicleMutationKey = () => ["registerVehicle"] as const;
 
-export const getRegisterVehicleMutationOptions = <TError = unknown, TContext = unknown>(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof registerVehicle>>,
-    TError,
-    RegisterVehicleMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof registerVehicle>>,
-  TError,
-  RegisterVehicleMutationVariables,
-  TContext
-> => {
-  const mutationKey = getRegisterVehicleMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof registerVehicle>>,
-    RegisterVehicleMutationVariables
-  > = (props) => {
-    const { data } = props ?? {};
 
-    return registerVehicle(data, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getRegisterVehicleMutationKey = () => ['registerVehicle'] as const;
 
-export type RegisterVehicleMutationResult = NonNullable<
-  Awaited<ReturnType<typeof registerVehicle>>
->;
-export type RegisterVehicleMutationBody = VehicleRequestDTO;
-export type RegisterVehicleMutationError = unknown;
-export type RegisterVehicleMutationVariables = { data: VehicleRequestDTO };
+export const getRegisterVehicleMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerVehicle>>, TError,RegisterVehicleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof registerVehicle>>, TError,RegisterVehicleMutationVariables, TContext> => {
 
-/** @summary Register a vehicle */
-export const useRegisterVehicle = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof registerVehicle>>,
-      TError,
-      RegisterVehicleMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof registerVehicle>>,
-  TError,
-  RegisterVehicleMutationVariables,
-  TContext
-> => {
-  return useMutation(getRegisterVehicleMutationOptions(options), queryClient);
-};
+const mutationKey = getRegisterVehicleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
 
-export type listTicketsResponse200 = {
-  data: PageTicketResponseDTO;
-  status: 200;
-};
 
-export type listTicketsResponseSuccess = listTicketsResponse200 & {
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof registerVehicle>>, RegisterVehicleMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  registerVehicle(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RegisterVehicleMutationResult = NonNullable<Awaited<ReturnType<typeof registerVehicle>>>
+    export type RegisterVehicleMutationBody = VehicleRequestDTO
+    export type RegisterVehicleMutationError = unknown
+    export type RegisterVehicleMutationVariables = {data: VehicleRequestDTO}
+
+    /** @summary Register a vehicle */
+export const useRegisterVehicle = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerVehicle>>, TError,RegisterVehicleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof registerVehicle>>,
+        TError,
+        RegisterVehicleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRegisterVehicleMutationOptions(options), queryClient);
+    }
+
+export type createTicketResponse200 = {
+  data: TicketResponseDTO
+  status: 200
+}
+
+export type createTicketResponseSuccess = (createTicketResponse200) & {
   headers: Headers;
 };
+;
 
-export type listTicketsResponse = listTicketsResponseSuccess;
+export type createTicketResponse = (createTicketResponseSuccess)
 
-export const getListTicketsUrl = (params?: ListTicketsParams) => {
+export const getCreateTicketUrl = () => {
+
+
+
+
+  return `/usecases/uc14/tickets`
+}
+
+/**
+ * @summary Create a ticket if the vehicle has no other open ticket
+ */
+export const createTicket = async (ticketRequestDTO: TicketRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<createTicketResponse> => {
+
+  return customFetch<createTicketResponse>(getCreateTicketUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(ticketRequestDTO)
+  }
+);}
+
+
+
+
+
+export const getCreateTicketMutationKey = () => ['createTicket'] as const;
+
+export const getCreateTicketMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTicket>>, TError,CreateTicketMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createTicket>>, TError,CreateTicketMutationVariables, TContext> => {
+
+const mutationKey = getCreateTicketMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createTicket>>, CreateTicketMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createTicket(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateTicketMutationResult = NonNullable<Awaited<ReturnType<typeof createTicket>>>
+    export type CreateTicketMutationBody = TicketRequestDTO
+    export type CreateTicketMutationError = unknown
+    export type CreateTicketMutationVariables = {data: TicketRequestDTO}
+
+    /** @summary Create a ticket if the vehicle has no other open ticket */
+export const useCreateTicket = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTicket>>, TError,CreateTicketMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createTicket>>,
+        TError,
+        CreateTicketMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateTicketMutationOptions(options), queryClient);
+    }
+
+export type createTicket1Response200 = {
+  data: TicketResponseDTO
+  status: 200
+}
+
+export type createTicket1ResponseSuccess = (createTicket1Response200) & {
+  headers: Headers;
+};
+;
+
+export type createTicket1Response = (createTicket1ResponseSuccess)
+
+export const getCreateTicket1Url = () => {
+
+
+
+
+  return `/usecases/uc12/tickets`
+}
+
+/**
+ * @summary Create a ticket after validating its time sequence
+ */
+export const createTicket1 = async (ticketRequestDTO: TicketRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<createTicket1Response> => {
+
+  return customFetch<createTicket1Response>(getCreateTicket1Url(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(ticketRequestDTO)
+  }
+);}
+
+
+
+
+
+export const getCreateTicket1MutationKey = () => ['createTicket1'] as const;
+
+export const getCreateTicket1MutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTicket1>>, TError,CreateTicket1MutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createTicket1>>, TError,CreateTicket1MutationVariables, TContext> => {
+
+const mutationKey = getCreateTicket1MutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createTicket1>>, CreateTicket1MutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createTicket1(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateTicket1MutationResult = NonNullable<Awaited<ReturnType<typeof createTicket1>>>
+    export type CreateTicket1MutationBody = TicketRequestDTO
+    export type CreateTicket1MutationError = unknown
+    export type CreateTicket1MutationVariables = {data: TicketRequestDTO}
+
+    /** @summary Create a ticket after validating its time sequence */
+export const useCreateTicket1 = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTicket1>>, TError,CreateTicket1MutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createTicket1>>,
+        TError,
+        CreateTicket1MutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateTicket1MutationOptions(options), queryClient);
+    }
+
+export type createPaymentResponse200 = {
+  data: PaymentResponseDTO
+  status: 200
+}
+
+export type createPaymentResponseSuccess = (createPaymentResponse200) & {
+  headers: Headers;
+};
+;
+
+export type createPaymentResponse = (createPaymentResponseSuccess)
+
+export const getCreatePaymentUrl = () => {
+
+
+
+
+  return `/usecases/uc12/payments`
+}
+
+/**
+ * @summary Create a payment after validating its time sequence
+ */
+export const createPayment = async (paymentRequestDTO: PaymentRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<createPaymentResponse> => {
+
+  return customFetch<createPaymentResponse>(getCreatePaymentUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(paymentRequestDTO)
+  }
+);}
+
+
+
+
+
+export const getCreatePaymentMutationKey = () => ['createPayment'] as const;
+
+export const getCreatePaymentMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPayment>>, TError,CreatePaymentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createPayment>>, TError,CreatePaymentMutationVariables, TContext> => {
+
+const mutationKey = getCreatePaymentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createPayment>>, CreatePaymentMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createPayment(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreatePaymentMutationResult = NonNullable<Awaited<ReturnType<typeof createPayment>>>
+    export type CreatePaymentMutationBody = PaymentRequestDTO
+    export type CreatePaymentMutationError = unknown
+    export type CreatePaymentMutationVariables = {data: PaymentRequestDTO}
+
+    /** @summary Create a payment after validating its time sequence */
+export const useCreatePayment = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPayment>>, TError,CreatePaymentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createPayment>>,
+        TError,
+        CreatePaymentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreatePaymentMutationOptions(options), queryClient);
+    }
+
+export type listTicketsResponse200 = {
+  data: PageTicketResponseDTO
+  status: 200
+}
+
+export type listTicketsResponseSuccess = (listTicketsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type listTicketsResponse = (listTicketsResponseSuccess)
+
+export const getListTicketsUrl = (params?: ListTicketsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -2121,229 +2595,211 @@ export const getListTicketsUrl = (params?: ListTicketsParams) => {
 
     if (Array.isArray(value) && explodeParameters.includes(key)) {
       value.forEach((v) => {
-        normalizedParams.append(key, v === null ? "null" : String(v));
+        normalizedParams.append(key, v === null ? 'null' : String(v));
       });
       return;
     }
 
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/ticket?${stringifiedParams}` : `/ticket`;
-};
+  return stringifiedParams.length > 0 ? `/ticket?${stringifiedParams}` : `/ticket`
+}
 
 /**
  * @summary List all active tickets
  */
-export const listTickets = async (
-  params?: ListTicketsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<listTicketsResponse> => {
-  return customFetch<listTicketsResponse>(getListTicketsUrl(params), {
+export const listTickets = async (params?: ListTicketsParams, options?: Parameters<typeof customFetch>[1]): Promise<listTicketsResponse> => {
+
+  return customFetch<listTicketsResponse>(getListTicketsUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export const getListTicketsQueryKey = (params?: ListTicketsParams) => {
-  return [`/ticket`, ...(params ? [params] : [])] as const;
-};
 
-export const getListTicketsQueryOptions = <
-  TData = Awaited<ReturnType<typeof listTickets>>,
-  TError = unknown,
->(
-  params?: ListTicketsParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listTickets>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
+  }
+);}
+
+
+
+
+
+export const getListTicketsQueryKey = (params?: ListTicketsParams,) => {
+    return [
+    `/ticket`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListTicketsQueryOptions = <TData = Awaited<ReturnType<typeof listTickets>>, TError = unknown>(params?: ListTicketsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTickets>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getListTicketsQueryKey(params);
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof listTickets>>> = ({ signal }) =>
-    listTickets(params, { signal, ...requestOptions });
+  const queryKey =  queryOptions?.queryKey ?? getListTicketsQueryKey(params);
 
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof listTickets>>,
-    TError,
-    TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
-};
 
-export type ListTicketsQueryResult = NonNullable<Awaited<ReturnType<typeof listTickets>>>;
-export type ListTicketsQueryError = unknown;
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTickets>>> = ({ signal }) => listTickets(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTickets>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListTicketsQueryResult = NonNullable<Awaited<ReturnType<typeof listTickets>>>
+export type ListTicketsQueryError = unknown
+
 
 /** @summary List all active tickets */
 export function useListTickets<TData = Awaited<ReturnType<typeof listTickets>>, TError = unknown>(
-  params: undefined | ListTicketsParams,
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof listTickets>>, TError, TData>> &
-      Pick<
+ params: undefined |  ListTicketsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTickets>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof listTickets>>,
           TError,
           Awaited<ReturnType<typeof listTickets>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active tickets */
 export function useListTickets<TData = Awaited<ReturnType<typeof listTickets>>, TError = unknown>(
-  params?: ListTicketsParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listTickets>>, TError, TData>> &
-      Pick<
+ params?: ListTicketsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTickets>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof listTickets>>,
           TError,
           Awaited<ReturnType<typeof listTickets>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active tickets */
 export function useListTickets<TData = Awaited<ReturnType<typeof listTickets>>, TError = unknown>(
-  params?: ListTicketsParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listTickets>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+ params?: ListTicketsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTickets>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active tickets */
 export function useListTickets<TData = Awaited<ReturnType<typeof listTickets>>, TError = unknown>(
-  params?: ListTicketsParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listTickets>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getListTicketsQueryOptions(params, options);
+ params?: ListTicketsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTickets>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getListTicketsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type registerTicketResponse200 = {
-  data: TicketResponseDTO;
-  status: 200;
-};
 
-export type registerTicketResponseSuccess = registerTicketResponse200 & {
+
+
+
+
+
+export type registerTicketResponse200 = {
+  data: TicketResponseDTO
+  status: 200
+}
+
+export type registerTicketResponseSuccess = (registerTicketResponse200) & {
   headers: Headers;
 };
+;
 
-export type registerTicketResponse = registerTicketResponseSuccess;
+export type registerTicketResponse = (registerTicketResponseSuccess)
 
 export const getRegisterTicketUrl = () => {
-  return `/ticket`;
-};
+
+
+
+
+  return `/ticket`
+}
 
 /**
  * @summary Open a ticket
  */
-export const registerTicket = async (
-  ticketRequestDTO: TicketRequestDTO,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<registerTicketResponse> => {
-  return customFetch<registerTicketResponse>(getRegisterTicketUrl(), {
+export const registerTicket = async (ticketRequestDTO: TicketRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<registerTicketResponse> => {
+
+  return customFetch<registerTicketResponse>(getRegisterTicketUrl(),
+  {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(ticketRequestDTO),
-  });
-};
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(ticketRequestDTO)
+  }
+);}
 
-export const getRegisterTicketMutationKey = () => ["registerTicket"] as const;
 
-export const getRegisterTicketMutationOptions = <TError = unknown, TContext = unknown>(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof registerTicket>>,
-    TError,
-    RegisterTicketMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof registerTicket>>,
-  TError,
-  RegisterTicketMutationVariables,
-  TContext
-> => {
-  const mutationKey = getRegisterTicketMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof registerTicket>>,
-    RegisterTicketMutationVariables
-  > = (props) => {
-    const { data } = props ?? {};
 
-    return registerTicket(data, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getRegisterTicketMutationKey = () => ['registerTicket'] as const;
 
-export type RegisterTicketMutationResult = NonNullable<Awaited<ReturnType<typeof registerTicket>>>;
-export type RegisterTicketMutationBody = TicketRequestDTO;
-export type RegisterTicketMutationError = unknown;
-export type RegisterTicketMutationVariables = { data: TicketRequestDTO };
+export const getRegisterTicketMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerTicket>>, TError,RegisterTicketMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof registerTicket>>, TError,RegisterTicketMutationVariables, TContext> => {
 
-/** @summary Open a ticket */
-export const useRegisterTicket = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof registerTicket>>,
-      TError,
-      RegisterTicketMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof registerTicket>>,
-  TError,
-  RegisterTicketMutationVariables,
-  TContext
-> => {
-  return useMutation(getRegisterTicketMutationOptions(options), queryClient);
-};
+const mutationKey = getRegisterTicketMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof registerTicket>>, RegisterTicketMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  registerTicket(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RegisterTicketMutationResult = NonNullable<Awaited<ReturnType<typeof registerTicket>>>
+    export type RegisterTicketMutationBody = TicketRequestDTO
+    export type RegisterTicketMutationError = unknown
+    export type RegisterTicketMutationVariables = {data: TicketRequestDTO}
+
+    /** @summary Open a ticket */
+export const useRegisterTicket = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerTicket>>, TError,RegisterTicketMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof registerTicket>>,
+        TError,
+        RegisterTicketMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRegisterTicketMutationOptions(options), queryClient);
+    }
 
 export type listTariffsResponse200 = {
-  data: PageTariffResponseDTO;
-  status: 200;
-};
+  data: PageTariffResponseDTO
+  status: 200
+}
 
-export type listTariffsResponseSuccess = listTariffsResponse200 & {
+export type listTariffsResponseSuccess = (listTariffsResponse200) & {
   headers: Headers;
 };
+;
 
-export type listTariffsResponse = listTariffsResponseSuccess;
+export type listTariffsResponse = (listTariffsResponseSuccess)
 
-export const getListTariffsUrl = (params?: ListTariffsParams) => {
+export const getListTariffsUrl = (params?: ListTariffsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -2351,229 +2807,211 @@ export const getListTariffsUrl = (params?: ListTariffsParams) => {
 
     if (Array.isArray(value) && explodeParameters.includes(key)) {
       value.forEach((v) => {
-        normalizedParams.append(key, v === null ? "null" : String(v));
+        normalizedParams.append(key, v === null ? 'null' : String(v));
       });
       return;
     }
 
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/tariff?${stringifiedParams}` : `/tariff`;
-};
+  return stringifiedParams.length > 0 ? `/tariff?${stringifiedParams}` : `/tariff`
+}
 
 /**
  * @summary List all active tariffs
  */
-export const listTariffs = async (
-  params?: ListTariffsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<listTariffsResponse> => {
-  return customFetch<listTariffsResponse>(getListTariffsUrl(params), {
+export const listTariffs = async (params?: ListTariffsParams, options?: Parameters<typeof customFetch>[1]): Promise<listTariffsResponse> => {
+
+  return customFetch<listTariffsResponse>(getListTariffsUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export const getListTariffsQueryKey = (params?: ListTariffsParams) => {
-  return [`/tariff`, ...(params ? [params] : [])] as const;
-};
 
-export const getListTariffsQueryOptions = <
-  TData = Awaited<ReturnType<typeof listTariffs>>,
-  TError = unknown,
->(
-  params?: ListTariffsParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listTariffs>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
+  }
+);}
+
+
+
+
+
+export const getListTariffsQueryKey = (params?: ListTariffsParams,) => {
+    return [
+    `/tariff`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListTariffsQueryOptions = <TData = Awaited<ReturnType<typeof listTariffs>>, TError = unknown>(params?: ListTariffsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTariffs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getListTariffsQueryKey(params);
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof listTariffs>>> = ({ signal }) =>
-    listTariffs(params, { signal, ...requestOptions });
+  const queryKey =  queryOptions?.queryKey ?? getListTariffsQueryKey(params);
 
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof listTariffs>>,
-    TError,
-    TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
-};
 
-export type ListTariffsQueryResult = NonNullable<Awaited<ReturnType<typeof listTariffs>>>;
-export type ListTariffsQueryError = unknown;
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTariffs>>> = ({ signal }) => listTariffs(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTariffs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListTariffsQueryResult = NonNullable<Awaited<ReturnType<typeof listTariffs>>>
+export type ListTariffsQueryError = unknown
+
 
 /** @summary List all active tariffs */
 export function useListTariffs<TData = Awaited<ReturnType<typeof listTariffs>>, TError = unknown>(
-  params: undefined | ListTariffsParams,
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof listTariffs>>, TError, TData>> &
-      Pick<
+ params: undefined |  ListTariffsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTariffs>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof listTariffs>>,
           TError,
           Awaited<ReturnType<typeof listTariffs>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active tariffs */
 export function useListTariffs<TData = Awaited<ReturnType<typeof listTariffs>>, TError = unknown>(
-  params?: ListTariffsParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listTariffs>>, TError, TData>> &
-      Pick<
+ params?: ListTariffsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTariffs>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof listTariffs>>,
           TError,
           Awaited<ReturnType<typeof listTariffs>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active tariffs */
 export function useListTariffs<TData = Awaited<ReturnType<typeof listTariffs>>, TError = unknown>(
-  params?: ListTariffsParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listTariffs>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+ params?: ListTariffsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTariffs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active tariffs */
 export function useListTariffs<TData = Awaited<ReturnType<typeof listTariffs>>, TError = unknown>(
-  params?: ListTariffsParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listTariffs>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getListTariffsQueryOptions(params, options);
+ params?: ListTariffsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTariffs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getListTariffsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type registerTariffResponse200 = {
-  data: TariffResponseDTO;
-  status: 200;
-};
 
-export type registerTariffResponseSuccess = registerTariffResponse200 & {
+
+
+
+
+
+export type registerTariffResponse200 = {
+  data: TariffResponseDTO
+  status: 200
+}
+
+export type registerTariffResponseSuccess = (registerTariffResponse200) & {
   headers: Headers;
 };
+;
 
-export type registerTariffResponse = registerTariffResponseSuccess;
+export type registerTariffResponse = (registerTariffResponseSuccess)
 
 export const getRegisterTariffUrl = () => {
-  return `/tariff`;
-};
+
+
+
+
+  return `/tariff`
+}
 
 /**
  * @summary Register a tariff
  */
-export const registerTariff = async (
-  tariffRequestDTO: TariffRequestDTO,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<registerTariffResponse> => {
-  return customFetch<registerTariffResponse>(getRegisterTariffUrl(), {
+export const registerTariff = async (tariffRequestDTO: TariffRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<registerTariffResponse> => {
+
+  return customFetch<registerTariffResponse>(getRegisterTariffUrl(),
+  {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(tariffRequestDTO),
-  });
-};
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(tariffRequestDTO)
+  }
+);}
 
-export const getRegisterTariffMutationKey = () => ["registerTariff"] as const;
 
-export const getRegisterTariffMutationOptions = <TError = unknown, TContext = unknown>(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof registerTariff>>,
-    TError,
-    RegisterTariffMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof registerTariff>>,
-  TError,
-  RegisterTariffMutationVariables,
-  TContext
-> => {
-  const mutationKey = getRegisterTariffMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof registerTariff>>,
-    RegisterTariffMutationVariables
-  > = (props) => {
-    const { data } = props ?? {};
 
-    return registerTariff(data, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getRegisterTariffMutationKey = () => ['registerTariff'] as const;
 
-export type RegisterTariffMutationResult = NonNullable<Awaited<ReturnType<typeof registerTariff>>>;
-export type RegisterTariffMutationBody = TariffRequestDTO;
-export type RegisterTariffMutationError = unknown;
-export type RegisterTariffMutationVariables = { data: TariffRequestDTO };
+export const getRegisterTariffMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerTariff>>, TError,RegisterTariffMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof registerTariff>>, TError,RegisterTariffMutationVariables, TContext> => {
 
-/** @summary Register a tariff */
-export const useRegisterTariff = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof registerTariff>>,
-      TError,
-      RegisterTariffMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof registerTariff>>,
-  TError,
-  RegisterTariffMutationVariables,
-  TContext
-> => {
-  return useMutation(getRegisterTariffMutationOptions(options), queryClient);
-};
+const mutationKey = getRegisterTariffMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof registerTariff>>, RegisterTariffMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  registerTariff(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RegisterTariffMutationResult = NonNullable<Awaited<ReturnType<typeof registerTariff>>>
+    export type RegisterTariffMutationBody = TariffRequestDTO
+    export type RegisterTariffMutationError = unknown
+    export type RegisterTariffMutationVariables = {data: TariffRequestDTO}
+
+    /** @summary Register a tariff */
+export const useRegisterTariff = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerTariff>>, TError,RegisterTariffMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof registerTariff>>,
+        TError,
+        RegisterTariffMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRegisterTariffMutationOptions(options), queryClient);
+    }
 
 export type listPaymentsResponse200 = {
-  data: PagePaymentResponseDTO;
-  status: 200;
-};
+  data: PagePaymentResponseDTO
+  status: 200
+}
 
-export type listPaymentsResponseSuccess = listPaymentsResponse200 & {
+export type listPaymentsResponseSuccess = (listPaymentsResponse200) & {
   headers: Headers;
 };
+;
 
-export type listPaymentsResponse = listPaymentsResponseSuccess;
+export type listPaymentsResponse = (listPaymentsResponseSuccess)
 
-export const getListPaymentsUrl = (params?: ListPaymentsParams) => {
+export const getListPaymentsUrl = (params?: ListPaymentsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -2581,231 +3019,211 @@ export const getListPaymentsUrl = (params?: ListPaymentsParams) => {
 
     if (Array.isArray(value) && explodeParameters.includes(key)) {
       value.forEach((v) => {
-        normalizedParams.append(key, v === null ? "null" : String(v));
+        normalizedParams.append(key, v === null ? 'null' : String(v));
       });
       return;
     }
 
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/payment?${stringifiedParams}` : `/payment`;
-};
+  return stringifiedParams.length > 0 ? `/payment?${stringifiedParams}` : `/payment`
+}
 
 /**
  * @summary List all active payments
  */
-export const listPayments = async (
-  params?: ListPaymentsParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<listPaymentsResponse> => {
-  return customFetch<listPaymentsResponse>(getListPaymentsUrl(params), {
+export const listPayments = async (params?: ListPaymentsParams, options?: Parameters<typeof customFetch>[1]): Promise<listPaymentsResponse> => {
+
+  return customFetch<listPaymentsResponse>(getListPaymentsUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export const getListPaymentsQueryKey = (params?: ListPaymentsParams) => {
-  return [`/payment`, ...(params ? [params] : [])] as const;
-};
 
-export const getListPaymentsQueryOptions = <
-  TData = Awaited<ReturnType<typeof listPayments>>,
-  TError = unknown,
->(
-  params?: ListPaymentsParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listPayments>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
+  }
+);}
+
+
+
+
+
+export const getListPaymentsQueryKey = (params?: ListPaymentsParams,) => {
+    return [
+    `/payment`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListPaymentsQueryOptions = <TData = Awaited<ReturnType<typeof listPayments>>, TError = unknown>(params?: ListPaymentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPayments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getListPaymentsQueryKey(params);
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof listPayments>>> = ({ signal }) =>
-    listPayments(params, { signal, ...requestOptions });
+  const queryKey =  queryOptions?.queryKey ?? getListPaymentsQueryKey(params);
 
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof listPayments>>,
-    TError,
-    TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
-};
 
-export type ListPaymentsQueryResult = NonNullable<Awaited<ReturnType<typeof listPayments>>>;
-export type ListPaymentsQueryError = unknown;
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listPayments>>> = ({ signal }) => listPayments(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listPayments>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListPaymentsQueryResult = NonNullable<Awaited<ReturnType<typeof listPayments>>>
+export type ListPaymentsQueryError = unknown
+
 
 /** @summary List all active payments */
 export function useListPayments<TData = Awaited<ReturnType<typeof listPayments>>, TError = unknown>(
-  params: undefined | ListPaymentsParams,
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof listPayments>>, TError, TData>> &
-      Pick<
+ params: undefined |  ListPaymentsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPayments>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof listPayments>>,
           TError,
           Awaited<ReturnType<typeof listPayments>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active payments */
 export function useListPayments<TData = Awaited<ReturnType<typeof listPayments>>, TError = unknown>(
-  params?: ListPaymentsParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listPayments>>, TError, TData>> &
-      Pick<
+ params?: ListPaymentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPayments>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof listPayments>>,
           TError,
           Awaited<ReturnType<typeof listPayments>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active payments */
 export function useListPayments<TData = Awaited<ReturnType<typeof listPayments>>, TError = unknown>(
-  params?: ListPaymentsParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listPayments>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+ params?: ListPaymentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPayments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active payments */
 export function useListPayments<TData = Awaited<ReturnType<typeof listPayments>>, TError = unknown>(
-  params?: ListPaymentsParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listPayments>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getListPaymentsQueryOptions(params, options);
+ params?: ListPaymentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPayments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getListPaymentsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type registerPaymentResponse200 = {
-  data: PaymentResponseDTO;
-  status: 200;
-};
 
-export type registerPaymentResponseSuccess = registerPaymentResponse200 & {
+
+
+
+
+
+export type registerPaymentResponse200 = {
+  data: PaymentResponseDTO
+  status: 200
+}
+
+export type registerPaymentResponseSuccess = (registerPaymentResponse200) & {
   headers: Headers;
 };
+;
 
-export type registerPaymentResponse = registerPaymentResponseSuccess;
+export type registerPaymentResponse = (registerPaymentResponseSuccess)
 
 export const getRegisterPaymentUrl = () => {
-  return `/payment`;
-};
+
+
+
+
+  return `/payment`
+}
 
 /**
  * @summary Register a payment
  */
-export const registerPayment = async (
-  paymentRequestDTO: PaymentRequestDTO,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<registerPaymentResponse> => {
-  return customFetch<registerPaymentResponse>(getRegisterPaymentUrl(), {
+export const registerPayment = async (paymentRequestDTO: PaymentRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<registerPaymentResponse> => {
+
+  return customFetch<registerPaymentResponse>(getRegisterPaymentUrl(),
+  {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(paymentRequestDTO),
-  });
-};
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(paymentRequestDTO)
+  }
+);}
 
-export const getRegisterPaymentMutationKey = () => ["registerPayment"] as const;
 
-export const getRegisterPaymentMutationOptions = <TError = unknown, TContext = unknown>(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof registerPayment>>,
-    TError,
-    RegisterPaymentMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof registerPayment>>,
-  TError,
-  RegisterPaymentMutationVariables,
-  TContext
-> => {
-  const mutationKey = getRegisterPaymentMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof registerPayment>>,
-    RegisterPaymentMutationVariables
-  > = (props) => {
-    const { data } = props ?? {};
 
-    return registerPayment(data, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getRegisterPaymentMutationKey = () => ['registerPayment'] as const;
 
-export type RegisterPaymentMutationResult = NonNullable<
-  Awaited<ReturnType<typeof registerPayment>>
->;
-export type RegisterPaymentMutationBody = PaymentRequestDTO;
-export type RegisterPaymentMutationError = unknown;
-export type RegisterPaymentMutationVariables = { data: PaymentRequestDTO };
+export const getRegisterPaymentMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerPayment>>, TError,RegisterPaymentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof registerPayment>>, TError,RegisterPaymentMutationVariables, TContext> => {
 
-/** @summary Register a payment */
-export const useRegisterPayment = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof registerPayment>>,
-      TError,
-      RegisterPaymentMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof registerPayment>>,
-  TError,
-  RegisterPaymentMutationVariables,
-  TContext
-> => {
-  return useMutation(getRegisterPaymentMutationOptions(options), queryClient);
-};
+const mutationKey = getRegisterPaymentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof registerPayment>>, RegisterPaymentMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  registerPayment(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RegisterPaymentMutationResult = NonNullable<Awaited<ReturnType<typeof registerPayment>>>
+    export type RegisterPaymentMutationBody = PaymentRequestDTO
+    export type RegisterPaymentMutationError = unknown
+    export type RegisterPaymentMutationVariables = {data: PaymentRequestDTO}
+
+    /** @summary Register a payment */
+export const useRegisterPayment = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerPayment>>, TError,RegisterPaymentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof registerPayment>>,
+        TError,
+        RegisterPaymentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRegisterPaymentMutationOptions(options), queryClient);
+    }
 
 export type listParkingSpacesResponse200 = {
-  data: PageParkingSpaceResponseDTO;
-  status: 200;
-};
+  data: PageParkingSpaceResponseDTO
+  status: 200
+}
 
-export type listParkingSpacesResponseSuccess = listParkingSpacesResponse200 & {
+export type listParkingSpacesResponseSuccess = (listParkingSpacesResponse200) & {
   headers: Headers;
 };
+;
 
-export type listParkingSpacesResponse = listParkingSpacesResponseSuccess;
+export type listParkingSpacesResponse = (listParkingSpacesResponseSuccess)
 
-export const getListParkingSpacesUrl = (params?: ListParkingSpacesParams) => {
+export const getListParkingSpacesUrl = (params?: ListParkingSpacesParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -2813,248 +3231,211 @@ export const getListParkingSpacesUrl = (params?: ListParkingSpacesParams) => {
 
     if (Array.isArray(value) && explodeParameters.includes(key)) {
       value.forEach((v) => {
-        normalizedParams.append(key, v === null ? "null" : String(v));
+        normalizedParams.append(key, v === null ? 'null' : String(v));
       });
       return;
     }
 
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/parking-space?${stringifiedParams}` : `/parking-space`;
-};
+  return stringifiedParams.length > 0 ? `/parking-space?${stringifiedParams}` : `/parking-space`
+}
 
 /**
  * @summary List all active parking spaces
  */
-export const listParkingSpaces = async (
-  params?: ListParkingSpacesParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<listParkingSpacesResponse> => {
-  return customFetch<listParkingSpacesResponse>(getListParkingSpacesUrl(params), {
+export const listParkingSpaces = async (params?: ListParkingSpacesParams, options?: Parameters<typeof customFetch>[1]): Promise<listParkingSpacesResponse> => {
+
+  return customFetch<listParkingSpacesResponse>(getListParkingSpacesUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export const getListParkingSpacesQueryKey = (params?: ListParkingSpacesParams) => {
-  return [`/parking-space`, ...(params ? [params] : [])] as const;
-};
 
-export const getListParkingSpacesQueryOptions = <
-  TData = Awaited<ReturnType<typeof listParkingSpaces>>,
-  TError = unknown,
->(
-  params?: ListParkingSpacesParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaces>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
+  }
+);}
+
+
+
+
+
+export const getListParkingSpacesQueryKey = (params?: ListParkingSpacesParams,) => {
+    return [
+    `/parking-space`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListParkingSpacesQueryOptions = <TData = Awaited<ReturnType<typeof listParkingSpaces>>, TError = unknown>(params?: ListParkingSpacesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaces>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getListParkingSpacesQueryKey(params);
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof listParkingSpaces>>> = ({ signal }) =>
-    listParkingSpaces(params, { signal, ...requestOptions });
+  const queryKey =  queryOptions?.queryKey ?? getListParkingSpacesQueryKey(params);
 
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof listParkingSpaces>>,
-    TError,
-    TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
-};
 
-export type ListParkingSpacesQueryResult = NonNullable<
-  Awaited<ReturnType<typeof listParkingSpaces>>
->;
-export type ListParkingSpacesQueryError = unknown;
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listParkingSpaces>>> = ({ signal }) => listParkingSpaces(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaces>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListParkingSpacesQueryResult = NonNullable<Awaited<ReturnType<typeof listParkingSpaces>>>
+export type ListParkingSpacesQueryError = unknown
+
 
 /** @summary List all active parking spaces */
-export function useListParkingSpaces<
-  TData = Awaited<ReturnType<typeof listParkingSpaces>>,
-  TError = unknown,
->(
-  params: undefined | ListParkingSpacesParams,
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaces>>, TError, TData>> &
-      Pick<
+export function useListParkingSpaces<TData = Awaited<ReturnType<typeof listParkingSpaces>>, TError = unknown>(
+ params: undefined |  ListParkingSpacesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaces>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof listParkingSpaces>>,
           TError,
           Awaited<ReturnType<typeof listParkingSpaces>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active parking spaces */
-export function useListParkingSpaces<
-  TData = Awaited<ReturnType<typeof listParkingSpaces>>,
-  TError = unknown,
->(
-  params?: ListParkingSpacesParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaces>>, TError, TData>> &
-      Pick<
+export function useListParkingSpaces<TData = Awaited<ReturnType<typeof listParkingSpaces>>, TError = unknown>(
+ params?: ListParkingSpacesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaces>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof listParkingSpaces>>,
           TError,
           Awaited<ReturnType<typeof listParkingSpaces>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active parking spaces */
-export function useListParkingSpaces<
-  TData = Awaited<ReturnType<typeof listParkingSpaces>>,
-  TError = unknown,
->(
-  params?: ListParkingSpacesParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaces>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useListParkingSpaces<TData = Awaited<ReturnType<typeof listParkingSpaces>>, TError = unknown>(
+ params?: ListParkingSpacesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaces>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active parking spaces */
-export function useListParkingSpaces<
-  TData = Awaited<ReturnType<typeof listParkingSpaces>>,
-  TError = unknown,
->(
-  params?: ListParkingSpacesParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaces>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getListParkingSpacesQueryOptions(params, options);
+export function useListParkingSpaces<TData = Awaited<ReturnType<typeof listParkingSpaces>>, TError = unknown>(
+ params?: ListParkingSpacesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaces>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getListParkingSpacesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type registerParkingSpaceResponse200 = {
-  data: ParkingSpaceResponseDTO;
-  status: 200;
-};
 
-export type registerParkingSpaceResponseSuccess = registerParkingSpaceResponse200 & {
+
+
+
+
+
+export type registerParkingSpaceResponse200 = {
+  data: ParkingSpaceResponseDTO
+  status: 200
+}
+
+export type registerParkingSpaceResponseSuccess = (registerParkingSpaceResponse200) & {
   headers: Headers;
 };
+;
 
-export type registerParkingSpaceResponse = registerParkingSpaceResponseSuccess;
+export type registerParkingSpaceResponse = (registerParkingSpaceResponseSuccess)
 
 export const getRegisterParkingSpaceUrl = () => {
-  return `/parking-space`;
-};
+
+
+
+
+  return `/parking-space`
+}
 
 /**
  * @summary Register a parking space
  */
-export const registerParkingSpace = async (
-  parkingSpaceRequestDTO: ParkingSpaceRequestDTO,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<registerParkingSpaceResponse> => {
-  return customFetch<registerParkingSpaceResponse>(getRegisterParkingSpaceUrl(), {
+export const registerParkingSpace = async (parkingSpaceRequestDTO: ParkingSpaceRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<registerParkingSpaceResponse> => {
+
+  return customFetch<registerParkingSpaceResponse>(getRegisterParkingSpaceUrl(),
+  {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(parkingSpaceRequestDTO),
-  });
-};
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(parkingSpaceRequestDTO)
+  }
+);}
 
-export const getRegisterParkingSpaceMutationKey = () => ["registerParkingSpace"] as const;
 
-export const getRegisterParkingSpaceMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof registerParkingSpace>>,
-    TError,
-    RegisterParkingSpaceMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof registerParkingSpace>>,
-  TError,
-  RegisterParkingSpaceMutationVariables,
-  TContext
-> => {
-  const mutationKey = getRegisterParkingSpaceMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof registerParkingSpace>>,
-    RegisterParkingSpaceMutationVariables
-  > = (props) => {
-    const { data } = props ?? {};
 
-    return registerParkingSpace(data, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getRegisterParkingSpaceMutationKey = () => ['registerParkingSpace'] as const;
 
-export type RegisterParkingSpaceMutationResult = NonNullable<
-  Awaited<ReturnType<typeof registerParkingSpace>>
->;
-export type RegisterParkingSpaceMutationBody = ParkingSpaceRequestDTO;
-export type RegisterParkingSpaceMutationError = unknown;
-export type RegisterParkingSpaceMutationVariables = { data: ParkingSpaceRequestDTO };
+export const getRegisterParkingSpaceMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerParkingSpace>>, TError,RegisterParkingSpaceMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof registerParkingSpace>>, TError,RegisterParkingSpaceMutationVariables, TContext> => {
 
-/** @summary Register a parking space */
-export const useRegisterParkingSpace = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof registerParkingSpace>>,
-      TError,
-      RegisterParkingSpaceMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof registerParkingSpace>>,
-  TError,
-  RegisterParkingSpaceMutationVariables,
-  TContext
-> => {
-  return useMutation(getRegisterParkingSpaceMutationOptions(options), queryClient);
-};
+const mutationKey = getRegisterParkingSpaceMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof registerParkingSpace>>, RegisterParkingSpaceMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  registerParkingSpace(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RegisterParkingSpaceMutationResult = NonNullable<Awaited<ReturnType<typeof registerParkingSpace>>>
+    export type RegisterParkingSpaceMutationBody = ParkingSpaceRequestDTO
+    export type RegisterParkingSpaceMutationError = unknown
+    export type RegisterParkingSpaceMutationVariables = {data: ParkingSpaceRequestDTO}
+
+    /** @summary Register a parking space */
+export const useRegisterParkingSpace = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerParkingSpace>>, TError,RegisterParkingSpaceMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof registerParkingSpace>>,
+        TError,
+        RegisterParkingSpaceMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRegisterParkingSpaceMutationOptions(options), queryClient);
+    }
 
 export type listParkingSpaceTypesResponse200 = {
-  data: PageParkingSpaceTypeResponseDTO;
-  status: 200;
-};
+  data: PageParkingSpaceTypeResponseDTO
+  status: 200
+}
 
-export type listParkingSpaceTypesResponseSuccess = listParkingSpaceTypesResponse200 & {
+export type listParkingSpaceTypesResponseSuccess = (listParkingSpaceTypesResponse200) & {
   headers: Headers;
 };
+;
 
-export type listParkingSpaceTypesResponse = listParkingSpaceTypesResponseSuccess;
+export type listParkingSpaceTypesResponse = (listParkingSpaceTypesResponseSuccess)
 
-export const getListParkingSpaceTypesUrl = (params?: ListParkingSpaceTypesParams) => {
+export const getListParkingSpaceTypesUrl = (params?: ListParkingSpaceTypesParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -3062,1407 +3443,2790 @@ export const getListParkingSpaceTypesUrl = (params?: ListParkingSpaceTypesParams
 
     if (Array.isArray(value) && explodeParameters.includes(key)) {
       value.forEach((v) => {
-        normalizedParams.append(key, v === null ? "null" : String(v));
+        normalizedParams.append(key, v === null ? 'null' : String(v));
       });
       return;
     }
 
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : String(value));
+      normalizedParams.append(key, value === null ? 'null' : String(value))
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/parking-space-type?${stringifiedParams}`
-    : `/parking-space-type`;
-};
+  return stringifiedParams.length > 0 ? `/parking-space-type?${stringifiedParams}` : `/parking-space-type`
+}
 
 /**
  * @summary List all active parking space types
  */
-export const listParkingSpaceTypes = async (
-  params?: ListParkingSpaceTypesParams,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<listParkingSpaceTypesResponse> => {
-  return customFetch<listParkingSpaceTypesResponse>(getListParkingSpaceTypesUrl(params), {
+export const listParkingSpaceTypes = async (params?: ListParkingSpaceTypesParams, options?: Parameters<typeof customFetch>[1]): Promise<listParkingSpaceTypesResponse> => {
+
+  return customFetch<listParkingSpaceTypesResponse>(getListParkingSpaceTypesUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export const getListParkingSpaceTypesQueryKey = (params?: ListParkingSpaceTypesParams) => {
-  return [`/parking-space-type`, ...(params ? [params] : [])] as const;
-};
 
-export const getListParkingSpaceTypesQueryOptions = <
-  TData = Awaited<ReturnType<typeof listParkingSpaceTypes>>,
-  TError = unknown,
->(
-  params?: ListParkingSpaceTypesParams,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError, TData>
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
+  }
+);}
+
+
+
+
+
+export const getListParkingSpaceTypesQueryKey = (params?: ListParkingSpaceTypesParams,) => {
+    return [
+    `/parking-space-type`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListParkingSpaceTypesQueryOptions = <TData = Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError = unknown>(params?: ListParkingSpaceTypesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getListParkingSpaceTypesQueryKey(params);
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof listParkingSpaceTypes>>> = ({ signal }) =>
-    listParkingSpaceTypes(params, { signal, ...requestOptions });
+  const queryKey =  queryOptions?.queryKey ?? getListParkingSpaceTypesQueryKey(params);
 
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof listParkingSpaceTypes>>,
-    TError,
-    TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
-};
 
-export type ListParkingSpaceTypesQueryResult = NonNullable<
-  Awaited<ReturnType<typeof listParkingSpaceTypes>>
->;
-export type ListParkingSpaceTypesQueryError = unknown;
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listParkingSpaceTypes>>> = ({ signal }) => listParkingSpaceTypes(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListParkingSpaceTypesQueryResult = NonNullable<Awaited<ReturnType<typeof listParkingSpaceTypes>>>
+export type ListParkingSpaceTypesQueryError = unknown
+
 
 /** @summary List all active parking space types */
-export function useListParkingSpaceTypes<
-  TData = Awaited<ReturnType<typeof listParkingSpaceTypes>>,
-  TError = unknown,
->(
-  params: undefined | ListParkingSpaceTypesParams,
-  options: {
-    query: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError, TData>
-    > &
-      Pick<
+export function useListParkingSpaceTypes<TData = Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError = unknown>(
+ params: undefined |  ListParkingSpaceTypesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof listParkingSpaceTypes>>,
           TError,
           Awaited<ReturnType<typeof listParkingSpaceTypes>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active parking space types */
-export function useListParkingSpaceTypes<
-  TData = Awaited<ReturnType<typeof listParkingSpaceTypes>>,
-  TError = unknown,
->(
-  params?: ListParkingSpaceTypesParams,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError, TData>
-    > &
-      Pick<
+export function useListParkingSpaceTypes<TData = Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError = unknown>(
+ params?: ListParkingSpaceTypesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof listParkingSpaceTypes>>,
           TError,
           Awaited<ReturnType<typeof listParkingSpaceTypes>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active parking space types */
-export function useListParkingSpaceTypes<
-  TData = Awaited<ReturnType<typeof listParkingSpaceTypes>>,
-  TError = unknown,
->(
-  params?: ListParkingSpaceTypesParams,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError, TData>
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useListParkingSpaceTypes<TData = Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError = unknown>(
+ params?: ListParkingSpaceTypesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List all active parking space types */
-export function useListParkingSpaceTypes<
-  TData = Awaited<ReturnType<typeof listParkingSpaceTypes>>,
-  TError = unknown,
->(
-  params?: ListParkingSpaceTypesParams,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError, TData>
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getListParkingSpaceTypesQueryOptions(params, options);
+export function useListParkingSpaceTypes<TData = Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError = unknown>(
+ params?: ListParkingSpaceTypesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listParkingSpaceTypes>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getListParkingSpaceTypesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type registerParkingSpaceTypeResponse200 = {
-  data: ParkingSpaceTypeResponseDTO;
-  status: 200;
-};
 
-export type registerParkingSpaceTypeResponseSuccess = registerParkingSpaceTypeResponse200 & {
+
+
+
+
+
+export type registerParkingSpaceTypeResponse200 = {
+  data: ParkingSpaceTypeResponseDTO
+  status: 200
+}
+
+export type registerParkingSpaceTypeResponseSuccess = (registerParkingSpaceTypeResponse200) & {
   headers: Headers;
 };
+;
 
-export type registerParkingSpaceTypeResponse = registerParkingSpaceTypeResponseSuccess;
+export type registerParkingSpaceTypeResponse = (registerParkingSpaceTypeResponseSuccess)
 
 export const getRegisterParkingSpaceTypeUrl = () => {
-  return `/parking-space-type`;
-};
+
+
+
+
+  return `/parking-space-type`
+}
 
 /**
  * @summary Register a parking space type
  */
-export const registerParkingSpaceType = async (
-  parkingSpaceTypeRequestDTO: ParkingSpaceTypeRequestDTO,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<registerParkingSpaceTypeResponse> => {
-  return customFetch<registerParkingSpaceTypeResponse>(getRegisterParkingSpaceTypeUrl(), {
+export const registerParkingSpaceType = async (parkingSpaceTypeRequestDTO: ParkingSpaceTypeRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<registerParkingSpaceTypeResponse> => {
+
+  return customFetch<registerParkingSpaceTypeResponse>(getRegisterParkingSpaceTypeUrl(),
+  {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(parkingSpaceTypeRequestDTO),
-  });
-};
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(parkingSpaceTypeRequestDTO)
+  }
+);}
 
-export const getRegisterParkingSpaceTypeMutationKey = () => ["registerParkingSpaceType"] as const;
 
-export const getRegisterParkingSpaceTypeMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof registerParkingSpaceType>>,
-    TError,
-    RegisterParkingSpaceTypeMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof registerParkingSpaceType>>,
-  TError,
-  RegisterParkingSpaceTypeMutationVariables,
-  TContext
-> => {
-  const mutationKey = getRegisterParkingSpaceTypeMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof registerParkingSpaceType>>,
-    RegisterParkingSpaceTypeMutationVariables
-  > = (props) => {
-    const { data } = props ?? {};
 
-    return registerParkingSpaceType(data, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getRegisterParkingSpaceTypeMutationKey = () => ['registerParkingSpaceType'] as const;
 
-export type RegisterParkingSpaceTypeMutationResult = NonNullable<
-  Awaited<ReturnType<typeof registerParkingSpaceType>>
->;
-export type RegisterParkingSpaceTypeMutationBody = ParkingSpaceTypeRequestDTO;
-export type RegisterParkingSpaceTypeMutationError = unknown;
-export type RegisterParkingSpaceTypeMutationVariables = { data: ParkingSpaceTypeRequestDTO };
+export const getRegisterParkingSpaceTypeMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerParkingSpaceType>>, TError,RegisterParkingSpaceTypeMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof registerParkingSpaceType>>, TError,RegisterParkingSpaceTypeMutationVariables, TContext> => {
 
-/** @summary Register a parking space type */
-export const useRegisterParkingSpaceType = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof registerParkingSpaceType>>,
-      TError,
-      RegisterParkingSpaceTypeMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof registerParkingSpaceType>>,
-  TError,
-  RegisterParkingSpaceTypeMutationVariables,
-  TContext
-> => {
-  return useMutation(getRegisterParkingSpaceTypeMutationOptions(options), queryClient);
-};
+const mutationKey = getRegisterParkingSpaceTypeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof registerParkingSpaceType>>, RegisterParkingSpaceTypeMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  registerParkingSpaceType(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RegisterParkingSpaceTypeMutationResult = NonNullable<Awaited<ReturnType<typeof registerParkingSpaceType>>>
+    export type RegisterParkingSpaceTypeMutationBody = ParkingSpaceTypeRequestDTO
+    export type RegisterParkingSpaceTypeMutationError = unknown
+    export type RegisterParkingSpaceTypeMutationVariables = {data: ParkingSpaceTypeRequestDTO}
+
+    /** @summary Register a parking space type */
+export const useRegisterParkingSpaceType = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerParkingSpaceType>>, TError,RegisterParkingSpaceTypeMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof registerParkingSpaceType>>,
+        TError,
+        RegisterParkingSpaceTypeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRegisterParkingSpaceTypeMutationOptions(options), queryClient);
+    }
 
 export type registerResponse200 = {
-  data: AuthResponseDTO;
-  status: 200;
-};
+  data: AuthResponseDTO
+  status: 200
+}
 
-export type registerResponseSuccess = registerResponse200 & {
+export type registerResponseSuccess = (registerResponse200) & {
   headers: Headers;
 };
+;
 
-export type registerResponse = registerResponseSuccess;
+export type registerResponse = (registerResponseSuccess)
 
 export const getRegisterUrl = () => {
-  return `/auth/register`;
-};
+
+
+
+
+  return `/auth/register`
+}
 
 /**
  * @summary Register a new user
  */
-export const register = async (
-  registerRequestDTO: RegisterRequestDTO,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<registerResponse> => {
-  return customFetch<registerResponse>(getRegisterUrl(), {
+export const register = async (registerRequestDTO: RegisterRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<registerResponse> => {
+
+  return customFetch<registerResponse>(getRegisterUrl(),
+  {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(registerRequestDTO),
-  });
-};
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(registerRequestDTO)
+  }
+);}
 
-export const getRegisterMutationKey = () => ["register"] as const;
 
-export const getRegisterMutationOptions = <TError = unknown, TContext = unknown>(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof register>>,
-    TError,
-    RegisterMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof register>>,
-  TError,
-  RegisterMutationVariables,
-  TContext
-> => {
-  const mutationKey = getRegisterMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof register>>,
-    RegisterMutationVariables
-  > = (props) => {
-    const { data } = props ?? {};
 
-    return register(data, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getRegisterMutationKey = () => ['register'] as const;
 
-export type RegisterMutationResult = NonNullable<Awaited<ReturnType<typeof register>>>;
-export type RegisterMutationBody = RegisterRequestDTO;
-export type RegisterMutationError = unknown;
-export type RegisterMutationVariables = { data: RegisterRequestDTO };
+export const getRegisterMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof register>>, TError,RegisterMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof register>>, TError,RegisterMutationVariables, TContext> => {
 
-/** @summary Register a new user */
-export const useRegister = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof register>>,
-      TError,
-      RegisterMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof register>>,
-  TError,
-  RegisterMutationVariables,
-  TContext
-> => {
-  return useMutation(getRegisterMutationOptions(options), queryClient);
-};
+const mutationKey = getRegisterMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof register>>, RegisterMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  register(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RegisterMutationResult = NonNullable<Awaited<ReturnType<typeof register>>>
+    export type RegisterMutationBody = RegisterRequestDTO
+    export type RegisterMutationError = unknown
+    export type RegisterMutationVariables = {data: RegisterRequestDTO}
+
+    /** @summary Register a new user */
+export const useRegister = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof register>>, TError,RegisterMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof register>>,
+        TError,
+        RegisterMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRegisterMutationOptions(options), queryClient);
+    }
 
 export type logoutResponse200 = {
-  data: void;
-  status: 200;
-};
+  data: void
+  status: 200
+}
 
-export type logoutResponseSuccess = logoutResponse200 & {
+export type logoutResponseSuccess = (logoutResponse200) & {
   headers: Headers;
 };
+;
 
-export type logoutResponse = logoutResponseSuccess;
+export type logoutResponse = (logoutResponseSuccess)
 
 export const getLogoutUrl = () => {
-  return `/auth/logout`;
-};
+
+
+
+
+  return `/auth/logout`
+}
 
 /**
  * @summary Logout (the client discards its token)
  */
-export const logout = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<logoutResponse> => {
-  return customFetch<logoutResponse>(getLogoutUrl(), {
+export const logout = async ( options?: Parameters<typeof customFetch>[1]): Promise<logoutResponse> => {
+
+  return customFetch<logoutResponse>(getLogoutUrl(),
+  {
     ...options,
-    method: "POST",
-  });
-};
+    method: 'POST'
 
-export const getLogoutMutationKey = () => ["logout"] as const;
 
-export const getLogoutMutationOptions = <TError = unknown, TContext = unknown>(options?: {
-  mutation?: UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError, void, TContext>;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError, void, TContext> => {
-  const mutationKey = getLogoutMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
+  }
+);}
 
-  const mutationFn: MutationFunction<Awaited<ReturnType<typeof logout>>, void> = () => {
-    return logout(requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
 
-export type LogoutMutationResult = NonNullable<Awaited<ReturnType<typeof logout>>>;
 
-export type LogoutMutationError = unknown;
 
-/** @summary Logout (the client discards its token) */
-export const useLogout = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError, void, TContext>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<Awaited<ReturnType<typeof logout>>, TError, void, TContext> => {
-  return useMutation(getLogoutMutationOptions(options), queryClient);
-};
+export const getLogoutMutationKey = () => ['logout'] as const;
+
+export const getLogoutMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext> => {
+
+const mutationKey = getLogoutMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof logout>>, void> = () => {
+
+
+          return  logout(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type LogoutMutationResult = NonNullable<Awaited<ReturnType<typeof logout>>>
+
+    export type LogoutMutationError = unknown
+
+
+    /** @summary Logout (the client discards its token) */
+export const useLogout = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof logout>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getLogoutMutationOptions(options), queryClient);
+    }
 
 export type loginResponse200 = {
-  data: AuthResponseDTO;
-  status: 200;
-};
+  data: AuthResponseDTO
+  status: 200
+}
 
-export type loginResponseSuccess = loginResponse200 & {
+export type loginResponseSuccess = (loginResponse200) & {
   headers: Headers;
 };
+;
 
-export type loginResponse = loginResponseSuccess;
+export type loginResponse = (loginResponseSuccess)
 
 export const getLoginUrl = () => {
-  return `/auth/login`;
-};
+
+
+
+
+  return `/auth/login`
+}
 
 /**
  * @summary Login with email and password
  */
-export const login = async (
-  loginRequestDTO: LoginRequestDTO,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<loginResponse> => {
-  return customFetch<loginResponse>(getLoginUrl(), {
+export const login = async (loginRequestDTO: LoginRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<loginResponse> => {
+
+  return customFetch<loginResponse>(getLoginUrl(),
+  {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(loginRequestDTO),
-  });
-};
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(loginRequestDTO)
+  }
+);}
 
-export const getLoginMutationKey = () => ["login"] as const;
 
-export const getLoginMutationOptions = <TError = unknown, TContext = unknown>(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof login>>,
-    TError,
-    LoginMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof login>>,
-  TError,
-  LoginMutationVariables,
-  TContext
-> => {
-  const mutationKey = getLoginMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
 
-  const mutationFn: MutationFunction<Awaited<ReturnType<typeof login>>, LoginMutationVariables> = (
-    props,
-  ) => {
-    const { data } = props ?? {};
 
-    return login(data, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getLoginMutationKey = () => ['login'] as const;
 
-export type LoginMutationResult = NonNullable<Awaited<ReturnType<typeof login>>>;
-export type LoginMutationBody = LoginRequestDTO;
-export type LoginMutationError = unknown;
-export type LoginMutationVariables = { data: LoginRequestDTO };
+export const getLoginMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,LoginMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,LoginMutationVariables, TContext> => {
 
-/** @summary Login with email and password */
-export const useLogin = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof login>>,
-      TError,
-      LoginMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof login>>,
-  TError,
-  LoginMutationVariables,
-  TContext
-> => {
-  return useMutation(getLoginMutationOptions(options), queryClient);
-};
+const mutationKey = getLoginMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof login>>, LoginMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  login(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type LoginMutationResult = NonNullable<Awaited<ReturnType<typeof login>>>
+    export type LoginMutationBody = LoginRequestDTO
+    export type LoginMutationError = unknown
+    export type LoginMutationVariables = {data: LoginRequestDTO}
+
+    /** @summary Login with email and password */
+export const useLogin = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,LoginMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof login>>,
+        TError,
+        LoginMutationVariables,
+        TContext
+      > => {
+      return useMutation(getLoginMutationOptions(options), queryClient);
+    }
 
 export type loginWithGoogleResponse200 = {
-  data: AuthResponseDTO;
-  status: 200;
-};
+  data: AuthResponseDTO
+  status: 200
+}
 
-export type loginWithGoogleResponseSuccess = loginWithGoogleResponse200 & {
+export type loginWithGoogleResponseSuccess = (loginWithGoogleResponse200) & {
   headers: Headers;
 };
+;
 
-export type loginWithGoogleResponse = loginWithGoogleResponseSuccess;
+export type loginWithGoogleResponse = (loginWithGoogleResponseSuccess)
 
 export const getLoginWithGoogleUrl = () => {
-  return `/auth/google`;
-};
+
+
+
+
+  return `/auth/google`
+}
 
 /**
  * @summary Login with a Google ID token
  */
-export const loginWithGoogle = async (
-  googleLoginRequestDTO: GoogleLoginRequestDTO,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<loginWithGoogleResponse> => {
-  return customFetch<loginWithGoogleResponse>(getLoginWithGoogleUrl(), {
+export const loginWithGoogle = async (googleLoginRequestDTO: GoogleLoginRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<loginWithGoogleResponse> => {
+
+  return customFetch<loginWithGoogleResponse>(getLoginWithGoogleUrl(),
+  {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(googleLoginRequestDTO),
-  });
-};
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(googleLoginRequestDTO)
+  }
+);}
 
-export const getLoginWithGoogleMutationKey = () => ["loginWithGoogle"] as const;
 
-export const getLoginWithGoogleMutationOptions = <TError = unknown, TContext = unknown>(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof loginWithGoogle>>,
-    TError,
-    LoginWithGoogleMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof loginWithGoogle>>,
-  TError,
-  LoginWithGoogleMutationVariables,
-  TContext
-> => {
-  const mutationKey = getLoginWithGoogleMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof loginWithGoogle>>,
-    LoginWithGoogleMutationVariables
-  > = (props) => {
-    const { data } = props ?? {};
 
-    return loginWithGoogle(data, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getLoginWithGoogleMutationKey = () => ['loginWithGoogle'] as const;
 
-export type LoginWithGoogleMutationResult = NonNullable<
-  Awaited<ReturnType<typeof loginWithGoogle>>
->;
-export type LoginWithGoogleMutationBody = GoogleLoginRequestDTO;
-export type LoginWithGoogleMutationError = unknown;
-export type LoginWithGoogleMutationVariables = { data: GoogleLoginRequestDTO };
+export const getLoginWithGoogleMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof loginWithGoogle>>, TError,LoginWithGoogleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof loginWithGoogle>>, TError,LoginWithGoogleMutationVariables, TContext> => {
 
-/** @summary Login with a Google ID token */
-export const useLoginWithGoogle = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof loginWithGoogle>>,
-      TError,
-      LoginWithGoogleMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof loginWithGoogle>>,
-  TError,
-  LoginWithGoogleMutationVariables,
-  TContext
-> => {
-  return useMutation(getLoginWithGoogleMutationOptions(options), queryClient);
-};
+const mutationKey = getLoginWithGoogleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
 
-export type getTicketResponse200 = {
-  data: TicketResponseDTO;
-  status: 200;
-};
 
-export type getTicketResponseSuccess = getTicketResponse200 & {
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof loginWithGoogle>>, LoginWithGoogleMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  loginWithGoogle(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type LoginWithGoogleMutationResult = NonNullable<Awaited<ReturnType<typeof loginWithGoogle>>>
+    export type LoginWithGoogleMutationBody = GoogleLoginRequestDTO
+    export type LoginWithGoogleMutationError = unknown
+    export type LoginWithGoogleMutationVariables = {data: GoogleLoginRequestDTO}
+
+    /** @summary Login with a Google ID token */
+export const useLoginWithGoogle = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof loginWithGoogle>>, TError,LoginWithGoogleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof loginWithGoogle>>,
+        TError,
+        LoginWithGoogleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getLoginWithGoogleMutationOptions(options), queryClient);
+    }
+
+export type updateTicketParkingSpaceResponse200 = {
+  data: TicketResponseDTO
+  status: 200
+}
+
+export type updateTicketParkingSpaceResponseSuccess = (updateTicketParkingSpaceResponse200) & {
   headers: Headers;
 };
+;
 
-export type getTicketResponse = getTicketResponseSuccess;
+export type updateTicketParkingSpaceResponse = (updateTicketParkingSpaceResponseSuccess)
 
-export const getGetTicketUrl = (id: number) => {
-  return `/ticket/${id}`;
+export const getUpdateTicketParkingSpaceUrl = (id: number,) => {
+
+
+
+
+  return `/usecases/uc15/tickets/${id}/parking-space`
+}
+
+/**
+ * @summary Assign a free parking space or remove it with null
+ */
+export const updateTicketParkingSpace = async (id: number,
+    ticketParkingSpaceRequestDTO: TicketParkingSpaceRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<updateTicketParkingSpaceResponse> => {
+
+  return customFetch<updateTicketParkingSpaceResponse>(getUpdateTicketParkingSpaceUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(ticketParkingSpaceRequestDTO)
+  }
+);}
+
+
+
+
+
+export const getUpdateTicketParkingSpaceMutationKey = () => ['updateTicketParkingSpace'] as const;
+
+export const getUpdateTicketParkingSpaceMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTicketParkingSpace>>, TError,UpdateTicketParkingSpaceMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateTicketParkingSpace>>, TError,UpdateTicketParkingSpaceMutationVariables, TContext> => {
+
+const mutationKey = getUpdateTicketParkingSpaceMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateTicketParkingSpace>>, UpdateTicketParkingSpaceMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateTicketParkingSpace(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateTicketParkingSpaceMutationResult = NonNullable<Awaited<ReturnType<typeof updateTicketParkingSpace>>>
+    export type UpdateTicketParkingSpaceMutationBody = TicketParkingSpaceRequestDTO
+    export type UpdateTicketParkingSpaceMutationError = unknown
+    export type UpdateTicketParkingSpaceMutationVariables = {id: number;data: TicketParkingSpaceRequestDTO}
+
+    /** @summary Assign a free parking space or remove it with null */
+export const useUpdateTicketParkingSpace = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTicketParkingSpace>>, TError,UpdateTicketParkingSpaceMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateTicketParkingSpace>>,
+        TError,
+        UpdateTicketParkingSpaceMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateTicketParkingSpaceMutationOptions(options), queryClient);
+    }
+
+export type updateParkingSpaceBlockResponse200 = {
+  data: ParkingSpaceResponseDTO
+  status: 200
+}
+
+export type updateParkingSpaceBlockResponseSuccess = (updateParkingSpaceBlockResponse200) & {
+  headers: Headers;
 };
+;
+
+export type updateParkingSpaceBlockResponse = (updateParkingSpaceBlockResponseSuccess)
+
+export const getUpdateParkingSpaceBlockUrl = (id: number,) => {
+
+
+
+
+  return `/usecases/uc09/parking-spaces/${id}/block`
+}
+
+/**
+ * @summary Block a parking space or release it
+ */
+export const updateParkingSpaceBlock = async (id: number,
+    parkingSpaceBlockRequestDTO: ParkingSpaceBlockRequestDTO, options?: Parameters<typeof customFetch>[1]): Promise<updateParkingSpaceBlockResponse> => {
+
+  return customFetch<updateParkingSpaceBlockResponse>(getUpdateParkingSpaceBlockUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(parkingSpaceBlockRequestDTO)
+  }
+);}
+
+
+
+
+
+export const getUpdateParkingSpaceBlockMutationKey = () => ['updateParkingSpaceBlock'] as const;
+
+export const getUpdateParkingSpaceBlockMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateParkingSpaceBlock>>, TError,UpdateParkingSpaceBlockMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateParkingSpaceBlock>>, TError,UpdateParkingSpaceBlockMutationVariables, TContext> => {
+
+const mutationKey = getUpdateParkingSpaceBlockMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateParkingSpaceBlock>>, UpdateParkingSpaceBlockMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateParkingSpaceBlock(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateParkingSpaceBlockMutationResult = NonNullable<Awaited<ReturnType<typeof updateParkingSpaceBlock>>>
+    export type UpdateParkingSpaceBlockMutationBody = ParkingSpaceBlockRequestDTO
+    export type UpdateParkingSpaceBlockMutationError = unknown
+    export type UpdateParkingSpaceBlockMutationVariables = {id: number;data: ParkingSpaceBlockRequestDTO}
+
+    /** @summary Block a parking space or release it */
+export const useUpdateParkingSpaceBlock = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateParkingSpaceBlock>>, TError,UpdateParkingSpaceBlockMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateParkingSpaceBlock>>,
+        TError,
+        UpdateParkingSpaceBlockMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateParkingSpaceBlockMutationOptions(options), queryClient);
+    }
+
+export type findVehicleTotalsByTypeResponse200 = {
+  data: VehicleTypeTotalResponseDTO[]
+  status: 200
+}
+
+export type findVehicleTotalsByTypeResponseSuccess = (findVehicleTotalsByTypeResponse200) & {
+  headers: Headers;
+};
+;
+
+export type findVehicleTotalsByTypeResponse = (findVehicleTotalsByTypeResponseSuccess)
+
+export const getFindVehicleTotalsByTypeUrl = () => {
+
+
+
+
+  return `/usecases/uc13/vehicles/totals-by-type`
+}
+
+/**
+ * @summary Count active vehicles by type
+ */
+export const findVehicleTotalsByType = async ( options?: Parameters<typeof customFetch>[1]): Promise<findVehicleTotalsByTypeResponse> => {
+
+  return customFetch<findVehicleTotalsByTypeResponse>(getFindVehicleTotalsByTypeUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getFindVehicleTotalsByTypeQueryKey = () => {
+    return [
+    `/usecases/uc13/vehicles/totals-by-type`
+    ] as const;
+    }
+
+
+export const getFindVehicleTotalsByTypeQueryOptions = <TData = Awaited<ReturnType<typeof findVehicleTotalsByType>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehicleTotalsByType>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getFindVehicleTotalsByTypeQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof findVehicleTotalsByType>>> = ({ signal }) => findVehicleTotalsByType({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof findVehicleTotalsByType>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FindVehicleTotalsByTypeQueryResult = NonNullable<Awaited<ReturnType<typeof findVehicleTotalsByType>>>
+export type FindVehicleTotalsByTypeQueryError = unknown
+
+
+/** @summary Count active vehicles by type */
+export function useFindVehicleTotalsByType<TData = Awaited<ReturnType<typeof findVehicleTotalsByType>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehicleTotalsByType>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findVehicleTotalsByType>>,
+          TError,
+          Awaited<ReturnType<typeof findVehicleTotalsByType>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Count active vehicles by type */
+export function useFindVehicleTotalsByType<TData = Awaited<ReturnType<typeof findVehicleTotalsByType>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehicleTotalsByType>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findVehicleTotalsByType>>,
+          TError,
+          Awaited<ReturnType<typeof findVehicleTotalsByType>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Count active vehicles by type */
+export function useFindVehicleTotalsByType<TData = Awaited<ReturnType<typeof findVehicleTotalsByType>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehicleTotalsByType>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Count active vehicles by type */
+export function useFindVehicleTotalsByType<TData = Awaited<ReturnType<typeof findVehicleTotalsByType>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehicleTotalsByType>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getFindVehicleTotalsByTypeQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type findPaymentsByPeriodResponse200 = {
+  data: PagePaymentResponseDTO
+  status: 200
+}
+
+export type findPaymentsByPeriodResponseSuccess = (findPaymentsByPeriodResponse200) & {
+  headers: Headers;
+};
+;
+
+export type findPaymentsByPeriodResponse = (findPaymentsByPeriodResponseSuccess)
+
+export const getFindPaymentsByPeriodUrl = (params: FindPaymentsByPeriodParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["sort"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? 'null' : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/usecases/uc11/payments/by-payment-period?${stringifiedParams}` : `/usecases/uc11/payments/by-payment-period`
+}
+
+/**
+ * @summary List active payments whose payment time is inside a period
+ */
+export const findPaymentsByPeriod = async (params: FindPaymentsByPeriodParams, options?: Parameters<typeof customFetch>[1]): Promise<findPaymentsByPeriodResponse> => {
+
+  return customFetch<findPaymentsByPeriodResponse>(getFindPaymentsByPeriodUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getFindPaymentsByPeriodQueryKey = (params?: FindPaymentsByPeriodParams,) => {
+    return [
+    `/usecases/uc11/payments/by-payment-period`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getFindPaymentsByPeriodQueryOptions = <TData = Awaited<ReturnType<typeof findPaymentsByPeriod>>, TError = unknown>(params: FindPaymentsByPeriodParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findPaymentsByPeriod>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getFindPaymentsByPeriodQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof findPaymentsByPeriod>>> = ({ signal }) => findPaymentsByPeriod(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof findPaymentsByPeriod>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FindPaymentsByPeriodQueryResult = NonNullable<Awaited<ReturnType<typeof findPaymentsByPeriod>>>
+export type FindPaymentsByPeriodQueryError = unknown
+
+
+/** @summary List active payments whose payment time is inside a period */
+export function useFindPaymentsByPeriod<TData = Awaited<ReturnType<typeof findPaymentsByPeriod>>, TError = unknown>(
+ params: FindPaymentsByPeriodParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof findPaymentsByPeriod>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findPaymentsByPeriod>>,
+          TError,
+          Awaited<ReturnType<typeof findPaymentsByPeriod>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active payments whose payment time is inside a period */
+export function useFindPaymentsByPeriod<TData = Awaited<ReturnType<typeof findPaymentsByPeriod>>, TError = unknown>(
+ params: FindPaymentsByPeriodParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findPaymentsByPeriod>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findPaymentsByPeriod>>,
+          TError,
+          Awaited<ReturnType<typeof findPaymentsByPeriod>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active payments whose payment time is inside a period */
+export function useFindPaymentsByPeriod<TData = Awaited<ReturnType<typeof findPaymentsByPeriod>>, TError = unknown>(
+ params: FindPaymentsByPeriodParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findPaymentsByPeriod>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active payments whose payment time is inside a period */
+export function useFindPaymentsByPeriod<TData = Awaited<ReturnType<typeof findPaymentsByPeriod>>, TError = unknown>(
+ params: FindPaymentsByPeriodParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findPaymentsByPeriod>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getFindPaymentsByPeriodQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type findTicketsByEntryPeriodResponse200 = {
+  data: PageTicketResponseDTO
+  status: 200
+}
+
+export type findTicketsByEntryPeriodResponseSuccess = (findTicketsByEntryPeriodResponse200) & {
+  headers: Headers;
+};
+;
+
+export type findTicketsByEntryPeriodResponse = (findTicketsByEntryPeriodResponseSuccess)
+
+export const getFindTicketsByEntryPeriodUrl = (params: FindTicketsByEntryPeriodParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["sort"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? 'null' : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/usecases/uc10/tickets/by-entry-period?${stringifiedParams}` : `/usecases/uc10/tickets/by-entry-period`
+}
+
+/**
+ * @summary List active tickets whose entry time is inside a period
+ */
+export const findTicketsByEntryPeriod = async (params: FindTicketsByEntryPeriodParams, options?: Parameters<typeof customFetch>[1]): Promise<findTicketsByEntryPeriodResponse> => {
+
+  return customFetch<findTicketsByEntryPeriodResponse>(getFindTicketsByEntryPeriodUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getFindTicketsByEntryPeriodQueryKey = (params?: FindTicketsByEntryPeriodParams,) => {
+    return [
+    `/usecases/uc10/tickets/by-entry-period`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getFindTicketsByEntryPeriodQueryOptions = <TData = Awaited<ReturnType<typeof findTicketsByEntryPeriod>>, TError = unknown>(params: FindTicketsByEntryPeriodParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTicketsByEntryPeriod>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getFindTicketsByEntryPeriodQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof findTicketsByEntryPeriod>>> = ({ signal }) => findTicketsByEntryPeriod(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof findTicketsByEntryPeriod>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FindTicketsByEntryPeriodQueryResult = NonNullable<Awaited<ReturnType<typeof findTicketsByEntryPeriod>>>
+export type FindTicketsByEntryPeriodQueryError = unknown
+
+
+/** @summary List active tickets whose entry time is inside a period */
+export function useFindTicketsByEntryPeriod<TData = Awaited<ReturnType<typeof findTicketsByEntryPeriod>>, TError = unknown>(
+ params: FindTicketsByEntryPeriodParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTicketsByEntryPeriod>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findTicketsByEntryPeriod>>,
+          TError,
+          Awaited<ReturnType<typeof findTicketsByEntryPeriod>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active tickets whose entry time is inside a period */
+export function useFindTicketsByEntryPeriod<TData = Awaited<ReturnType<typeof findTicketsByEntryPeriod>>, TError = unknown>(
+ params: FindTicketsByEntryPeriodParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTicketsByEntryPeriod>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findTicketsByEntryPeriod>>,
+          TError,
+          Awaited<ReturnType<typeof findTicketsByEntryPeriod>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active tickets whose entry time is inside a period */
+export function useFindTicketsByEntryPeriod<TData = Awaited<ReturnType<typeof findTicketsByEntryPeriod>>, TError = unknown>(
+ params: FindTicketsByEntryPeriodParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTicketsByEntryPeriod>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active tickets whose entry time is inside a period */
+export function useFindTicketsByEntryPeriod<TData = Awaited<ReturnType<typeof findTicketsByEntryPeriod>>, TError = unknown>(
+ params: FindTicketsByEntryPeriodParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTicketsByEntryPeriod>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getFindTicketsByEntryPeriodQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type findTariffsByToleranceResponse200 = {
+  data: PageTariffResponseDTO
+  status: 200
+}
+
+export type findTariffsByToleranceResponseSuccess = (findTariffsByToleranceResponse200) & {
+  headers: Headers;
+};
+;
+
+export type findTariffsByToleranceResponse = (findTariffsByToleranceResponseSuccess)
+
+export const getFindTariffsByToleranceUrl = (params: FindTariffsByToleranceParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["sort"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? 'null' : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/usecases/uc08/tariffs/by-tolerance?${stringifiedParams}` : `/usecases/uc08/tariffs/by-tolerance`
+}
+
+/**
+ * @summary List active tariffs whose tolerance is inside a range
+ */
+export const findTariffsByTolerance = async (params: FindTariffsByToleranceParams, options?: Parameters<typeof customFetch>[1]): Promise<findTariffsByToleranceResponse> => {
+
+  return customFetch<findTariffsByToleranceResponse>(getFindTariffsByToleranceUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getFindTariffsByToleranceQueryKey = (params?: FindTariffsByToleranceParams,) => {
+    return [
+    `/usecases/uc08/tariffs/by-tolerance`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getFindTariffsByToleranceQueryOptions = <TData = Awaited<ReturnType<typeof findTariffsByTolerance>>, TError = unknown>(params: FindTariffsByToleranceParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTariffsByTolerance>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getFindTariffsByToleranceQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof findTariffsByTolerance>>> = ({ signal }) => findTariffsByTolerance(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof findTariffsByTolerance>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FindTariffsByToleranceQueryResult = NonNullable<Awaited<ReturnType<typeof findTariffsByTolerance>>>
+export type FindTariffsByToleranceQueryError = unknown
+
+
+/** @summary List active tariffs whose tolerance is inside a range */
+export function useFindTariffsByTolerance<TData = Awaited<ReturnType<typeof findTariffsByTolerance>>, TError = unknown>(
+ params: FindTariffsByToleranceParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTariffsByTolerance>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findTariffsByTolerance>>,
+          TError,
+          Awaited<ReturnType<typeof findTariffsByTolerance>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active tariffs whose tolerance is inside a range */
+export function useFindTariffsByTolerance<TData = Awaited<ReturnType<typeof findTariffsByTolerance>>, TError = unknown>(
+ params: FindTariffsByToleranceParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTariffsByTolerance>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findTariffsByTolerance>>,
+          TError,
+          Awaited<ReturnType<typeof findTariffsByTolerance>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active tariffs whose tolerance is inside a range */
+export function useFindTariffsByTolerance<TData = Awaited<ReturnType<typeof findTariffsByTolerance>>, TError = unknown>(
+ params: FindTariffsByToleranceParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTariffsByTolerance>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active tariffs whose tolerance is inside a range */
+export function useFindTariffsByTolerance<TData = Awaited<ReturnType<typeof findTariffsByTolerance>>, TError = unknown>(
+ params: FindTariffsByToleranceParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTariffsByTolerance>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getFindTariffsByToleranceQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type findVehiclesByModelResponse200 = {
+  data: PageVehicleResponseDTO
+  status: 200
+}
+
+export type findVehiclesByModelResponseSuccess = (findVehiclesByModelResponse200) & {
+  headers: Headers;
+};
+;
+
+export type findVehiclesByModelResponse = (findVehiclesByModelResponseSuccess)
+
+export const getFindVehiclesByModelUrl = (params: FindVehiclesByModelParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["sort"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? 'null' : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/usecases/uc07/vehicles/by-model?${stringifiedParams}` : `/usecases/uc07/vehicles/by-model`
+}
+
+/**
+ * @summary Search active vehicles by a fragment of their model
+ */
+export const findVehiclesByModel = async (params: FindVehiclesByModelParams, options?: Parameters<typeof customFetch>[1]): Promise<findVehiclesByModelResponse> => {
+
+  return customFetch<findVehiclesByModelResponse>(getFindVehiclesByModelUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getFindVehiclesByModelQueryKey = (params?: FindVehiclesByModelParams,) => {
+    return [
+    `/usecases/uc07/vehicles/by-model`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getFindVehiclesByModelQueryOptions = <TData = Awaited<ReturnType<typeof findVehiclesByModel>>, TError = unknown>(params: FindVehiclesByModelParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehiclesByModel>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getFindVehiclesByModelQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof findVehiclesByModel>>> = ({ signal }) => findVehiclesByModel(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof findVehiclesByModel>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FindVehiclesByModelQueryResult = NonNullable<Awaited<ReturnType<typeof findVehiclesByModel>>>
+export type FindVehiclesByModelQueryError = unknown
+
+
+/** @summary Search active vehicles by a fragment of their model */
+export function useFindVehiclesByModel<TData = Awaited<ReturnType<typeof findVehiclesByModel>>, TError = unknown>(
+ params: FindVehiclesByModelParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehiclesByModel>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findVehiclesByModel>>,
+          TError,
+          Awaited<ReturnType<typeof findVehiclesByModel>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Search active vehicles by a fragment of their model */
+export function useFindVehiclesByModel<TData = Awaited<ReturnType<typeof findVehiclesByModel>>, TError = unknown>(
+ params: FindVehiclesByModelParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehiclesByModel>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findVehiclesByModel>>,
+          TError,
+          Awaited<ReturnType<typeof findVehiclesByModel>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Search active vehicles by a fragment of their model */
+export function useFindVehiclesByModel<TData = Awaited<ReturnType<typeof findVehiclesByModel>>, TError = unknown>(
+ params: FindVehiclesByModelParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehiclesByModel>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Search active vehicles by a fragment of their model */
+export function useFindVehiclesByModel<TData = Awaited<ReturnType<typeof findVehiclesByModel>>, TError = unknown>(
+ params: FindVehiclesByModelParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehiclesByModel>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getFindVehiclesByModelQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type findParkingSpaceTypesByCredentialResponse200 = {
+  data: PageParkingSpaceTypeResponseDTO
+  status: 200
+}
+
+export type findParkingSpaceTypesByCredentialResponseSuccess = (findParkingSpaceTypesByCredentialResponse200) & {
+  headers: Headers;
+};
+;
+
+export type findParkingSpaceTypesByCredentialResponse = (findParkingSpaceTypesByCredentialResponseSuccess)
+
+export const getFindParkingSpaceTypesByCredentialUrl = (params: FindParkingSpaceTypesByCredentialParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["sort"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? 'null' : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/usecases/uc06/parking-space-types/by-credential?${stringifiedParams}` : `/usecases/uc06/parking-space-types/by-credential`
+}
+
+/**
+ * @summary List active parking space types by credential requirement
+ */
+export const findParkingSpaceTypesByCredential = async (params: FindParkingSpaceTypesByCredentialParams, options?: Parameters<typeof customFetch>[1]): Promise<findParkingSpaceTypesByCredentialResponse> => {
+
+  return customFetch<findParkingSpaceTypesByCredentialResponse>(getFindParkingSpaceTypesByCredentialUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getFindParkingSpaceTypesByCredentialQueryKey = (params?: FindParkingSpaceTypesByCredentialParams,) => {
+    return [
+    `/usecases/uc06/parking-space-types/by-credential`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getFindParkingSpaceTypesByCredentialQueryOptions = <TData = Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>, TError = unknown>(params: FindParkingSpaceTypesByCredentialParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getFindParkingSpaceTypesByCredentialQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>> = ({ signal }) => findParkingSpaceTypesByCredential(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FindParkingSpaceTypesByCredentialQueryResult = NonNullable<Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>>
+export type FindParkingSpaceTypesByCredentialQueryError = unknown
+
+
+/** @summary List active parking space types by credential requirement */
+export function useFindParkingSpaceTypesByCredential<TData = Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>, TError = unknown>(
+ params: FindParkingSpaceTypesByCredentialParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>,
+          TError,
+          Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active parking space types by credential requirement */
+export function useFindParkingSpaceTypesByCredential<TData = Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>, TError = unknown>(
+ params: FindParkingSpaceTypesByCredentialParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>,
+          TError,
+          Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active parking space types by credential requirement */
+export function useFindParkingSpaceTypesByCredential<TData = Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>, TError = unknown>(
+ params: FindParkingSpaceTypesByCredentialParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active parking space types by credential requirement */
+export function useFindParkingSpaceTypesByCredential<TData = Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>, TError = unknown>(
+ params: FindParkingSpaceTypesByCredentialParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findParkingSpaceTypesByCredential>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getFindParkingSpaceTypesByCredentialQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type findPaymentByTicketResponse200 = {
+  data: PaymentResponseDTO
+  status: 200
+}
+
+export type findPaymentByTicketResponseSuccess = (findPaymentByTicketResponse200) & {
+  headers: Headers;
+};
+;
+
+export type findPaymentByTicketResponse = (findPaymentByTicketResponseSuccess)
+
+export const getFindPaymentByTicketUrl = (ticketId: number,) => {
+
+
+
+
+  return `/usecases/uc05/payments/by-ticket/${ticketId}`
+}
+
+/**
+ * @summary Find the active payment of an active ticket
+ */
+export const findPaymentByTicket = async (ticketId: number, options?: Parameters<typeof customFetch>[1]): Promise<findPaymentByTicketResponse> => {
+
+  return customFetch<findPaymentByTicketResponse>(getFindPaymentByTicketUrl(ticketId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getFindPaymentByTicketQueryKey = (ticketId: number,) => {
+    return [
+    `/usecases/uc05/payments/by-ticket/${ticketId}`
+    ] as const;
+    }
+
+
+export const getFindPaymentByTicketQueryOptions = <TData = Awaited<ReturnType<typeof findPaymentByTicket>>, TError = unknown>(ticketId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findPaymentByTicket>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getFindPaymentByTicketQueryKey(ticketId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof findPaymentByTicket>>> = ({ signal }) => findPaymentByTicket(ticketId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: ticketId !== null && ticketId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof findPaymentByTicket>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FindPaymentByTicketQueryResult = NonNullable<Awaited<ReturnType<typeof findPaymentByTicket>>>
+export type FindPaymentByTicketQueryError = unknown
+
+
+/** @summary Find the active payment of an active ticket */
+export function useFindPaymentByTicket<TData = Awaited<ReturnType<typeof findPaymentByTicket>>, TError = unknown>(
+ ticketId: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof findPaymentByTicket>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findPaymentByTicket>>,
+          TError,
+          Awaited<ReturnType<typeof findPaymentByTicket>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find the active payment of an active ticket */
+export function useFindPaymentByTicket<TData = Awaited<ReturnType<typeof findPaymentByTicket>>, TError = unknown>(
+ ticketId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findPaymentByTicket>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findPaymentByTicket>>,
+          TError,
+          Awaited<ReturnType<typeof findPaymentByTicket>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find the active payment of an active ticket */
+export function useFindPaymentByTicket<TData = Awaited<ReturnType<typeof findPaymentByTicket>>, TError = unknown>(
+ ticketId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findPaymentByTicket>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find the active payment of an active ticket */
+export function useFindPaymentByTicket<TData = Awaited<ReturnType<typeof findPaymentByTicket>>, TError = unknown>(
+ ticketId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findPaymentByTicket>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getFindPaymentByTicketQueryOptions(ticketId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type findTicketByTokenResponse200 = {
+  data: TicketResponseDTO
+  status: 200
+}
+
+export type findTicketByTokenResponseSuccess = (findTicketByTokenResponse200) & {
+  headers: Headers;
+};
+;
+
+export type findTicketByTokenResponse = (findTicketByTokenResponseSuccess)
+
+export const getFindTicketByTokenUrl = (token: string,) => {
+
+
+
+
+  return `/usecases/uc04/tickets/by-token/${token}`
+}
+
+/**
+ * @summary Find an active ticket by its QR Code token
+ */
+export const findTicketByToken = async (token: string, options?: Parameters<typeof customFetch>[1]): Promise<findTicketByTokenResponse> => {
+
+  return customFetch<findTicketByTokenResponse>(getFindTicketByTokenUrl(token),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getFindTicketByTokenQueryKey = (token: string,) => {
+    return [
+    `/usecases/uc04/tickets/by-token/${token}`
+    ] as const;
+    }
+
+
+export const getFindTicketByTokenQueryOptions = <TData = Awaited<ReturnType<typeof findTicketByToken>>, TError = unknown>(token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTicketByToken>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getFindTicketByTokenQueryKey(token);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof findTicketByToken>>> = ({ signal }) => findTicketByToken(token, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: token !== null && token !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof findTicketByToken>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FindTicketByTokenQueryResult = NonNullable<Awaited<ReturnType<typeof findTicketByToken>>>
+export type FindTicketByTokenQueryError = unknown
+
+
+/** @summary Find an active ticket by its QR Code token */
+export function useFindTicketByToken<TData = Awaited<ReturnType<typeof findTicketByToken>>, TError = unknown>(
+ token: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTicketByToken>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findTicketByToken>>,
+          TError,
+          Awaited<ReturnType<typeof findTicketByToken>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find an active ticket by its QR Code token */
+export function useFindTicketByToken<TData = Awaited<ReturnType<typeof findTicketByToken>>, TError = unknown>(
+ token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTicketByToken>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findTicketByToken>>,
+          TError,
+          Awaited<ReturnType<typeof findTicketByToken>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find an active ticket by its QR Code token */
+export function useFindTicketByToken<TData = Awaited<ReturnType<typeof findTicketByToken>>, TError = unknown>(
+ token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTicketByToken>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find an active ticket by its QR Code token */
+export function useFindTicketByToken<TData = Awaited<ReturnType<typeof findTicketByToken>>, TError = unknown>(
+ token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTicketByToken>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getFindTicketByTokenQueryOptions(token,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type findTariffsByPriceRangeResponse200 = {
+  data: PageTariffResponseDTO
+  status: 200
+}
+
+export type findTariffsByPriceRangeResponseSuccess = (findTariffsByPriceRangeResponse200) & {
+  headers: Headers;
+};
+;
+
+export type findTariffsByPriceRangeResponse = (findTariffsByPriceRangeResponseSuccess)
+
+export const getFindTariffsByPriceRangeUrl = (params: FindTariffsByPriceRangeParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["sort"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? 'null' : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/usecases/uc03/tariffs/by-price-range?${stringifiedParams}` : `/usecases/uc03/tariffs/by-price-range`
+}
+
+/**
+ * @summary List active tariffs whose first-hour rate is inside a range
+ */
+export const findTariffsByPriceRange = async (params: FindTariffsByPriceRangeParams, options?: Parameters<typeof customFetch>[1]): Promise<findTariffsByPriceRangeResponse> => {
+
+  return customFetch<findTariffsByPriceRangeResponse>(getFindTariffsByPriceRangeUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getFindTariffsByPriceRangeQueryKey = (params?: FindTariffsByPriceRangeParams,) => {
+    return [
+    `/usecases/uc03/tariffs/by-price-range`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getFindTariffsByPriceRangeQueryOptions = <TData = Awaited<ReturnType<typeof findTariffsByPriceRange>>, TError = unknown>(params: FindTariffsByPriceRangeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTariffsByPriceRange>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getFindTariffsByPriceRangeQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof findTariffsByPriceRange>>> = ({ signal }) => findTariffsByPriceRange(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof findTariffsByPriceRange>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FindTariffsByPriceRangeQueryResult = NonNullable<Awaited<ReturnType<typeof findTariffsByPriceRange>>>
+export type FindTariffsByPriceRangeQueryError = unknown
+
+
+/** @summary List active tariffs whose first-hour rate is inside a range */
+export function useFindTariffsByPriceRange<TData = Awaited<ReturnType<typeof findTariffsByPriceRange>>, TError = unknown>(
+ params: FindTariffsByPriceRangeParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTariffsByPriceRange>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findTariffsByPriceRange>>,
+          TError,
+          Awaited<ReturnType<typeof findTariffsByPriceRange>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active tariffs whose first-hour rate is inside a range */
+export function useFindTariffsByPriceRange<TData = Awaited<ReturnType<typeof findTariffsByPriceRange>>, TError = unknown>(
+ params: FindTariffsByPriceRangeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTariffsByPriceRange>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findTariffsByPriceRange>>,
+          TError,
+          Awaited<ReturnType<typeof findTariffsByPriceRange>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active tariffs whose first-hour rate is inside a range */
+export function useFindTariffsByPriceRange<TData = Awaited<ReturnType<typeof findTariffsByPriceRange>>, TError = unknown>(
+ params: FindTariffsByPriceRangeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTariffsByPriceRange>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active tariffs whose first-hour rate is inside a range */
+export function useFindTariffsByPriceRange<TData = Awaited<ReturnType<typeof findTariffsByPriceRange>>, TError = unknown>(
+ params: FindTariffsByPriceRangeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findTariffsByPriceRange>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getFindTariffsByPriceRangeQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type findParkingSpacesByTypeResponse200 = {
+  data: PageParkingSpaceResponseDTO
+  status: 200
+}
+
+export type findParkingSpacesByTypeResponseSuccess = (findParkingSpacesByTypeResponse200) & {
+  headers: Headers;
+};
+;
+
+export type findParkingSpacesByTypeResponse = (findParkingSpacesByTypeResponseSuccess)
+
+export const getFindParkingSpacesByTypeUrl = (typeId: number,
+    params?: FindParkingSpacesByTypeParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["sort"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? 'null' : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/usecases/uc02/parking-spaces/by-type/${typeId}?${stringifiedParams}` : `/usecases/uc02/parking-spaces/by-type/${typeId}`
+}
+
+/**
+ * @summary List active parking spaces of an active parking space type
+ */
+export const findParkingSpacesByType = async (typeId: number,
+    params?: FindParkingSpacesByTypeParams, options?: Parameters<typeof customFetch>[1]): Promise<findParkingSpacesByTypeResponse> => {
+
+  return customFetch<findParkingSpacesByTypeResponse>(getFindParkingSpacesByTypeUrl(typeId,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getFindParkingSpacesByTypeQueryKey = (typeId: number,
+    params?: FindParkingSpacesByTypeParams,) => {
+    return [
+    `/usecases/uc02/parking-spaces/by-type/${typeId}`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getFindParkingSpacesByTypeQueryOptions = <TData = Awaited<ReturnType<typeof findParkingSpacesByType>>, TError = unknown>(typeId: number,
+    params?: FindParkingSpacesByTypeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findParkingSpacesByType>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getFindParkingSpacesByTypeQueryKey(typeId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof findParkingSpacesByType>>> = ({ signal }) => findParkingSpacesByType(typeId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: typeId !== null && typeId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof findParkingSpacesByType>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FindParkingSpacesByTypeQueryResult = NonNullable<Awaited<ReturnType<typeof findParkingSpacesByType>>>
+export type FindParkingSpacesByTypeQueryError = unknown
+
+
+/** @summary List active parking spaces of an active parking space type */
+export function useFindParkingSpacesByType<TData = Awaited<ReturnType<typeof findParkingSpacesByType>>, TError = unknown>(
+ typeId: number,
+    params: undefined |  FindParkingSpacesByTypeParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof findParkingSpacesByType>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findParkingSpacesByType>>,
+          TError,
+          Awaited<ReturnType<typeof findParkingSpacesByType>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active parking spaces of an active parking space type */
+export function useFindParkingSpacesByType<TData = Awaited<ReturnType<typeof findParkingSpacesByType>>, TError = unknown>(
+ typeId: number,
+    params?: FindParkingSpacesByTypeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findParkingSpacesByType>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findParkingSpacesByType>>,
+          TError,
+          Awaited<ReturnType<typeof findParkingSpacesByType>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active parking spaces of an active parking space type */
+export function useFindParkingSpacesByType<TData = Awaited<ReturnType<typeof findParkingSpacesByType>>, TError = unknown>(
+ typeId: number,
+    params?: FindParkingSpacesByTypeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findParkingSpacesByType>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List active parking spaces of an active parking space type */
+export function useFindParkingSpacesByType<TData = Awaited<ReturnType<typeof findParkingSpacesByType>>, TError = unknown>(
+ typeId: number,
+    params?: FindParkingSpacesByTypeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findParkingSpacesByType>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getFindParkingSpacesByTypeQueryOptions(typeId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type findVehicleByLicensePlateResponse200 = {
+  data: VehicleResponseDTO
+  status: 200
+}
+
+export type findVehicleByLicensePlateResponseSuccess = (findVehicleByLicensePlateResponse200) & {
+  headers: Headers;
+};
+;
+
+export type findVehicleByLicensePlateResponse = (findVehicleByLicensePlateResponseSuccess)
+
+export const getFindVehicleByLicensePlateUrl = (params: FindVehicleByLicensePlateParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/usecases/uc01/vehicles/by-license-plate?${stringifiedParams}` : `/usecases/uc01/vehicles/by-license-plate`
+}
+
+/**
+ * @summary Find an active vehicle by its normalized license plate
+ */
+export const findVehicleByLicensePlate = async (params: FindVehicleByLicensePlateParams, options?: Parameters<typeof customFetch>[1]): Promise<findVehicleByLicensePlateResponse> => {
+
+  return customFetch<findVehicleByLicensePlateResponse>(getFindVehicleByLicensePlateUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getFindVehicleByLicensePlateQueryKey = (params?: FindVehicleByLicensePlateParams,) => {
+    return [
+    `/usecases/uc01/vehicles/by-license-plate`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getFindVehicleByLicensePlateQueryOptions = <TData = Awaited<ReturnType<typeof findVehicleByLicensePlate>>, TError = unknown>(params: FindVehicleByLicensePlateParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehicleByLicensePlate>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getFindVehicleByLicensePlateQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof findVehicleByLicensePlate>>> = ({ signal }) => findVehicleByLicensePlate(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof findVehicleByLicensePlate>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FindVehicleByLicensePlateQueryResult = NonNullable<Awaited<ReturnType<typeof findVehicleByLicensePlate>>>
+export type FindVehicleByLicensePlateQueryError = unknown
+
+
+/** @summary Find an active vehicle by its normalized license plate */
+export function useFindVehicleByLicensePlate<TData = Awaited<ReturnType<typeof findVehicleByLicensePlate>>, TError = unknown>(
+ params: FindVehicleByLicensePlateParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehicleByLicensePlate>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findVehicleByLicensePlate>>,
+          TError,
+          Awaited<ReturnType<typeof findVehicleByLicensePlate>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find an active vehicle by its normalized license plate */
+export function useFindVehicleByLicensePlate<TData = Awaited<ReturnType<typeof findVehicleByLicensePlate>>, TError = unknown>(
+ params: FindVehicleByLicensePlateParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehicleByLicensePlate>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof findVehicleByLicensePlate>>,
+          TError,
+          Awaited<ReturnType<typeof findVehicleByLicensePlate>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find an active vehicle by its normalized license plate */
+export function useFindVehicleByLicensePlate<TData = Awaited<ReturnType<typeof findVehicleByLicensePlate>>, TError = unknown>(
+ params: FindVehicleByLicensePlateParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehicleByLicensePlate>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find an active vehicle by its normalized license plate */
+export function useFindVehicleByLicensePlate<TData = Awaited<ReturnType<typeof findVehicleByLicensePlate>>, TError = unknown>(
+ params: FindVehicleByLicensePlateParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findVehicleByLicensePlate>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getFindVehicleByLicensePlateQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getTicketResponse200 = {
+  data: TicketResponseDTO
+  status: 200
+}
+
+export type getTicketResponseSuccess = (getTicketResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getTicketResponse = (getTicketResponseSuccess)
+
+export const getGetTicketUrl = (id: number,) => {
+
+
+
+
+  return `/ticket/${id}`
+}
 
 /**
  * @summary Find a ticket by ID
  */
-export const getTicket = async (
-  id: number,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getTicketResponse> => {
-  return customFetch<getTicketResponse>(getGetTicketUrl(id), {
+export const getTicket = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<getTicketResponse> => {
+
+  return customFetch<getTicketResponse>(getGetTicketUrl(id),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export const getGetTicketQueryKey = (id: number) => {
-  return [`/ticket/${id}`] as const;
-};
 
-export const getGetTicketQueryOptions = <
-  TData = Awaited<ReturnType<typeof getTicket>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicket>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
+  }
+);}
+
+
+
+
+
+export const getGetTicketQueryKey = (id: number,) => {
+    return [
+    `/ticket/${id}`
+    ] as const;
+    }
+
+
+export const getGetTicketQueryOptions = <TData = Awaited<ReturnType<typeof getTicket>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicket>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getGetTicketQueryKey(id);
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof getTicket>>> = ({ signal }) =>
-    getTicket(id, { signal, ...requestOptions });
+  const queryKey =  queryOptions?.queryKey ?? getGetTicketQueryKey(id);
 
-  return {
-    queryKey,
-    queryFn,
-    enabled: id !== null && id !== undefined,
-    ...queryOptions,
-  } as UseQueryOptions<Awaited<ReturnType<typeof getTicket>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
-};
 
-export type GetTicketQueryResult = NonNullable<Awaited<ReturnType<typeof getTicket>>>;
-export type GetTicketQueryError = unknown;
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getTicket>>> = ({ signal }) => getTicket(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTicket>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetTicketQueryResult = NonNullable<Awaited<ReturnType<typeof getTicket>>>
+export type GetTicketQueryError = unknown
+
 
 /** @summary Find a ticket by ID */
 export function useGetTicket<TData = Awaited<ReturnType<typeof getTicket>>, TError = unknown>(
-  id: number,
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicket>>, TError, TData>> &
-      Pick<
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicket>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getTicket>>,
           TError,
           Awaited<ReturnType<typeof getTicket>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a ticket by ID */
 export function useGetTicket<TData = Awaited<ReturnType<typeof getTicket>>, TError = unknown>(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicket>>, TError, TData>> &
-      Pick<
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicket>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getTicket>>,
           TError,
           Awaited<ReturnType<typeof getTicket>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a ticket by ID */
 export function useGetTicket<TData = Awaited<ReturnType<typeof getTicket>>, TError = unknown>(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicket>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicket>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a ticket by ID */
 export function useGetTicket<TData = Awaited<ReturnType<typeof getTicket>>, TError = unknown>(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicket>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getGetTicketQueryOptions(id, options);
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicket>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getGetTicketQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type deactivateTicketResponse200 = {
-  data: void;
-  status: 200;
-};
 
-export type deactivateTicketResponseSuccess = deactivateTicketResponse200 & {
+
+
+
+
+
+export type deactivateTicketResponse200 = {
+  data: void
+  status: 200
+}
+
+export type deactivateTicketResponseSuccess = (deactivateTicketResponse200) & {
   headers: Headers;
 };
+;
 
-export type deactivateTicketResponse = deactivateTicketResponseSuccess;
+export type deactivateTicketResponse = (deactivateTicketResponseSuccess)
 
-export const getDeactivateTicketUrl = (id: number) => {
-  return `/ticket/${id}`;
-};
+export const getDeactivateTicketUrl = (id: number,) => {
+
+
+
+
+  return `/ticket/${id}`
+}
 
 /**
  * @summary Deactivate a ticket
  */
-export const deactivateTicket = async (
-  id: number,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<deactivateTicketResponse> => {
-  return customFetch<deactivateTicketResponse>(getDeactivateTicketUrl(id), {
+export const deactivateTicket = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<deactivateTicketResponse> => {
+
+  return customFetch<deactivateTicketResponse>(getDeactivateTicketUrl(id),
+  {
     ...options,
-    method: "DELETE",
-  });
-};
+    method: 'DELETE'
 
-export const getDeactivateTicketMutationKey = () => ["deactivateTicket"] as const;
 
-export const getDeactivateTicketMutationOptions = <TError = unknown, TContext = unknown>(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof deactivateTicket>>,
-    TError,
-    DeactivateTicketMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof deactivateTicket>>,
-  TError,
-  DeactivateTicketMutationVariables,
-  TContext
-> => {
-  const mutationKey = getDeactivateTicketMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
+  }
+);}
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof deactivateTicket>>,
-    DeactivateTicketMutationVariables
-  > = (props) => {
-    const { id } = props ?? {};
 
-    return deactivateTicket(id, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
 
-export type DeactivateTicketMutationResult = NonNullable<
-  Awaited<ReturnType<typeof deactivateTicket>>
->;
 
-export type DeactivateTicketMutationError = unknown;
-export type DeactivateTicketMutationVariables = { id: number };
+export const getDeactivateTicketMutationKey = () => ['deactivateTicket'] as const;
 
-/** @summary Deactivate a ticket */
-export const useDeactivateTicket = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof deactivateTicket>>,
-      TError,
-      DeactivateTicketMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof deactivateTicket>>,
-  TError,
-  DeactivateTicketMutationVariables,
-  TContext
-> => {
-  return useMutation(getDeactivateTicketMutationOptions(options), queryClient);
-};
+export const getDeactivateTicketMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deactivateTicket>>, TError,DeactivateTicketMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deactivateTicket>>, TError,DeactivateTicketMutationVariables, TContext> => {
+
+const mutationKey = getDeactivateTicketMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deactivateTicket>>, DeactivateTicketMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  deactivateTicket(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeactivateTicketMutationResult = NonNullable<Awaited<ReturnType<typeof deactivateTicket>>>
+
+    export type DeactivateTicketMutationError = unknown
+    export type DeactivateTicketMutationVariables = {id: number}
+
+    /** @summary Deactivate a ticket */
+export const useDeactivateTicket = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deactivateTicket>>, TError,DeactivateTicketMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deactivateTicket>>,
+        TError,
+        DeactivateTicketMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeactivateTicketMutationOptions(options), queryClient);
+    }
 
 export type getTicketQuoteResponse200 = {
-  data: TicketQuoteResponseDTO;
-  status: 200;
-};
+  data: TicketQuoteResponseDTO
+  status: 200
+}
 
-export type getTicketQuoteResponseSuccess = getTicketQuoteResponse200 & {
+export type getTicketQuoteResponseSuccess = (getTicketQuoteResponse200) & {
   headers: Headers;
 };
+;
 
-export type getTicketQuoteResponse = getTicketQuoteResponseSuccess;
+export type getTicketQuoteResponse = (getTicketQuoteResponseSuccess)
 
-export const getGetTicketQuoteUrl = (id: number) => {
-  return `/ticket/${id}/quote`;
-};
+export const getGetTicketQuoteUrl = (id: number,) => {
+
+
+
+
+  return `/ticket/${id}/quote`
+}
 
 /**
  * @summary Calculate the amount owed for a ticket
  */
-export const getTicketQuote = async (
-  id: number,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getTicketQuoteResponse> => {
-  return customFetch<getTicketQuoteResponse>(getGetTicketQuoteUrl(id), {
+export const getTicketQuote = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<getTicketQuoteResponse> => {
+
+  return customFetch<getTicketQuoteResponse>(getGetTicketQuoteUrl(id),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export const getGetTicketQuoteQueryKey = (id: number) => {
-  return [`/ticket/${id}/quote`] as const;
-};
 
-export const getGetTicketQuoteQueryOptions = <
-  TData = Awaited<ReturnType<typeof getTicketQuote>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketQuote>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
+  }
+);}
+
+
+
+
+
+export const getGetTicketQuoteQueryKey = (id: number,) => {
+    return [
+    `/ticket/${id}/quote`
+    ] as const;
+    }
+
+
+export const getGetTicketQuoteQueryOptions = <TData = Awaited<ReturnType<typeof getTicketQuote>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketQuote>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getGetTicketQuoteQueryKey(id);
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof getTicketQuote>>> = ({ signal }) =>
-    getTicketQuote(id, { signal, ...requestOptions });
+  const queryKey =  queryOptions?.queryKey ?? getGetTicketQuoteQueryKey(id);
 
-  return {
-    queryKey,
-    queryFn,
-    enabled: id !== null && id !== undefined,
-    ...queryOptions,
-  } as UseQueryOptions<Awaited<ReturnType<typeof getTicketQuote>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
-};
 
-export type GetTicketQuoteQueryResult = NonNullable<Awaited<ReturnType<typeof getTicketQuote>>>;
-export type GetTicketQuoteQueryError = unknown;
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getTicketQuote>>> = ({ signal }) => getTicketQuote(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTicketQuote>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetTicketQuoteQueryResult = NonNullable<Awaited<ReturnType<typeof getTicketQuote>>>
+export type GetTicketQuoteQueryError = unknown
+
 
 /** @summary Calculate the amount owed for a ticket */
-export function useGetTicketQuote<
-  TData = Awaited<ReturnType<typeof getTicketQuote>>,
-  TError = unknown,
->(
-  id: number,
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketQuote>>, TError, TData>> &
-      Pick<
+export function useGetTicketQuote<TData = Awaited<ReturnType<typeof getTicketQuote>>, TError = unknown>(
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketQuote>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getTicketQuote>>,
           TError,
           Awaited<ReturnType<typeof getTicketQuote>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Calculate the amount owed for a ticket */
-export function useGetTicketQuote<
-  TData = Awaited<ReturnType<typeof getTicketQuote>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketQuote>>, TError, TData>> &
-      Pick<
+export function useGetTicketQuote<TData = Awaited<ReturnType<typeof getTicketQuote>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketQuote>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getTicketQuote>>,
           TError,
           Awaited<ReturnType<typeof getTicketQuote>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Calculate the amount owed for a ticket */
-export function useGetTicketQuote<
-  TData = Awaited<ReturnType<typeof getTicketQuote>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketQuote>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetTicketQuote<TData = Awaited<ReturnType<typeof getTicketQuote>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketQuote>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Calculate the amount owed for a ticket */
-export function useGetTicketQuote<
-  TData = Awaited<ReturnType<typeof getTicketQuote>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketQuote>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getGetTicketQuoteQueryOptions(id, options);
+export function useGetTicketQuote<TData = Awaited<ReturnType<typeof getTicketQuote>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketQuote>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getGetTicketQuoteQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type getPaymentResponse200 = {
-  data: PaymentResponseDTO;
-  status: 200;
-};
 
-export type getPaymentResponseSuccess = getPaymentResponse200 & {
+
+
+
+
+
+export type getPaymentResponse200 = {
+  data: PaymentResponseDTO
+  status: 200
+}
+
+export type getPaymentResponseSuccess = (getPaymentResponse200) & {
   headers: Headers;
 };
+;
 
-export type getPaymentResponse = getPaymentResponseSuccess;
+export type getPaymentResponse = (getPaymentResponseSuccess)
 
-export const getGetPaymentUrl = (id: number) => {
-  return `/payment/${id}`;
-};
+export const getGetPaymentUrl = (id: number,) => {
+
+
+
+
+  return `/payment/${id}`
+}
 
 /**
  * @summary Find a payment by ID
  */
-export const getPayment = async (
-  id: number,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getPaymentResponse> => {
-  return customFetch<getPaymentResponse>(getGetPaymentUrl(id), {
+export const getPayment = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<getPaymentResponse> => {
+
+  return customFetch<getPaymentResponse>(getGetPaymentUrl(id),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
 
-export const getGetPaymentQueryKey = (id: number) => {
-  return [`/payment/${id}`] as const;
-};
 
-export const getGetPaymentQueryOptions = <
-  TData = Awaited<ReturnType<typeof getPayment>>,
-  TError = unknown,
->(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getPayment>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
+  }
+);}
+
+
+
+
+
+export const getGetPaymentQueryKey = (id: number,) => {
+    return [
+    `/payment/${id}`
+    ] as const;
+    }
+
+
+export const getGetPaymentQueryOptions = <TData = Awaited<ReturnType<typeof getPayment>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPayment>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getGetPaymentQueryKey(id);
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof getPayment>>> = ({ signal }) =>
-    getPayment(id, { signal, ...requestOptions });
+  const queryKey =  queryOptions?.queryKey ?? getGetPaymentQueryKey(id);
 
-  return {
-    queryKey,
-    queryFn,
-    enabled: id !== null && id !== undefined,
-    ...queryOptions,
-  } as UseQueryOptions<Awaited<ReturnType<typeof getPayment>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
-};
 
-export type GetPaymentQueryResult = NonNullable<Awaited<ReturnType<typeof getPayment>>>;
-export type GetPaymentQueryError = unknown;
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPayment>>> = ({ signal }) => getPayment(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPayment>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPaymentQueryResult = NonNullable<Awaited<ReturnType<typeof getPayment>>>
+export type GetPaymentQueryError = unknown
+
 
 /** @summary Find a payment by ID */
 export function useGetPayment<TData = Awaited<ReturnType<typeof getPayment>>, TError = unknown>(
-  id: number,
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getPayment>>, TError, TData>> &
-      Pick<
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPayment>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getPayment>>,
           TError,
           Awaited<ReturnType<typeof getPayment>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a payment by ID */
 export function useGetPayment<TData = Awaited<ReturnType<typeof getPayment>>, TError = unknown>(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getPayment>>, TError, TData>> &
-      Pick<
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPayment>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getPayment>>,
           TError,
           Awaited<ReturnType<typeof getPayment>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a payment by ID */
 export function useGetPayment<TData = Awaited<ReturnType<typeof getPayment>>, TError = unknown>(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getPayment>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPayment>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Find a payment by ID */
 export function useGetPayment<TData = Awaited<ReturnType<typeof getPayment>>, TError = unknown>(
-  id: number,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getPayment>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getGetPaymentQueryOptions(id, options);
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPayment>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getGetPaymentQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type deactivatePaymentResponse200 = {
-  data: void;
-  status: 200;
-};
 
-export type deactivatePaymentResponseSuccess = deactivatePaymentResponse200 & {
+
+
+
+
+
+export type deactivatePaymentResponse200 = {
+  data: void
+  status: 200
+}
+
+export type deactivatePaymentResponseSuccess = (deactivatePaymentResponse200) & {
   headers: Headers;
 };
+;
 
-export type deactivatePaymentResponse = deactivatePaymentResponseSuccess;
+export type deactivatePaymentResponse = (deactivatePaymentResponseSuccess)
 
-export const getDeactivatePaymentUrl = (id: number) => {
-  return `/payment/${id}`;
-};
+export const getDeactivatePaymentUrl = (id: number,) => {
+
+
+
+
+  return `/payment/${id}`
+}
 
 /**
  * @summary Deactivate a payment
  */
-export const deactivatePayment = async (
-  id: number,
-  options?: Parameters<typeof customFetch>[1],
-): Promise<deactivatePaymentResponse> => {
-  return customFetch<deactivatePaymentResponse>(getDeactivatePaymentUrl(id), {
+export const deactivatePayment = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<deactivatePaymentResponse> => {
+
+  return customFetch<deactivatePaymentResponse>(getDeactivatePaymentUrl(id),
+  {
     ...options,
-    method: "DELETE",
-  });
-};
+    method: 'DELETE'
 
-export const getDeactivatePaymentMutationKey = () => ["deactivatePayment"] as const;
 
-export const getDeactivatePaymentMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof deactivatePayment>>,
-    TError,
-    DeactivatePaymentMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof deactivatePayment>>,
-  TError,
-  DeactivatePaymentMutationVariables,
-  TContext
-> => {
-  const mutationKey = getDeactivatePaymentMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
+  }
+);}
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof deactivatePayment>>,
-    DeactivatePaymentMutationVariables
-  > = (props) => {
-    const { id } = props ?? {};
 
-    return deactivatePayment(id, requestOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
 
-export type DeactivatePaymentMutationResult = NonNullable<
-  Awaited<ReturnType<typeof deactivatePayment>>
->;
 
-export type DeactivatePaymentMutationError = unknown;
-export type DeactivatePaymentMutationVariables = { id: number };
+export const getDeactivatePaymentMutationKey = () => ['deactivatePayment'] as const;
 
-/** @summary Deactivate a payment */
-export const useDeactivatePayment = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof deactivatePayment>>,
-      TError,
-      DeactivatePaymentMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof deactivatePayment>>,
-  TError,
-  DeactivatePaymentMutationVariables,
-  TContext
-> => {
-  return useMutation(getDeactivatePaymentMutationOptions(options), queryClient);
-};
+export const getDeactivatePaymentMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deactivatePayment>>, TError,DeactivatePaymentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deactivatePayment>>, TError,DeactivatePaymentMutationVariables, TContext> => {
+
+const mutationKey = getDeactivatePaymentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deactivatePayment>>, DeactivatePaymentMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  deactivatePayment(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeactivatePaymentMutationResult = NonNullable<Awaited<ReturnType<typeof deactivatePayment>>>
+
+    export type DeactivatePaymentMutationError = unknown
+    export type DeactivatePaymentMutationVariables = {id: number}
+
+    /** @summary Deactivate a payment */
+export const useDeactivatePayment = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deactivatePayment>>, TError,DeactivatePaymentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deactivatePayment>>,
+        TError,
+        DeactivatePaymentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeactivatePaymentMutationOptions(options), queryClient);
+    }
 
 export type listAvailableParkingSpacesResponse200 = {
-  data: ParkingSpaceResponseDTO[];
-  status: 200;
-};
+  data: ParkingSpaceResponseDTO[]
+  status: 200
+}
 
-export type listAvailableParkingSpacesResponseSuccess = listAvailableParkingSpacesResponse200 & {
+export type listAvailableParkingSpacesResponseSuccess = (listAvailableParkingSpacesResponse200) & {
   headers: Headers;
 };
+;
 
-export type listAvailableParkingSpacesResponse = listAvailableParkingSpacesResponseSuccess;
+export type listAvailableParkingSpacesResponse = (listAvailableParkingSpacesResponseSuccess)
 
 export const getListAvailableParkingSpacesUrl = () => {
-  return `/parking-space/available`;
-};
+
+
+
+
+  return `/parking-space/available`
+}
 
 /**
  * @summary List free, unblocked parking spaces
  */
-export const listAvailableParkingSpaces = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<listAvailableParkingSpacesResponse> => {
-  return customFetch<listAvailableParkingSpacesResponse>(getListAvailableParkingSpacesUrl(), {
+export const listAvailableParkingSpaces = async ( options?: Parameters<typeof customFetch>[1]): Promise<listAvailableParkingSpacesResponse> => {
+
+  return customFetch<listAvailableParkingSpacesResponse>(getListAvailableParkingSpacesUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
 
 export const getListAvailableParkingSpacesQueryKey = () => {
-  return [`/parking-space/available`] as const;
-};
+    return [
+    `/parking-space/available`
+    ] as const;
+    }
 
-export const getListAvailableParkingSpacesQueryOptions = <
-  TData = Awaited<ReturnType<typeof listAvailableParkingSpaces>>,
-  TError = unknown,
->(options?: {
-  query?: Partial<
-    UseQueryOptions<Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError, TData>
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getListAvailableParkingSpacesQueryKey();
+export const getListAvailableParkingSpacesQueryOptions = <TData = Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof listAvailableParkingSpaces>>> = ({
-    signal,
-  }) => listAvailableParkingSpaces({ signal, ...requestOptions });
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof listAvailableParkingSpaces>>,
-    TError,
-    TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
-};
+  const queryKey =  queryOptions?.queryKey ?? getListAvailableParkingSpacesQueryKey();
 
-export type ListAvailableParkingSpacesQueryResult = NonNullable<
-  Awaited<ReturnType<typeof listAvailableParkingSpaces>>
->;
-export type ListAvailableParkingSpacesQueryError = unknown;
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAvailableParkingSpaces>>> = ({ signal }) => listAvailableParkingSpaces({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAvailableParkingSpacesQueryResult = NonNullable<Awaited<ReturnType<typeof listAvailableParkingSpaces>>>
+export type ListAvailableParkingSpacesQueryError = unknown
+
 
 /** @summary List free, unblocked parking spaces */
-export function useListAvailableParkingSpaces<
-  TData = Awaited<ReturnType<typeof listAvailableParkingSpaces>>,
-  TError = unknown,
->(
-  options: {
-    query: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError, TData>
-    > &
-      Pick<
+export function useListAvailableParkingSpaces<TData = Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof listAvailableParkingSpaces>>,
           TError,
           Awaited<ReturnType<typeof listAvailableParkingSpaces>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List free, unblocked parking spaces */
-export function useListAvailableParkingSpaces<
-  TData = Awaited<ReturnType<typeof listAvailableParkingSpaces>>,
-  TError = unknown,
->(
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError, TData>
-    > &
-      Pick<
+export function useListAvailableParkingSpaces<TData = Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof listAvailableParkingSpaces>>,
           TError,
           Awaited<ReturnType<typeof listAvailableParkingSpaces>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List free, unblocked parking spaces */
-export function useListAvailableParkingSpaces<
-  TData = Awaited<ReturnType<typeof listAvailableParkingSpaces>>,
-  TError = unknown,
->(
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError, TData>
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useListAvailableParkingSpaces<TData = Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary List free, unblocked parking spaces */
-export function useListAvailableParkingSpaces<
-  TData = Awaited<ReturnType<typeof listAvailableParkingSpaces>>,
-  TError = unknown,
->(
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError, TData>
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getListAvailableParkingSpacesQueryOptions(options);
+export function useListAvailableParkingSpaces<TData = Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAvailableParkingSpaces>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getListAvailableParkingSpacesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export type getCurrentUserResponse200 = {
-  data: UserResponseDTO;
-  status: 200;
-};
 
-export type getCurrentUserResponseSuccess = getCurrentUserResponse200 & {
+
+
+
+
+
+export type getCurrentUserResponse200 = {
+  data: UserResponseDTO
+  status: 200
+}
+
+export type getCurrentUserResponseSuccess = (getCurrentUserResponse200) & {
   headers: Headers;
 };
+;
 
-export type getCurrentUserResponse = getCurrentUserResponseSuccess;
+export type getCurrentUserResponse = (getCurrentUserResponseSuccess)
 
 export const getGetCurrentUserUrl = () => {
-  return `/auth/me`;
-};
+
+
+
+
+  return `/auth/me`
+}
 
 /**
  * @summary Return the authenticated user
  */
-export const getCurrentUser = async (
-  options?: Parameters<typeof customFetch>[1],
-): Promise<getCurrentUserResponse> => {
-  return customFetch<getCurrentUserResponse>(getGetCurrentUserUrl(), {
+export const getCurrentUser = async ( options?: Parameters<typeof customFetch>[1]): Promise<getCurrentUserResponse> => {
+
+  return customFetch<getCurrentUserResponse>(getGetCurrentUserUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
 
 export const getGetCurrentUserQueryKey = () => {
-  return [`/auth/me`] as const;
-};
+    return [
+    `/auth/me`
+    ] as const;
+    }
 
-export const getGetCurrentUserQueryOptions = <
-  TData = Awaited<ReturnType<typeof getCurrentUser>>,
-  TError = unknown,
->(options?: {
-  query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>>;
-  request?: SecondParameter<typeof customFetch>;
-}) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getGetCurrentUserQueryKey();
+export const getGetCurrentUserQueryOptions = <TData = Awaited<ReturnType<typeof getCurrentUser>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof getCurrentUser>>> = ({ signal }) =>
-    getCurrentUser({ signal, ...requestOptions });
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof getCurrentUser>>,
-    TError,
-    TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
-};
+  const queryKey =  queryOptions?.queryKey ?? getGetCurrentUserQueryKey();
 
-export type GetCurrentUserQueryResult = NonNullable<Awaited<ReturnType<typeof getCurrentUser>>>;
-export type GetCurrentUserQueryError = unknown;
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCurrentUser>>> = ({ signal }) => getCurrentUser({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetCurrentUserQueryResult = NonNullable<Awaited<ReturnType<typeof getCurrentUser>>>
+export type GetCurrentUserQueryError = unknown
+
 
 /** @summary Return the authenticated user */
-export function useGetCurrentUser<
-  TData = Awaited<ReturnType<typeof getCurrentUser>>,
-  TError = unknown,
->(
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>> &
-      Pick<
+export function useGetCurrentUser<TData = Awaited<ReturnType<typeof getCurrentUser>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getCurrentUser>>,
           TError,
           Awaited<ReturnType<typeof getCurrentUser>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Return the authenticated user */
-export function useGetCurrentUser<
-  TData = Awaited<ReturnType<typeof getCurrentUser>>,
-  TError = unknown,
->(
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>> &
-      Pick<
+export function useGetCurrentUser<TData = Awaited<ReturnType<typeof getCurrentUser>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getCurrentUser>>,
           TError,
           Awaited<ReturnType<typeof getCurrentUser>>
-        >,
-        "initialData"
-      >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Return the authenticated user */
-export function useGetCurrentUser<
-  TData = Awaited<ReturnType<typeof getCurrentUser>>,
-  TError = unknown,
->(
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useGetCurrentUser<TData = Awaited<ReturnType<typeof getCurrentUser>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Return the authenticated user */
-export function useGetCurrentUser<
-  TData = Awaited<ReturnType<typeof getCurrentUser>>,
-  TError = unknown,
->(
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>>;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getGetCurrentUserQueryOptions(options);
+export function useGetCurrentUser<TData = Awaited<ReturnType<typeof getCurrentUser>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
+  const queryOptions = getGetCurrentUserQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

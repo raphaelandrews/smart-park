@@ -195,6 +195,55 @@ export const paymentCreateSchema = z.object({
   ticketId: idInput("O ticket"),
 });
 
+const requiredDateTime = (label: string) =>
+  z.string().trim().min(1, `Informe ${label.toLowerCase()}`);
+
+export const paymentTimeUpdateSchema = z.object({
+  paymentDateTime: requiredDateTime("A data do pagamento"),
+});
+
+export const ticketTimeUpdateSchema = z
+  .object({
+    entryTime: requiredDateTime("A entrada"),
+    exitTime: z.string().trim(),
+  })
+  .superRefine((value, ctx) => {
+    const entry = new Date(value.entryTime).getTime();
+    if (Number.isNaN(entry)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["entryTime"],
+        message: "Data/hora de entrada inválida",
+      });
+      return;
+    }
+
+    if (!value.exitTime) {
+      return;
+    }
+
+    const exit = new Date(value.exitTime).getTime();
+    if (Number.isNaN(exit)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["exitTime"],
+        message: "Data/hora de saída inválida",
+      });
+      return;
+    }
+    if (exit < entry) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["exitTime"],
+        message: "A saída não pode ser anterior à entrada",
+      });
+    }
+  });
+
+export const ticketParkingSpaceSchema = z.object({
+  parkingSpaceId: z.string().trim().min(1, "Selecione uma opção"),
+});
+
 // Authentication
 
 export const loginSchema = z.object({

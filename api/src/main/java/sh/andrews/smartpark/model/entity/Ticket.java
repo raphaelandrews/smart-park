@@ -72,7 +72,7 @@ public class Ticket {
   private Vehicle vehicle;
 
   @ManyToOne
-  @JoinColumn(name = "parking_space_id", nullable = false)
+  @JoinColumn(name = "parking_space_id")
   private ParkingSpace parkingSpace;
 
   @ManyToOne

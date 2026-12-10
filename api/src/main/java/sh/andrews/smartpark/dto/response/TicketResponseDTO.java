@@ -28,9 +28,16 @@ public class TicketResponseDTO {
   private LocalDateTime updatedAt;
 
   public static TicketResponseDTO fromEntity(Ticket ticket) {
+    Long parkingSpaceId = ticket.getParkingSpace() == null
+        ? null
+        : ticket.getParkingSpace().getId();
+    String parkingSpaceCode = ticket.getParkingSpace() == null
+        ? null
+        : ticket.getParkingSpace().getCode();
+
     return new TicketResponseDTO(ticket.getId(), ticket.getQrCodeToken(),
         ticket.getVehicle().getId(), ticket.getVehicle().getLicensePlate(),
-        ticket.getParkingSpace().getId(), ticket.getParkingSpace().getCode(),
+        parkingSpaceId, parkingSpaceCode,
         ticket.getTariff().getId(), ticket.getTariff().getDescription(),
         ticket.getEntryTime(), ticket.getExitTime(), ticket.getActive(),
         ticket.getCreatedAt(), ticket.getUpdatedAt());

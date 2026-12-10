@@ -30,6 +30,13 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
 
   boolean existsByParkingSpaceIdAndExitTimeIsNullAndActiveTrue(Long parkingSpaceId);
 
+  boolean existsByVehicleIdAndExitTimeIsNullAndActiveTrueAndIdNot(Long vehicleId, Long id);
+
+  boolean existsByParkingSpaceIdAndExitTimeIsNullAndActiveTrueAndIdNot(Long parkingSpaceId, Long id);
+
+  Page<Ticket> findByActiveTrueAndEntryTimeGreaterThanEqualAndEntryTimeLessThan(
+      LocalDateTime start, LocalDateTime end, Pageable pageable);
+
   List<Ticket> findByVehicleIdOrderByEntryTimeDesc(Long vehicleId);
 
   List<Ticket> findByExitTimeIsNullAndActiveTrueOrderByEntryTimeAsc();

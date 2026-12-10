@@ -4,8 +4,11 @@ import {
   licensePlateSchema,
   parkingSpaceFormSchema,
   paymentCreateSchema,
+  paymentTimeUpdateSchema,
   registerSchema,
   tariffCreateSchema,
+  ticketParkingSpaceSchema,
+  ticketTimeUpdateSchema,
   vehicleCreateSchema,
 } from "@/lib/validation";
 
@@ -160,5 +163,58 @@ describe("registration validation", () => {
     if (!result.success) {
       expect(result.error.issues[0]?.path).toEqual(["confirmPassword"]);
     }
+  });
+});
+
+describe("ticket time validation", () => {
+  test("accepts an exit equal to or after the entry", () => {
+    expect(
+      ticketTimeUpdateSchema.safeParse({
+        entryTime: "2026-11-26T10:00",
+        exitTime: "2026-11-26T10:00",
+      }).success,
+    ).toBe(true);
+
+    expect(
+      ticketTimeUpdateSchema.safeParse({
+        entryTime: "2026-11-26T10:00",
+        exitTime: "2026-11-26T12:00",
+      }).success,
+    ).toBe(true);
+  });
+
+  test("rejects an exit before the entry", () => {
+    expect(
+      ticketTimeUpdateSchema.safeParse({
+        entryTime: "2026-11-26T10:00",
+        exitTime: "2026-11-26T09:59",
+      }).success,
+    ).toBe(false);
+  });
+
+  test("allows an empty exit to keep the ticket open", () => {
+    expect(
+      ticketTimeUpdateSchema.safeParse({
+        entryTime: "2026-11-26T10:00",
+        exitTime: "",
+      }).success,
+    ).toBe(true);
+  });
+});
+
+describe("payment date validation", () => {
+  test("requires a payment date", () => {
+    expect(paymentTimeUpdateSchema.safeParse({ paymentDateTime: "" }).success).toBe(false);
+    expect(paymentTimeUpdateSchema.safeParse({ paymentDateTime: "2026-11-26T11:00" }).success).toBe(
+      true,
+    );
+  });
+});
+
+describe("ticket parking space validation", () => {
+  test("requires a selected option", () => {
+    expect(ticketParkingSpaceSchema.safeParse({ parkingSpaceId: "" }).success).toBe(false);
+    expect(ticketParkingSpaceSchema.safeParse({ parkingSpaceId: "none" }).success).toBe(true);
+    expect(ticketParkingSpaceSchema.safeParse({ parkingSpaceId: "3" }).success).toBe(true);
   });
 });

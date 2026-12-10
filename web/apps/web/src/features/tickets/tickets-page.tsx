@@ -1,5 +1,10 @@
 import { Button } from "@web/ui/components/button";
-import { Add01Icon, Ticket01Icon } from "@hugeicons/core-free-icons";
+import {
+  Add01Icon,
+  Clock01Icon,
+  SquareParkingIcon,
+  Ticket01Icon,
+} from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useMemo, useState } from "react";
 import type { TicketResponseDTO } from "@/api/generated";
@@ -9,8 +14,12 @@ import { DataTable } from "@/components/data-table";
 import { MediaThumb } from "@/components/media-thumb";
 import { PageHeader } from "@/components/page-header";
 import { Pagination } from "@/components/pagination";
+import type { RowAction } from "@/components/row-actions-menu";
+import { RowActionsMenu } from "@/components/row-actions-menu";
 import { StatusBadge } from "@/components/status-badge";
 import { TicketCreateDialog } from "@/features/tickets/ticket-create-dialog";
+import { TicketParkingSpaceDialog } from "@/features/tickets/ticket-parking-space-dialog";
+import { TicketTimesDialog } from "@/features/tickets/ticket-times-dialog";
 import {
   formatCompactDateTime,
   formatDateTime,
@@ -61,6 +70,10 @@ export function TicketsPage() {
   const [filter, setFilter] = useState<TicketFilter>("open");
   const [sort, setSort] = useState<SortState>({ field: "entryTime", direction: "desc" });
   const [createOpen, setCreateOpen] = useState(false);
+  const [timesOpen, setTimesOpen] = useState(false);
+  const [timesTicket, setTimesTicket] = useState<TicketResponseDTO | null>(null);
+  const [spaceOpen, setSpaceOpen] = useState(false);
+  const [spaceTicket, setSpaceTicket] = useState<TicketResponseDTO | null>(null);
 
   const tickets = useAllTickets();
   const payments = useAllPayments();
@@ -99,6 +112,26 @@ export function TicketsPage() {
   const totalPages = Math.max(1, Math.ceil(sortedTickets.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages - 1);
   const pageRows = sortedTickets.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE);
+
+  const actionsFor = (ticket: TicketResponseDTO): RowAction[] => [
+    {
+      label: "Editar horários",
+      icon: Clock01Icon,
+      onSelect: () => {
+        setTimesTicket(ticket);
+        setTimesOpen(true);
+      },
+    },
+    {
+      label: "Alterar vaga",
+      icon: SquareParkingIcon,
+      onSelect: () => {
+        setSpaceTicket(ticket);
+        setSpaceOpen(true);
+      },
+      hidden: !isTicketOpen(ticket),
+    },
+  ];
 
   const columns: DataTableColumn<TicketResponseDTO>[] = [
     {
@@ -188,6 +221,17 @@ export function TicketsPage() {
         );
       },
     },
+    {
+      id: "actions",
+      header: "",
+      headerClassName: "text-right",
+      className: "text-right",
+      cell: (ticket) => (
+        <div className="flex justify-end">
+          <RowActionsMenu items={actionsFor(ticket)} />
+        </div>
+      ),
+    },
   ];
 
   return (
@@ -270,6 +314,7 @@ export function TicketsPage() {
                     <h3 className="truncate text-base leading-6 font-medium">
                       #{ticket.id ?? "—"} · {ticket.licensePlate ?? "—"}
                     </h3>
+                    <RowActionsMenu items={actionsFor(ticket)} />
                   </div>
                   <p className="truncate text-[13px] leading-[18px] text-muted-foreground">
                     Vaga {ticket.parkingSpaceCode ?? "—"} · Entrada{" "}
@@ -321,6 +366,20 @@ export function TicketsPage() {
           setFilter("open");
           setPage(0);
         }}
+      />
+
+      <TicketTimesDialog
+        open={timesOpen}
+        onOpenChange={setTimesOpen}
+        ticket={timesTicket}
+        onUpdated={() => setPage(0)}
+      />
+
+      <TicketParkingSpaceDialog
+        open={spaceOpen}
+        onOpenChange={setSpaceOpen}
+        ticket={spaceTicket}
+        onUpdated={() => setPage(0)}
       />
     </div>
   );

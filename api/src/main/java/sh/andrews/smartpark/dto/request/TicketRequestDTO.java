@@ -21,9 +21,14 @@ public class TicketRequestDTO {
   @Positive(message = "O ID do veículo deve ser positivo")
   private Long vehicleId;
 
-  @NotNull(message = "A vaga é obrigatória")
   @Positive(message = "O ID da vaga deve ser positivo")
   private Long parkingSpaceId;
+
+  private LocalDateTime entryTime;
+
+  private LocalDateTime exitTime;
+
+  private Boolean active;
 
   public Ticket toEntity(Vehicle vehicle, ParkingSpace parkingSpace, Tariff tariff) {
     Ticket ticket = new Ticket();
@@ -33,7 +38,9 @@ public class TicketRequestDTO {
     ticket.setFirstHourRate(tariff.getFirstHourRate());
     ticket.setAdditionalHourRate(tariff.getAdditionalHourRate());
     ticket.setToleranceMinutes(tariff.getToleranceMinutes());
-    ticket.setEntryTime(LocalDateTime.now());
+    ticket.setEntryTime(entryTime == null ? LocalDateTime.now() : entryTime);
+    ticket.setExitTime(exitTime);
+    ticket.setActive(active == null ? true : active);
     return ticket;
   }
 }

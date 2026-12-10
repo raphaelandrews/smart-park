@@ -5,9 +5,10 @@ import { toast } from "sonner";
 
 import { getErrorMessage } from "@/api/errors";
 import {
+  getFindTicketsByEntryPeriodQueryKey,
   getListAvailableParkingSpacesQueryKey,
   getListTicketsQueryKey,
-  useRegisterTicket,
+  useCreateTicket,
 } from "@/api/generated";
 import { useAllTickets, useAllVehicles, useAvailableParkingSpaces } from "@/api/lookups";
 import { applyServerFieldErrors } from "@/auth/form-utils";
@@ -32,7 +33,7 @@ export function TicketCreateDialog({ open, onOpenChange, onCreated }: TicketCrea
   const tickets = useAllTickets();
   const availableSpaces = useAvailableParkingSpaces();
 
-  const registerTicket = useRegisterTicket({
+  const createTicket = useCreateTicket({
     mutation: { meta: { skipGlobalErrorToast: true } },
   });
 
@@ -83,7 +84,7 @@ export function TicketCreateDialog({ open, onOpenChange, onCreated }: TicketCrea
       }
 
       try {
-        await registerTicket.mutateAsync({ data: parsed.data });
+        await createTicket.mutateAsync({ data: parsed.data });
         toast.success("Ticket aberto.");
         onOpenChange(false);
         onCreated?.();
@@ -91,6 +92,9 @@ export function TicketCreateDialog({ open, onOpenChange, onCreated }: TicketCrea
           queryClient.invalidateQueries({ queryKey: getListTicketsQueryKey() }),
           queryClient.invalidateQueries({
             queryKey: getListAvailableParkingSpacesQueryKey(),
+          }),
+          queryClient.invalidateQueries({
+            queryKey: getFindTicketsByEntryPeriodQueryKey(),
           }),
         ]);
       } catch (error) {
@@ -109,7 +113,7 @@ export function TicketCreateDialog({ open, onOpenChange, onCreated }: TicketCrea
   }, [open, form]);
 
   const formSubmitting = useStore(form.store, (state) => state.isSubmitting);
-  const isSubmitting = formSubmitting || registerTicket.isPending;
+  const isSubmitting = formSubmitting || createTicket.isPending;
 
   return (
     <FormDialog

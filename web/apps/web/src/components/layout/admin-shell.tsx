@@ -36,6 +36,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Car01Icon,
+  Clock01Icon,
   CreditCardIcon,
   Home01Icon,
   Logout01Icon,
@@ -54,6 +55,7 @@ import { getInitials, getRoleLabel } from "@/lib/labels";
 
 const adminNavItems = [
   { to: "/admin", label: "Visão geral", icon: Home01Icon },
+  { to: "/admin/shifts", label: "Turnos", icon: Clock01Icon },
   { to: "/admin/vehicles", label: "Veículos", icon: Car01Icon },
   { to: "/admin/parking-spaces", label: "Vagas", icon: SquareParkingIcon },
   { to: "/admin/parking-space-types", label: "Tipos de vaga", icon: TagsIcon },
@@ -245,7 +247,6 @@ export function AdminShell() {
               </BreadcrumbList>
             </Breadcrumb>
           </div>
-
         </header>
 
         <div className="mx-auto flex w-full min-w-0 max-w-[1440px] flex-1 flex-col gap-8 px-6 pt-6 md:p-6 md:pt-6 lg:p-8">

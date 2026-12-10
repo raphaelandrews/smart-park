@@ -20,11 +20,14 @@ public class PaymentRequestDTO {
   @Positive(message = "O ID do ticket deve ser positivo")
   private Long ticketId;
 
+  private LocalDateTime paymentDateTime;
+
   public Payment toEntity(Ticket ticket, BigDecimal amount) {
     Payment payment = new Payment();
     payment.setTicket(ticket);
     payment.setAmount(amount);
-    payment.setPaymentDateTime(LocalDateTime.now());
+    payment.setPaymentDateTime(
+        paymentDateTime == null ? LocalDateTime.now() : paymentDateTime);
     return payment;
   }
 }

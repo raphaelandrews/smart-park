@@ -72,6 +72,32 @@ export function formatDate(value: string | null | undefined): string {
   return date ? dateFormatter.format(date) : EMPTY_VALUE;
 }
 
+/** Value for an `<input type="datetime-local">`. */
+export function formatDateTimeLocalInput(date: Date): string {
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(
+    date.getHours(),
+  )}:${pad(date.getMinutes())}`;
+}
+
+/** Converts an API date-time string into a datetime-local input value. */
+export function toDateTimeLocal(value: string | null | undefined): string {
+  const date = parseApiDateTime(value);
+  return date ? formatDateTimeLocalInput(date) : "";
+}
+
+/** Converts a datetime-local input value into the API's LocalDateTime format. */
+export function toApiDateTime(value: string | null | undefined): string | null {
+  if (!value) {
+    return null;
+  }
+  const trimmed = value.trim();
+  if (trimmed.length === 0) {
+    return null;
+  }
+  return trimmed.length === 16 ? `${trimmed}:00` : trimmed;
+}
+
 export function getDurationMinutes(
   start: string | null | undefined,
   end: string | null | undefined,

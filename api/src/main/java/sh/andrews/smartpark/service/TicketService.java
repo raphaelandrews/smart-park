@@ -46,18 +46,24 @@ public class TicketService {
   @Transactional
   public TicketResponseDTO register(TicketRequestDTO request) {
     Vehicle vehicle = findActiveVehicle(request.getVehicleId());
-    ParkingSpace space = findActiveSpace(request.getParkingSpaceId());
+    ParkingSpace space = request.getParkingSpaceId() == null
+        ? null
+        : findActiveSpace(request.getParkingSpaceId());
     Tariff tariff = tariffService.resolveForVehicleType(vehicle.getVehicleType());
 
-    if (Boolean.TRUE.equals(space.getBlocked())) {
+    boolean open = (request.getActive() == null || request.getActive())
+        && request.getExitTime() == null;
+
+    if (space != null && Boolean.TRUE.equals(space.getBlocked())) {
       throw new BusinessRuleException(
           "A vaga " + space.getCode() + " está bloqueada e não pode receber um ticket.");
     }
-    if (ticketRepository.existsByVehicleIdAndExitTimeIsNullAndActiveTrue(vehicle.getId())) {
+    if (open && ticketRepository.existsByVehicleIdAndExitTimeIsNullAndActiveTrue(vehicle.getId())) {
       throw new BusinessRuleException(
           "O veículo " + vehicle.getLicensePlate() + " já possui um ticket aberto.");
     }
-    if (ticketRepository.existsByParkingSpaceIdAndExitTimeIsNullAndActiveTrue(space.getId())) {
+    if (space != null
+        && ticketRepository.existsByParkingSpaceIdAndExitTimeIsNullAndActiveTrue(space.getId())) {
       throw new BusinessRuleException(
           "A vaga " + space.getCode() + " já está ocupada.");
     }

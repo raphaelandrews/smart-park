@@ -1,6 +1,6 @@
 import { keepPreviousData } from "@tanstack/react-query";
 import { Button } from "@web/ui/components/button";
-import { Add01Icon, CreditCardIcon } from "@hugeicons/core-free-icons";
+import { Add01Icon, Clock01Icon, CreditCardIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useMemo, useState } from "react";
 
@@ -12,7 +12,10 @@ import { DataTable } from "@/components/data-table";
 import { MediaThumb } from "@/components/media-thumb";
 import { PageHeader } from "@/components/page-header";
 import { Pagination } from "@/components/pagination";
+import { PaymentDateDialog } from "@/features/payments/payment-date-dialog";
 import { PaymentDialog } from "@/features/payments/payment-dialog";
+import type { RowAction } from "@/components/row-actions-menu";
+import { RowActionsMenu } from "@/components/row-actions-menu";
 import { StatusBadge } from "@/components/status-badge";
 import { formatCompactDateTime, formatCurrency, formatDateTime } from "@/lib/format";
 import { isTicketOpen } from "@/lib/parking";
@@ -28,6 +31,8 @@ export function PaymentsPage() {
     direction: "desc",
   });
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [dateOpen, setDateOpen] = useState(false);
+  const [datePayment, setDatePayment] = useState<PaymentResponseDTO | null>(null);
 
   const query = useListPayments(
     { page, size: PAGE_SIZE, sort: toSortParam(sort) },
@@ -70,6 +75,17 @@ export function PaymentsPage() {
   function openCreate() {
     setDialogOpen(true);
   }
+
+  const actionsFor = (payment: PaymentResponseDTO): RowAction[] => [
+    {
+      label: "Editar data",
+      icon: Clock01Icon,
+      onSelect: () => {
+        setDatePayment(payment);
+        setDateOpen(true);
+      },
+    },
+  ];
 
   const columns: DataTableColumn<PaymentResponseDTO>[] = [
     {
@@ -128,6 +144,17 @@ export function PaymentsPage() {
           <StatusBadge tone="success">Ativo</StatusBadge>
         ),
     },
+    {
+      id: "actions",
+      header: "",
+      headerClassName: "text-right",
+      className: "text-right",
+      cell: (payment) => (
+        <div className="flex justify-end">
+          <RowActionsMenu items={actionsFor(payment)} />
+        </div>
+      ),
+    },
   ];
 
   return (
@@ -168,6 +195,7 @@ export function PaymentsPage() {
                       Ticket #{payment.ticketId ?? "—"}
                       {ticket?.licensePlate ? ` · ${ticket.licensePlate}` : ""}
                     </h3>
+                    <RowActionsMenu items={actionsFor(payment)} />
                   </div>
                   <p className="truncate text-[13px] leading-[18px] text-muted-foreground">
                     {ticket?.parkingSpaceCode ? `Vaga ${ticket.parkingSpaceCode} · ` : ""}
@@ -209,6 +237,13 @@ export function PaymentsPage() {
         tickets={unpaidTickets}
         loading={tickets.query.isPending || allPayments.query.isPending}
         onPaid={() => setPage(0)}
+      />
+
+      <PaymentDateDialog
+        open={dateOpen}
+        onOpenChange={setDateOpen}
+        payment={datePayment}
+        onUpdated={() => setPage(0)}
       />
     </div>
   );

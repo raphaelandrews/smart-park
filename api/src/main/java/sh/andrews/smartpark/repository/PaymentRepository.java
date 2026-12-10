@@ -41,5 +41,8 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
 
   Page<Payment> findByActiveTrue(Pageable pageable);
 
+  Page<Payment> findByActiveTrueAndPaymentDateTimeGreaterThanEqualAndPaymentDateTimeLessThan(
+      LocalDateTime start, LocalDateTime end, Pageable pageable);
+
   Page<Payment> findByActiveTrueAndTicketVehicleOwnerId(Long ownerId, Pageable pageable);
 }

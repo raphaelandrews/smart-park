@@ -6,11 +6,12 @@ import { toast } from "sonner";
 import { getErrorMessage } from "@/api/errors";
 import type { TicketResponseDTO } from "@/api/generated";
 import {
+  getFindPaymentsByPeriodQueryKey,
   getListAvailableParkingSpacesQueryKey,
   getListPaymentsQueryKey,
   getListTicketsQueryKey,
+  useCreatePayment,
   useGetTicketQuote,
-  useRegisterPayment,
 } from "@/api/generated";
 import { applyServerFieldErrors } from "@/auth/form-utils";
 import { FormDialog } from "@/components/form-dialog";
@@ -41,7 +42,7 @@ export function PaymentDialog({
   const queryClient = useQueryClient();
   const [formError, setFormError] = useState<string | null>(null);
 
-  const registerPayment = useRegisterPayment({
+  const createPayment = useCreatePayment({
     mutation: { meta: { skipGlobalErrorToast: true } },
   });
 
@@ -64,7 +65,7 @@ export function PaymentDialog({
       }
 
       try {
-        const response = await registerPayment.mutateAsync({ data: parsed.data });
+        const response = await createPayment.mutateAsync({ data: parsed.data });
         const amount = response.data?.amount;
         toast.success(
           amount !== undefined
@@ -78,6 +79,9 @@ export function PaymentDialog({
           queryClient.invalidateQueries({ queryKey: getListTicketsQueryKey() }),
           queryClient.invalidateQueries({
             queryKey: getListAvailableParkingSpacesQueryKey(),
+          }),
+          queryClient.invalidateQueries({
+            queryKey: getFindPaymentsByPeriodQueryKey(),
           }),
         ]);
       } catch (error) {
@@ -101,7 +105,7 @@ export function PaymentDialog({
   }, [open, initialTicketId, form]);
 
   const formSubmitting = useStore(form.store, (state) => state.isSubmitting);
-  const isSubmitting = formSubmitting || registerPayment.isPending;
+  const isSubmitting = formSubmitting || createPayment.isPending;
   const ticketId = useStore(form.store, (state) => state.values.ticketId);
   const quoteTicketId = ticketId === "" || ticketId === undefined ? null : Number(ticketId);
   const quoteQuery = useGetTicketQuote(quoteTicketId ?? 0, {
@@ -155,9 +159,7 @@ export function PaymentDialog({
             placeholder="Selecione a sessão"
             loading={loading}
             description={
-              options.length === 0 && !loading
-                ? "Nenhuma sessão pendente de pagamento."
-                : undefined
+              options.length === 0 && !loading ? "Nenhuma sessão pendente de pagamento." : undefined
             }
           />
         )}
