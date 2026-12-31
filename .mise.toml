@@ -2,10 +2,16 @@
 java = "21"
 
 [tasks.dev]
-run = "cd api && ./mvnw spring-boot:run"
+run = "./mvnw spring-boot:run"
 
 [tasks.prod]
-run = "cd api && ./mvnw spring-boot:run -Dspring-boot.run.profiles=prod"
+run = "./mvnw spring-boot:run -Dspring-boot.run.profiles=prod"
+
+[tasks.test]
+run = "./mvnw test"
+
+[tasks.build]
+run = "./mvnw -DskipTests package"
 
 [env]
-_.file = "api/.env"
+_.file = ".env"
