@@ -64,3 +64,6 @@ dist/
 .turbo/
 coverage/
 *.tsbuildinfo
+
+### References ###
+references/
