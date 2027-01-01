@@ -24,22 +24,22 @@ public class UC24Service {
     }
 
     @Transactional
-    public TicketResponseDTO registrarEntrada(TicketEntryRequestDTO request) {
-        VehicleModel vehicle = support.lockActiveVehicle(request.getVeiculoID());
-        support.lockActiveTariff(request.getTarifaID());
-        ParkingSpaceModel space = support.lockActiveSpaceForAssignment(request.getVagaID());
+    public TicketResponseDTO registerEntry(TicketEntryRequestDTO request) {
+        VehicleModel vehicle = support.lockActiveVehicle(request.getVehicleId());
+        support.lockActiveTariff(request.getTariffId());
+        ParkingSpaceModel space = support.lockActiveSpaceForAssignment(request.getParkingSpaceId());
 
         support.checkVehicleHasNoOpenTicket(vehicle, null, true);
         support.checkSpaceAvailableForOpenTicket(space, null, true);
 
         TicketRequestDTO ticketRequest = new TicketRequestDTO();
-        ticketRequest.setVeiculoID(request.getVeiculoID());
-        ticketRequest.setVagaID(request.getVagaID());
-        ticketRequest.setTarifaID(request.getTarifaID());
-        ticketRequest.setDataHoraEntrada(request.getDataHoraEntrada() == null
+        ticketRequest.setVehicleId(request.getVehicleId());
+        ticketRequest.setParkingSpaceId(request.getParkingSpaceId());
+        ticketRequest.setTariffId(request.getTariffId());
+        ticketRequest.setEntryTime(request.getEntryTime() == null
                 ? support.now()
-                : request.getDataHoraEntrada());
-        ticketRequest.setAtivo(true);
+                : request.getEntryTime());
+        ticketRequest.setActive(true);
 
         return ticketService.register(ticketRequest);
     }

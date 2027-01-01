@@ -25,8 +25,8 @@ public class UC02Service {
     }
 
     @Transactional(readOnly = true)
-    public Page<ParkingSpaceResponseDTO> consultar(Integer tipoVagaID, Pageable pageable) {
-        parkingSpaceTypeRepository.findByParkingSpaceTypeIdAndActiveTrue(tipoVagaID)
+    public Page<ParkingSpaceResponseDTO> find(Integer parkingSpaceTypeId, Pageable pageable) {
+        parkingSpaceTypeRepository.findByParkingSpaceTypeIdAndActiveTrue(parkingSpaceTypeId)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Tipo de vaga inexistente ou inativo."));
 
@@ -36,7 +36,7 @@ public class UC02Service {
                 Sort.by("code", "parkingSpaceId"));
 
         return parkingSpaceRepository
-                .findByActiveTrueAndType_ParkingSpaceTypeId(tipoVagaID, ordem)
+                .findByActiveTrueAndType_ParkingSpaceTypeId(parkingSpaceTypeId, ordem)
                 .map(ParkingSpaceResponseDTO::fromEntity);
     }
 }

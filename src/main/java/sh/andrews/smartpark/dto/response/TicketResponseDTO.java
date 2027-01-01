@@ -1,5 +1,7 @@
 package sh.andrews.smartpark.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -13,15 +15,23 @@ import sh.andrews.smartpark.model.TicketModel;
 @ToString
 public class TicketResponseDTO {
 
-    private Integer ticketID;
+    @JsonProperty("ticketID")
+    private Integer ticketId;
     private UUID qrCodeToken;
-    private Integer veiculoID;
-    private Integer vagaID;
-    private Integer tarifaID;
-    private LocalDateTime dataHoraEntrada;
-    private LocalDateTime dataHoraSaida;
-    private Boolean ativo;
-    private LocalDateTime dataCadastro;
+    @JsonProperty("veiculoID")
+    private Integer vehicleId;
+    @JsonProperty("vagaID")
+    private Integer parkingSpaceId;
+    @JsonProperty("tarifaID")
+    private Integer tariffId;
+    @JsonProperty("dataHoraEntrada")
+    private LocalDateTime entryTime;
+    @JsonProperty("dataHoraSaida")
+    private LocalDateTime exitTime;
+    @JsonProperty("ativo")
+    private Boolean active;
+    @JsonProperty("dataCadastro")
+    private LocalDateTime registrationDate;
 
     public static TicketResponseDTO fromEntity(TicketModel ticket) {
         Integer parkingSpaceId = ticket.getParkingSpace() == null

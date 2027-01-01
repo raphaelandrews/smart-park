@@ -24,11 +24,11 @@ public class UC30Service {
     }
 
     @Transactional(readOnly = true)
-    public OccupancyReportResponseDTO consultar(LocalDateTime inicio, LocalDateTime fim) {
-        if (!inicio.isBefore(fim)) {
+    public OccupancyReportResponseDTO find(LocalDateTime reportStart, LocalDateTime reportEnd) {
+        if (!reportStart.isBefore(reportEnd)) {
             throw new InvalidRequestException("O início deve ser anterior ao fim.");
         }
-        if (fim.isAfter(inicio.plusDays(31))) {
+        if (reportEnd.isAfter(reportStart.plusDays(31))) {
             throw new InvalidRequestException("O intervalo máximo é de 31 dias.");
         }
 
@@ -43,21 +43,21 @@ public class UC30Service {
                 continue;
             }
 
-            LocalDateTime start = ticket.getEntryTime().isBefore(inicio)
-                    ? inicio
+            LocalDateTime clippedStart = ticket.getEntryTime().isBefore(reportStart)
+                    ? reportStart
                     : ticket.getEntryTime();
             LocalDateTime rawEnd = ticket.getExitTime() == null
-                    ? fim
+                    ? reportEnd
                     : ticket.getExitTime();
-            LocalDateTime end = rawEnd.isAfter(fim) ? fim : rawEnd;
+            LocalDateTime clippedEnd = rawEnd.isAfter(reportEnd) ? reportEnd : rawEnd;
 
-            if (!start.isBefore(end)) {
+            if (!clippedStart.isBefore(clippedEnd)) {
                 continue;
             }
 
-            occupiedSeconds += Duration.between(start, end).getSeconds();
-            events.add(new OccupancyEvent(start, 1));
-            events.add(new OccupancyEvent(end, -1));
+            occupiedSeconds += Duration.between(clippedStart, clippedEnd).getSeconds();
+            events.add(new OccupancyEvent(clippedStart, 1));
+            events.add(new OccupancyEvent(clippedEnd, -1));
         }
 
         events.sort(Comparator.comparing((OccupancyEvent event) -> event.time)
@@ -75,7 +75,7 @@ public class UC30Service {
             }
         }
 
-        return new OccupancyReportResponseDTO(inicio, fim, peak, peakTime, occupiedSeconds);
+        return new OccupancyReportResponseDTO(reportStart, reportEnd, peak, peakTime, occupiedSeconds);
     }
 
     private static class OccupancyEvent {

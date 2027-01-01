@@ -41,7 +41,7 @@ public class VehicleController {
     public ResponseEntity<VehicleResponseDTO> create(@RequestBody @Valid VehicleRequestDTO request) {
         VehicleResponseDTO created = service.register(request);
         return ResponseEntity
-                .created(URI.create("/veiculos/" + created.getVeiculoID()))
+                .created(URI.create("/veiculos/" + created.getVehicleId()))
                 .body(created);
     }
 

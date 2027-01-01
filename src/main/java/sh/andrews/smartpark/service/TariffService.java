@@ -24,8 +24,8 @@ public class TariffService {
 
     @Transactional
     public TariffResponseDTO register(TariffRequestDTO request) {
-        if (tariffRepository.existsByDescription(request.getDescricao())) {
-            throw new DuplicateResourceException("tarifa", "descrição", request.getDescricao());
+        if (tariffRepository.existsByDescription(request.getDescription())) {
+            throw new DuplicateResourceException("tarifa", "descrição", request.getDescription());
         }
 
         TariffModel saved = tariffRepository.save(request.toEntity());
@@ -47,16 +47,16 @@ public class TariffService {
     public TariffResponseDTO update(Integer id, TariffUpdateRequestDTO request) {
         TariffModel tariff = findActiveEntity(id);
 
-        if (!tariff.getDescription().equals(request.getDescricao())
-                && tariffRepository.existsByDescription(request.getDescricao())) {
-            throw new DuplicateResourceException("tarifa", "descrição", request.getDescricao());
+        if (!tariff.getDescription().equals(request.getDescription())
+                && tariffRepository.existsByDescription(request.getDescription())) {
+            throw new DuplicateResourceException("tarifa", "descrição", request.getDescription());
         }
 
-        tariff.setDescription(request.getDescricao());
-        tariff.setFirstHourRate(request.getValorPrimeiraHora());
-        tariff.setAdditionalHourRate(request.getValorHoraAdicional());
-        tariff.setToleranceMinutes(request.getToleranciaMinutos());
-        tariff.setVehicleType(request.getTipoVeiculo());
+        tariff.setDescription(request.getDescription());
+        tariff.setFirstHourRate(request.getFirstHourRate());
+        tariff.setAdditionalHourRate(request.getAdditionalHourRate());
+        tariff.setToleranceMinutes(request.getToleranceMinutes());
+        tariff.setVehicleType(request.getVehicleType());
         return TariffResponseDTO.fromEntity(tariff);
     }
 

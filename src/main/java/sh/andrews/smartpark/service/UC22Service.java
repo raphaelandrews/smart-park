@@ -20,7 +20,7 @@ public class UC22Service {
     }
 
     @Transactional(readOnly = true)
-    public Page<TicketResponseDTO> consultar(Pageable pageable) {
+    public Page<TicketResponseDTO> find(Pageable pageable) {
         Pageable ordem = PageRequest.of(
                 pageable.getPageNumber(),
                 pageable.getPageSize(),

@@ -23,9 +23,9 @@ public class UC10Service {
     }
 
     @Transactional(readOnly = true)
-    public Page<TicketResponseDTO> consultar(LocalDateTime inicio, LocalDateTime fim,
+    public Page<TicketResponseDTO> find(LocalDateTime start, LocalDateTime end,
             Pageable pageable) {
-        if (!inicio.isBefore(fim)) {
+        if (!start.isBefore(end)) {
             throw new InvalidRequestException("O início deve ser anterior ao fim.");
         }
 
@@ -36,7 +36,7 @@ public class UC10Service {
 
         return repository
                 .findByActiveTrueAndEntryTimeGreaterThanEqualAndEntryTimeLessThan(
-                        inicio, fim, ordem)
+                        start, end, ordem)
                 .map(TicketResponseDTO::fromEntity);
     }
 }

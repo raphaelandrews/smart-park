@@ -24,8 +24,8 @@ public class ParkingSpaceTypeService {
 
     @Transactional
     public ParkingSpaceTypeResponseDTO register(ParkingSpaceTypeRequestDTO request) {
-        if (repository.existsByName(request.getNome())) {
-            throw new DuplicateResourceException("tipo de vaga", "nome", request.getNome());
+        if (repository.existsByName(request.getName())) {
+            throw new DuplicateResourceException("tipo de vaga", "nome", request.getName());
         }
 
         ParkingSpaceTypeModel saved = repository.save(request.toEntity());
@@ -47,13 +47,13 @@ public class ParkingSpaceTypeService {
     public ParkingSpaceTypeResponseDTO update(Integer id, ParkingSpaceTypeUpdateRequestDTO request) {
         ParkingSpaceTypeModel type = findActiveEntity(id);
 
-        if (repository.existsByNameAndParkingSpaceTypeIdNot(request.getNome(), id)) {
-            throw new DuplicateResourceException("tipo de vaga", "nome", request.getNome());
+        if (repository.existsByNameAndParkingSpaceTypeIdNot(request.getName(), id)) {
+            throw new DuplicateResourceException("tipo de vaga", "nome", request.getName());
         }
 
-        type.setName(request.getNome());
-        type.setDescription(request.getDescricao());
-        type.setRequiresCredential(request.getExigeCredencial());
+        type.setName(request.getName());
+        type.setDescription(request.getDescription());
+        type.setRequiresCredential(request.getRequiresCredential());
         return ParkingSpaceTypeResponseDTO.fromEntity(type);
     }
 

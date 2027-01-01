@@ -38,7 +38,7 @@ public class UC27Service {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Ticket " + id + " não encontrado."));
 
-        LocalDateTime exitTime = request.getDataHoraSaida();
+        LocalDateTime exitTime = request.getExitTime();
         PaymentModel existingPayment = paymentRepository.findByTicket_TicketId(id).orElse(null);
 
         if (existingPayment != null) {
@@ -46,7 +46,7 @@ public class UC27Service {
                     && ticket.getExitTime().equals(exitTime)
                     && existingPayment.getPaymentDateTime().equals(exitTime);
             boolean sameAmount = existingPayment.getAmount()
-                    .compareTo(request.getValorPago()) == 0;
+                    .compareTo(request.getPaidAmount()) == 0;
 
             if (Boolean.TRUE.equals(existingPayment.getActive())
                     && ticket.getExitTime() != null
@@ -67,14 +67,14 @@ public class UC27Service {
         TicketPriceSimulationResponseDTO calculation =
                 uc17Service.calculateFor(ticket, exitTime);
 
-        if (request.getValorPago().compareTo(calculation.getValorDevido()) != 0) {
+        if (request.getPaidAmount().compareTo(calculation.getAmountDue()) != 0) {
             throw new BusinessRuleException(
                     "O valor pago deve ser exatamente igual ao valor devido.");
         }
 
         PaymentModel payment = new PaymentModel();
         payment.setTicket(ticket);
-        payment.setAmount(request.getValorPago());
+        payment.setAmount(request.getPaidAmount());
         payment.setPaymentDateTime(exitTime);
         payment.setActive(true);
         PaymentModel savedPayment = paymentRepository.save(payment);
@@ -83,6 +83,6 @@ public class UC27Service {
         ticketRepository.save(ticket);
 
         return new CheckoutResponseDTO(id, savedPayment.getPaymentId(),
-                exitTime, request.getValorPago());
+                exitTime, request.getPaidAmount());
     }
 }

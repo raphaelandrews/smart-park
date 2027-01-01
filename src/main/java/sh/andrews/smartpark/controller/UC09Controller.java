@@ -21,8 +21,8 @@ public class UC09Controller {
     }
 
     @PatchMapping("/vagas/{id}/bloqueio")
-    public ParkingSpaceResponseDTO atualizarBloqueio(@PathVariable Integer id,
+    public ParkingSpaceResponseDTO updateBlock(@PathVariable Integer id,
             @RequestBody ParkingSpaceBlockRequestDTO request) {
-        return service.atualizarBloqueio(id, request);
+        return service.updateBlock(id, request);
     }
 }

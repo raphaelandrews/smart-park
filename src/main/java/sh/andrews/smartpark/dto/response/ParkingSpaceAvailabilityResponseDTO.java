@@ -1,15 +1,23 @@
 package sh.andrews.smartpark.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.ToString;
 
 @Getter
 @AllArgsConstructor
+@ToString
 public class ParkingSpaceAvailabilityResponseDTO {
 
-    private Integer tipoVagaID;
+    @JsonProperty("tipoVagaID")
+    private Integer parkingSpaceTypeId;
     private Long total;
-    private Long bloqueadas;
-    private Long ocupadas;
-    private Long livres;
+    @JsonProperty("bloqueadas")
+    private Long blockedCount;
+    @JsonProperty("ocupadas")
+    private Long occupiedCount;
+    @JsonProperty("livres")
+    private Long freeCount;
 }

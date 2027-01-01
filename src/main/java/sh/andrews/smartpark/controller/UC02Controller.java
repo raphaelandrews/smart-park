@@ -23,8 +23,8 @@ public class UC02Controller {
     }
 
     @GetMapping("/vagas/por-tipo/{tipoVagaID}")
-    public Page<ParkingSpaceResponseDTO> consultar(@PathVariable Integer tipoVagaID,
+    public Page<ParkingSpaceResponseDTO> find(@PathVariable("tipoVagaID") Integer parkingSpaceTypeId,
             @ParameterObject @PageableDefault(size = 10) Pageable pageable) {
-        return service.consultar(tipoVagaID, pageable);
+        return service.find(parkingSpaceTypeId, pageable);
     }
 }

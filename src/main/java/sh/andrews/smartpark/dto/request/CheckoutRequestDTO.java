@@ -1,5 +1,7 @@
 package sh.andrews.smartpark.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -16,10 +18,12 @@ import lombok.Setter;
 public class CheckoutRequestDTO {
 
     @NotNull(message = "A data e hora de saída é obrigatória")
-    private LocalDateTime dataHoraSaida;
+    @JsonProperty("dataHoraSaida")
+    private LocalDateTime exitTime;
 
     @NotNull(message = "O valor pago é obrigatório")
     @DecimalMin(value = "0.0", message = "O valor pago não pode ser negativo")
     @Digits(integer = 8, fraction = 2, message = "O valor pago deve ter até 8 dígitos inteiros e 2 decimais")
-    private BigDecimal valorPago;
+    @JsonProperty("valorPago")
+    private BigDecimal paidAmount;
 }

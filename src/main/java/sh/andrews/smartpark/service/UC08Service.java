@@ -21,10 +21,10 @@ public class UC08Service {
     }
 
     @Transactional(readOnly = true)
-    public Page<TariffResponseDTO> consultar(Integer minutosMin, Integer minutosMax,
+    public Page<TariffResponseDTO> find(Integer minimumMinutes, Integer maximumMinutes,
             Pageable pageable) {
-        if (minutosMin < 0 || minutosMax < 0 || minutosMin > 32767 || minutosMax > 32767
-                || minutosMin > minutosMax) {
+        if (minimumMinutes < 0 || maximumMinutes < 0 || minimumMinutes > 32767 || maximumMinutes > 32767
+                || minimumMinutes > maximumMinutes) {
             throw new InvalidRequestException(
                     "Os limites de tolerância devem estar entre 0 e 32767 minutos, "
                             + "com minutosMin <= minutosMax.");
@@ -36,7 +36,7 @@ public class UC08Service {
                 Sort.by("toleranceMinutes", "tariffId"));
 
         return repository.findByActiveTrueAndToleranceMinutesBetween(
-                minutosMin.shortValue(), minutosMax.shortValue(), ordem)
+                minimumMinutes.shortValue(), maximumMinutes.shortValue(), ordem)
                 .map(TariffResponseDTO::fromEntity);
     }
 }

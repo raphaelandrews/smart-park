@@ -20,14 +20,14 @@ public class UC01Service {
     }
 
     @Transactional(readOnly = true)
-    public VehicleResponseDTO consultar(String placa) {
-        String normalizada = placa.toUpperCase(Locale.ROOT).replace("-", "").trim();
+    public VehicleResponseDTO find(String licensePlate) {
+        String normalized = licensePlate.toUpperCase(Locale.ROOT).replace("-", "").trim();
 
-        if (!normalizada.matches("[A-Z]{3}[0-9][A-Z0-9][0-9]{2}")) {
+        if (!normalized.matches("[A-Z]{3}[0-9][A-Z0-9][0-9]{2}")) {
             throw new InvalidRequestException("Placa inválida (ABC1234 ou ABC1D23).");
         }
 
-        return repository.findByLicensePlateAndActiveTrue(normalizada)
+        return repository.findByLicensePlateAndActiveTrue(normalized)
                 .map(VehicleResponseDTO::fromEntity)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Veículo não encontrado pela placa."));

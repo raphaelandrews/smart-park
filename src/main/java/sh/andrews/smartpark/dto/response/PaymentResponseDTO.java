@@ -1,5 +1,7 @@
 package sh.andrews.smartpark.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -13,11 +15,16 @@ import sh.andrews.smartpark.model.PaymentModel;
 @ToString
 public class PaymentResponseDTO {
 
-    private Integer pagamentoID;
-    private Integer ticketID;
-    private BigDecimal valor;
-    private LocalDateTime dataHoraPagamento;
-    private LocalDateTime dataCadastro;
+    @JsonProperty("pagamentoID")
+    private Integer paymentId;
+    @JsonProperty("ticketID")
+    private Integer ticketId;
+    @JsonProperty("valor")
+    private BigDecimal amount;
+    @JsonProperty("dataHoraPagamento")
+    private LocalDateTime paymentDateTime;
+    @JsonProperty("dataCadastro")
+    private LocalDateTime registrationDate;
 
     public static PaymentResponseDTO fromEntity(PaymentModel payment) {
         return new PaymentResponseDTO(payment.getPaymentId(), payment.getTicket().getTicketId(),

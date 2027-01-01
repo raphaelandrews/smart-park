@@ -19,7 +19,7 @@ public class UC01Controller {
     }
 
     @GetMapping("/veiculos/por-placa")
-    public VehicleResponseDTO consultar(@RequestParam String placa) {
-        return service.consultar(placa);
+    public VehicleResponseDTO find(@RequestParam("placa") String licensePlate) {
+        return service.find(licensePlate);
     }
 }

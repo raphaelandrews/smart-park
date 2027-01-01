@@ -26,13 +26,13 @@ public class UC26Controller {
     }
 
     @PostMapping("/tickets/{id}/renovar-token")
-    public AccessTokenResponseDTO renovarToken(@PathVariable Integer id,
+    public AccessTokenResponseDTO renewToken(@PathVariable Integer id,
             @RequestBody @Valid RenewAccessTokenRequestDTO request) {
-        return service.renovarToken(id, request);
+        return service.renewToken(id, request);
     }
 
     @GetMapping("/tickets/acesso/{token}")
-    public TicketResponseDTO consultarAcesso(@PathVariable UUID token) {
-        return service.consultarAcesso(token);
+    public TicketResponseDTO findAccess(@PathVariable UUID token) {
+        return service.findAccess(token);
     }
 }

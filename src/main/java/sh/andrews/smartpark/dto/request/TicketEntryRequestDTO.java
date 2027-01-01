@@ -1,5 +1,7 @@
 package sh.andrews.smartpark.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.time.LocalDateTime;
 
 import jakarta.validation.constraints.NotNull;
@@ -15,15 +17,19 @@ public class TicketEntryRequestDTO {
 
     @NotNull(message = "O veículo é obrigatório")
     @Positive(message = "O ID do veículo deve ser positivo")
-    private Integer veiculoID;
+    @JsonProperty("veiculoID")
+    private Integer vehicleId;
 
     @NotNull(message = "A vaga é obrigatória")
     @Positive(message = "O ID da vaga deve ser positivo")
-    private Integer vagaID;
+    @JsonProperty("vagaID")
+    private Integer parkingSpaceId;
 
     @NotNull(message = "A tarifa é obrigatória")
     @Positive(message = "O ID da tarifa deve ser positivo")
-    private Integer tarifaID;
+    @JsonProperty("tarifaID")
+    private Integer tariffId;
 
-    private LocalDateTime dataHoraEntrada;
+    @JsonProperty("dataHoraEntrada")
+    private LocalDateTime entryTime;
 }

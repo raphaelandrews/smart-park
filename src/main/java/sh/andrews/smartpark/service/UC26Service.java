@@ -35,8 +35,8 @@ public class UC26Service {
     }
 
     @Transactional
-    public AccessTokenResponseDTO renovarToken(Integer id, RenewAccessTokenRequestDTO request) {
-        Integer duration = request.getValidadeMinutos();
+    public AccessTokenResponseDTO renewToken(Integer id, RenewAccessTokenRequestDTO request) {
+        Integer duration = request.getValidityMinutes();
         if (duration == null || duration < 1 || duration > 60) {
             throw new InvalidRequestException(
                     "A validade deve ser de 1 a 60 minutos.");
@@ -65,7 +65,7 @@ public class UC26Service {
     }
 
     @Transactional(readOnly = true)
-    public TicketResponseDTO consultarAcesso(UUID token) {
+    public TicketResponseDTO findAccess(UUID token) {
         AccessTokenModel accessToken = accessTokenRepository.findByAccessToken(token)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Token de acesso não encontrado."));

@@ -33,7 +33,7 @@ public class UC18Service {
     }
 
     @Transactional
-    public TicketResponseDTO autorizarSaida(Integer id, TicketExitRequestDTO request) {
+    public TicketResponseDTO authorizeExit(Integer id, TicketExitRequestDTO request) {
         TicketModel ticket = ticketRepository.findByTicketIdAndActiveTrue(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Ticket " + id + " não encontrado."));
@@ -42,7 +42,7 @@ public class UC18Service {
             throw new BusinessRuleException("Ticket já está encerrado.");
         }
 
-        LocalDateTime exitTime = request.getDataHoraSaida();
+        LocalDateTime exitTime = request.getExitTime();
         TicketPriceSimulationResponseDTO calculation = uc17Service.calculateFor(ticket, exitTime);
 
         PaymentModel payment = paymentRepository.findByTicket_TicketIdAndActiveTrue(id)
@@ -55,7 +55,7 @@ public class UC18Service {
                     "O pagamento deve ocorrer entre a entrada e a saída do ticket.");
         }
 
-        BigDecimal amountDue = calculation.getValorDevido();
+        BigDecimal amountDue = calculation.getAmountDue();
         if (payment.getAmount().compareTo(amountDue) < 0) {
             throw new BusinessRuleException(
                     "O valor pago é insuficiente para autorizar a saída.");

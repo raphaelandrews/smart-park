@@ -1,5 +1,7 @@
 package sh.andrews.smartpark.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.time.LocalDateTime;
 
 import jakarta.validation.constraints.Positive;
@@ -17,28 +19,34 @@ import sh.andrews.smartpark.model.VehicleModel;
 public class TicketRequestDTO {
 
     @Positive(message = "O ID do veículo deve ser positivo")
-    private Integer veiculoID;
+    @JsonProperty("veiculoID")
+    private Integer vehicleId;
 
     @Positive(message = "O ID da vaga deve ser positivo")
-    private Integer vagaID;
+    @JsonProperty("vagaID")
+    private Integer parkingSpaceId;
 
     @Positive(message = "O ID da tarifa deve ser positivo")
-    private Integer tarifaID;
+    @JsonProperty("tarifaID")
+    private Integer tariffId;
 
-    private LocalDateTime dataHoraEntrada;
+    @JsonProperty("dataHoraEntrada")
+    private LocalDateTime entryTime;
 
-    private LocalDateTime dataHoraSaida;
+    @JsonProperty("dataHoraSaida")
+    private LocalDateTime exitTime;
 
-    private Boolean ativo;
+    @JsonProperty("ativo")
+    private Boolean active;
 
     public TicketModel toEntity(VehicleModel vehicle, ParkingSpaceModel parkingSpace, TariffModel tariff) {
         TicketModel ticket = new TicketModel();
         ticket.setVehicle(vehicle);
         ticket.setParkingSpace(parkingSpace);
         ticket.setTariff(tariff);
-        ticket.setEntryTime(dataHoraEntrada == null ? LocalDateTime.now().withNano(0) : dataHoraEntrada);
-        ticket.setExitTime(dataHoraSaida);
-        ticket.setActive(ativo == null ? true : ativo);
+        ticket.setEntryTime(entryTime == null ? LocalDateTime.now().withNano(0) : entryTime);
+        ticket.setExitTime(exitTime);
+        ticket.setActive(active == null ? true : active);
         return ticket;
     }
 }

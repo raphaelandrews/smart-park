@@ -22,7 +22,7 @@ public class UC20Service {
     }
 
     @Transactional
-    public void inativar(Integer id) {
+    public void deactivate(Integer id) {
         TariffModel tariff = tariffRepository.findByTariffIdAndActiveTrue(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Tarifa " + id + " não encontrada ou inativa."));

@@ -24,11 +24,11 @@ public class UC24Controller {
     }
 
     @PostMapping("/tickets/entrada")
-    public ResponseEntity<TicketResponseDTO> registrarEntrada(
+    public ResponseEntity<TicketResponseDTO> registerEntry(
             @RequestBody @Valid TicketEntryRequestDTO request) {
-        TicketResponseDTO created = service.registrarEntrada(request);
+        TicketResponseDTO created = service.registerEntry(request);
         return ResponseEntity
-                .created(URI.create("/usecases/uc24/tickets/" + created.getTicketID()))
+                .created(URI.create("/usecases/uc24/tickets/" + created.getTicketId()))
                 .body(created);
     }
 }

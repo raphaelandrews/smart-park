@@ -22,8 +22,8 @@ public class UC22Controller {
     }
 
     @GetMapping("/tickets/em-aberto")
-    public Page<TicketResponseDTO> consultar(
+    public Page<TicketResponseDTO> find(
             @ParameterObject @PageableDefault(size = 10) Pageable pageable) {
-        return service.consultar(pageable);
+        return service.find(pageable);
     }
 }

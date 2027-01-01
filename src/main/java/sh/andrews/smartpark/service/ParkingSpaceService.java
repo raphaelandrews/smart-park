@@ -29,11 +29,11 @@ public class ParkingSpaceService {
 
     @Transactional
     public ParkingSpaceResponseDTO register(ParkingSpaceRequestDTO request) {
-        if (parkingSpaceRepository.existsByCode(request.getCodigo())) {
-            throw new DuplicateResourceException("vaga", "código", request.getCodigo());
+        if (parkingSpaceRepository.existsByCode(request.getCode())) {
+            throw new DuplicateResourceException("vaga", "código", request.getCode());
         }
 
-        ParkingSpaceTypeModel type = findActiveType(request.getTipoVagaID());
+        ParkingSpaceTypeModel type = findActiveType(request.getParkingSpaceTypeId());
         ParkingSpaceModel saved = parkingSpaceRepository.save(request.toEntity(type));
         return ParkingSpaceResponseDTO.fromEntity(saved);
     }
@@ -52,11 +52,11 @@ public class ParkingSpaceService {
     @Transactional
     public ParkingSpaceResponseDTO update(Integer id, ParkingSpaceUpdateRequestDTO request) {
         ParkingSpaceModel space = findActiveEntity(id);
-        ParkingSpaceTypeModel type = findActiveType(request.getTipoVagaID());
+        ParkingSpaceTypeModel type = findActiveType(request.getParkingSpaceTypeId());
 
         space.setType(type);
-        space.setBlocked(request.getBloqueada());
-        space.setBlockingReason(request.getMotivoBloqueio());
+        space.setBlocked(request.getBlocked());
+        space.setBlockingReason(request.getBlockingReason());
         return ParkingSpaceResponseDTO.fromEntity(space);
     }
 

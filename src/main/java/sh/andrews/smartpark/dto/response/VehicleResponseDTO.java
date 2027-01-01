@@ -1,5 +1,7 @@
 package sh.andrews.smartpark.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.time.LocalDateTime;
 
 import lombok.AllArgsConstructor;
@@ -13,12 +15,18 @@ import sh.andrews.smartpark.model.VehicleType;
 @ToString
 public class VehicleResponseDTO {
 
-    private Integer veiculoID;
-    private String placa;
-    private String modelo;
-    private String cor;
-    private VehicleType tipo;
-    private LocalDateTime dataCadastro;
+    @JsonProperty("veiculoID")
+    private Integer vehicleId;
+    @JsonProperty("placa")
+    private String licensePlate;
+    @JsonProperty("modelo")
+    private String model;
+    @JsonProperty("cor")
+    private String color;
+    @JsonProperty("tipo")
+    private VehicleType type;
+    @JsonProperty("dataCadastro")
+    private LocalDateTime registrationDate;
 
     public static VehicleResponseDTO fromEntity(VehicleModel vehicle) {
         return new VehicleResponseDTO(vehicle.getVehicleId(), vehicle.getLicensePlate(),

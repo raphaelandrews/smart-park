@@ -20,7 +20,7 @@ public class UC13Controller {
     }
 
     @GetMapping("/veiculos/totais-por-tipo")
-    public List<VehicleTypeTotalResponseDTO> consultar() {
-        return service.consultar();
+    public List<VehicleTypeTotalResponseDTO> find() {
+        return service.find();
     }
 }

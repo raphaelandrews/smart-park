@@ -21,8 +21,8 @@ public class UC15Controller {
     }
 
     @PatchMapping("/tickets/{id}/vaga")
-    public TicketResponseDTO atualizarVaga(@PathVariable Integer id,
+    public TicketResponseDTO updateParkingSpace(@PathVariable Integer id,
             @RequestBody TicketParkingSpaceRequestDTO request) {
-        return service.atualizarVaga(id, request);
+        return service.updateParkingSpace(id, request);
     }
 }

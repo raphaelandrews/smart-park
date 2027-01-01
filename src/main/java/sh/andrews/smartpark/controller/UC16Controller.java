@@ -19,7 +19,7 @@ public class UC16Controller {
     }
 
     @GetMapping("/tickets/{id}/resumo")
-    public TicketSummaryResponseDTO consultar(@PathVariable Integer id) {
-        return service.consultar(id);
+    public TicketSummaryResponseDTO find(@PathVariable Integer id) {
+        return service.find(id);
     }
 }

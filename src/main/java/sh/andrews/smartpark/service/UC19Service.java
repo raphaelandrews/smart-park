@@ -29,7 +29,7 @@ public class UC19Service {
     }
 
     @Transactional(readOnly = true)
-    public ParkingSpaceAvailabilityResponseDTO consultar(Integer id) {
+    public ParkingSpaceAvailabilityResponseDTO find(Integer id) {
         ParkingSpaceTypeModel type = typeRepository.findByParkingSpaceTypeIdAndActiveTrue(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Tipo de vaga " + id + " não encontrado ou inativo."));

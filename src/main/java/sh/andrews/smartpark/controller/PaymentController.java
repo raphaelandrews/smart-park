@@ -40,7 +40,7 @@ public class PaymentController {
     public ResponseEntity<PaymentResponseDTO> create(@RequestBody @Valid PaymentRequestDTO request) {
         PaymentResponseDTO created = service.register(request);
         return ResponseEntity
-                .created(URI.create("/pagamentos/" + created.getPagamentoID()))
+                .created(URI.create("/pagamentos/" + created.getPaymentId()))
                 .body(created);
     }
 

@@ -21,8 +21,8 @@ public class UC30Controller {
     }
 
     @GetMapping("/relatorios/ocupacao")
-    public OccupancyReportResponseDTO consultar(@RequestParam LocalDateTime inicio,
-            @RequestParam LocalDateTime fim) {
-        return service.consultar(inicio, fim);
+    public OccupancyReportResponseDTO find(@RequestParam("inicio") LocalDateTime start,
+            @RequestParam("fim") LocalDateTime end) {
+        return service.find(start, end);
     }
 }

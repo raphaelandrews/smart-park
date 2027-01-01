@@ -40,7 +40,7 @@ public class TicketController {
     public ResponseEntity<TicketResponseDTO> create(@RequestBody @Valid TicketRequestDTO request) {
         TicketResponseDTO created = service.register(request);
         return ResponseEntity
-                .created(URI.create("/tickets/" + created.getTicketID()))
+                .created(URI.create("/tickets/" + created.getTicketId()))
                 .body(created);
     }
 

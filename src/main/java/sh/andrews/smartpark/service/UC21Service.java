@@ -39,22 +39,22 @@ public class UC21Service {
 
     @Transactional
     public TicketResponseDTO createTicket(TicketRequestDTO request) {
-        if (request.getVeiculoID() == null || request.getTarifaID() == null) {
+        if (request.getVehicleId() == null || request.getTariffId() == null) {
             throw new InvalidRequestException("O veículo e a tarifa são obrigatórios.");
         }
 
-        VehicleModel vehicle = support.lockActiveVehicle(request.getVeiculoID());
-        TariffModel tariff = support.lockActiveTariff(request.getTarifaID());
-        ParkingSpaceModel space = request.getVagaID() == null
+        VehicleModel vehicle = support.lockActiveVehicle(request.getVehicleId());
+        TariffModel tariff = support.lockActiveTariff(request.getTariffId());
+        ParkingSpaceModel space = request.getParkingSpaceId() == null
                 ? null
-                : support.lockActiveSpaceForAssignment(request.getVagaID());
+                : support.lockActiveSpaceForAssignment(request.getParkingSpaceId());
 
-        LocalDateTime entryTime = request.getDataHoraEntrada() == null
+        LocalDateTime entryTime = request.getEntryTime() == null
                 ? support.now()
-                : request.getDataHoraEntrada();
-        request.setDataHoraEntrada(entryTime);
-        LocalDateTime exitTime = request.getDataHoraSaida();
-        Boolean active = request.getAtivo() == null ? true : request.getAtivo();
+                : request.getEntryTime();
+        request.setEntryTime(entryTime);
+        LocalDateTime exitTime = request.getExitTime();
+        Boolean active = request.getActive() == null ? true : request.getActive();
 
         support.validateTimeSequence(entryTime, exitTime);
 
@@ -67,7 +67,7 @@ public class UC21Service {
 
         TicketResponseDTO created = ticketService.register(request);
 
-        ContractedPriceModel price = new ContractedPriceModel(created.getTicketID(),
+        ContractedPriceModel price = new ContractedPriceModel(created.getTicketId(),
                 tariff.getFirstHourRate(), tariff.getAdditionalHourRate(),
                 tariff.getToleranceMinutes());
         contractedPriceRepository.save(price);

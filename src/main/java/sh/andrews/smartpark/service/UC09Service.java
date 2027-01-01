@@ -25,11 +25,11 @@ public class UC09Service {
     }
 
     @Transactional
-    public ParkingSpaceResponseDTO atualizarBloqueio(Integer id,
+    public ParkingSpaceResponseDTO updateBlock(Integer id,
             ParkingSpaceBlockRequestDTO request) {
-        Boolean bloqueada = request.getBloqueada();
+        Boolean blocked = request.getBlocked();
 
-        if (bloqueada == null) {
+        if (blocked == null) {
             throw new InvalidRequestException(
                     "Informe o campo 'bloqueada' com true para bloquear ou false para liberar.");
         }
@@ -38,12 +38,12 @@ public class UC09Service {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Vaga " + id + " não encontrada ou inativa."));
 
-        if (bloqueada) {
-            String motivo = request.getMotivoBloqueio() == null
+        if (blocked) {
+            String reason = request.getBlockingReason() == null
                     ? ""
-                    : request.getMotivoBloqueio().trim();
+                    : request.getBlockingReason().trim();
 
-            if (motivo.length() < 3 || motivo.length() > 255) {
+            if (reason.length() < 3 || reason.length() > 255) {
                 throw new InvalidRequestException(
                         "O motivo do bloqueio deve ter entre 3 e 255 caracteres.");
             }
@@ -56,7 +56,7 @@ public class UC09Service {
             }
 
             space.setBlocked(true);
-            space.setBlockingReason(motivo);
+            space.setBlockingReason(reason);
         } else {
             space.setBlocked(false);
             space.setBlockingReason(null);

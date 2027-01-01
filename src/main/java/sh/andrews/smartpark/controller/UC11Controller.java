@@ -25,9 +25,9 @@ public class UC11Controller {
     }
 
     @GetMapping("/pagamentos/por-periodo")
-    public Page<PaymentResponseDTO> consultar(@RequestParam LocalDateTime inicio,
-            @RequestParam LocalDateTime fim,
+    public Page<PaymentResponseDTO> find(@RequestParam("inicio") LocalDateTime start,
+            @RequestParam("fim") LocalDateTime end,
             @ParameterObject @PageableDefault(size = 10) Pageable pageable) {
-        return service.consultar(inicio, fim, pageable);
+        return service.find(start, end, pageable);
     }
 }

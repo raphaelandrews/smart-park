@@ -22,8 +22,8 @@ public class UC18Controller {
     }
 
     @PostMapping("/tickets/{id}/saida")
-    public TicketResponseDTO autorizarSaida(@PathVariable Integer id,
+    public TicketResponseDTO authorizeExit(@PathVariable Integer id,
             @RequestBody @Valid TicketExitRequestDTO request) {
-        return service.autorizarSaida(id, request);
+        return service.authorizeExit(id, request);
     }
 }

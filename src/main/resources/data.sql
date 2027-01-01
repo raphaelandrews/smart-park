@@ -1,6 +1,3 @@
--- Smart Park — carga inicial de dados para o H2 local (arquivo em ./data).
-
--- Tipos de vaga -------------------------------------------------------------
 INSERT INTO TipoVaga (nome, descricao, exigeCredencial, ativo, dataCadastro)
 SELECT 'Comum', 'Vagas regulares descobertas', FALSE, TRUE, CURRENT_TIMESTAMP
 WHERE NOT EXISTS (SELECT 1 FROM TipoVaga WHERE nome = 'Comum');
@@ -21,7 +18,6 @@ INSERT INTO TipoVaga (nome, descricao, exigeCredencial, ativo, dataCadastro)
 SELECT 'Idoso', 'Vagas reservadas para idosos', TRUE, TRUE, CURRENT_TIMESTAMP
 WHERE NOT EXISTS (SELECT 1 FROM TipoVaga WHERE nome = 'Idoso');
 
--- Vagas ---------------------------------------------------------------------
 INSERT INTO Vaga (codigo, bloqueada, ativo, dataCadastro, tipoVagaID)
 SELECT 'A1', FALSE, TRUE, CURRENT_TIMESTAMP, tipoVagaID
   FROM TipoVaga
@@ -82,7 +78,6 @@ SELECT 'I1', FALSE, TRUE, CURRENT_TIMESTAMP, tipoVagaID
  WHERE nome = 'Idoso'
    AND NOT EXISTS (SELECT 1 FROM Vaga WHERE codigo = 'I1');
 
--- Tarifas -------------------------------------------------------------------
 INSERT INTO Tarifa (descricao, valorPrimeiraHora, valorHoraAdicional, toleranciaMinutos, tipoVeiculo, ativo, dataCadastro)
 SELECT 'Padrão', 10.00, 5.00, 15, NULL, TRUE, CURRENT_TIMESTAMP
 WHERE NOT EXISTS (SELECT 1 FROM Tarifa WHERE descricao = 'Padrão');
@@ -103,7 +98,6 @@ INSERT INTO Tarifa (descricao, valorPrimeiraHora, valorHoraAdicional, tolerancia
 SELECT 'Ônibus', 25.00, 12.00, 30, 'ONIBUS', TRUE, CURRENT_TIMESTAMP
 WHERE NOT EXISTS (SELECT 1 FROM Tarifa WHERE descricao = 'Ônibus');
 
--- Veículos ------------------------------------------------------------------
 INSERT INTO Veiculo (placa, modelo, cor, tipo, ativo, dataCadastro)
 SELECT 'ABC1D23', 'HB20', 'Prata', 'CARRO', TRUE, CURRENT_TIMESTAMP
 WHERE NOT EXISTS (SELECT 1 FROM Veiculo WHERE placa = 'ABC1D23');

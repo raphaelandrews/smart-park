@@ -25,7 +25,7 @@ public class UC15Service {
     }
 
     @Transactional
-    public TicketResponseDTO atualizarVaga(Integer id, TicketParkingSpaceRequestDTO request) {
+    public TicketResponseDTO updateParkingSpace(Integer id, TicketParkingSpaceRequestDTO request) {
         TicketModel ticket = ticketRepository.findActiveForUpdate(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Ticket " + id + " não encontrado."));
@@ -35,12 +35,12 @@ public class UC15Service {
                     "Ticket encerrado não pode receber nem perder vaga.");
         }
 
-        if (request.getVagaID() == null) {
+        if (request.getParkingSpaceId() == null) {
             ticket.setParkingSpace(null);
             return TicketResponseDTO.fromEntity(ticketRepository.save(ticket));
         }
 
-        ParkingSpaceModel space = support.lockActiveSpaceForAssignment(request.getVagaID());
+        ParkingSpaceModel space = support.lockActiveSpaceForAssignment(request.getParkingSpaceId());
         support.checkSpaceAvailableForOpenTicket(space, id, false);
 
         ticket.setParkingSpace(space);

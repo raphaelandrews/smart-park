@@ -23,8 +23,8 @@ public class UC07Controller {
     }
 
     @GetMapping("/veiculos/por-modelo")
-    public Page<VehicleResponseDTO> consultar(@RequestParam String trecho,
+    public Page<VehicleResponseDTO> find(@RequestParam("trecho") String fragment,
             @ParameterObject @PageableDefault(size = 10) Pageable pageable) {
-        return service.consultar(trecho, pageable);
+        return service.find(fragment, pageable);
     }
 }

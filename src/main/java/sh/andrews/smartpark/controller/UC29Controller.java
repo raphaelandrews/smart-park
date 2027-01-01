@@ -22,8 +22,8 @@ public class UC29Controller {
     }
 
     @PostMapping("/tipos-vaga/{id}/desativacao")
-    public DeactivateParkingSpaceTypeResponseDTO desativar(@PathVariable Integer id,
+    public DeactivateParkingSpaceTypeResponseDTO deactivate(@PathVariable Integer id,
             @RequestBody @Valid DeactivateParkingSpaceTypeRequestDTO request) {
-        return service.desativar(id, request);
+        return service.deactivate(id, request);
     }
 }

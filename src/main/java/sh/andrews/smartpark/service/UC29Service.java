@@ -35,9 +35,9 @@ public class UC29Service {
     }
 
     @Transactional
-    public DeactivateParkingSpaceTypeResponseDTO desativar(Integer id,
+    public DeactivateParkingSpaceTypeResponseDTO deactivate(Integer id,
             DeactivateParkingSpaceTypeRequestDTO request) {
-        if (!Boolean.TRUE.equals(request.getConfirmar())) {
+        if (!Boolean.TRUE.equals(request.getConfirm())) {
             throw new InvalidRequestException(
                     "É necessário confirmar a desativação do tipo de vaga.");
         }

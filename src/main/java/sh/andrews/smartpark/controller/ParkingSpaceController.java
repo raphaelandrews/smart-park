@@ -42,7 +42,7 @@ public class ParkingSpaceController {
             @RequestBody @Valid ParkingSpaceRequestDTO request) {
         ParkingSpaceResponseDTO created = service.register(request);
         return ResponseEntity
-                .created(URI.create("/vagas/" + created.getVagaID()))
+                .created(URI.create("/vagas/" + created.getParkingSpaceId()))
                 .body(created);
     }
 

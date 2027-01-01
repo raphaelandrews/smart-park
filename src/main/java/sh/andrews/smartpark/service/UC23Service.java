@@ -25,7 +25,7 @@ public class UC23Service {
     }
 
     @Transactional
-    public TicketResponseDTO transferir(Integer id, TicketTransferRequestDTO request) {
+    public TicketResponseDTO transfer(Integer id, TicketTransferRequestDTO request) {
         TicketModel ticket = ticketRepository.findActiveForUpdate(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Ticket " + id + " não encontrado."));
@@ -38,7 +38,7 @@ public class UC23Service {
         }
 
         ParkingSpaceModel destination = support
-                .lockActiveSpaceForAssignment(request.getVagaDestinoID());
+                .lockActiveSpaceForAssignment(request.getDestinationParkingSpaceId());
 
         if (destination.getParkingSpaceId()
                 .equals(ticket.getParkingSpace().getParkingSpaceId())) {

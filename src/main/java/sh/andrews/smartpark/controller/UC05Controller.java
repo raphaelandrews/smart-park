@@ -19,7 +19,7 @@ public class UC05Controller {
     }
 
     @GetMapping("/pagamentos/por-ticket/{ticketID}")
-    public PaymentResponseDTO consultar(@PathVariable Integer ticketID) {
-        return service.consultar(ticketID);
+    public PaymentResponseDTO find(@PathVariable("ticketID") Integer ticketId) {
+        return service.find(ticketId);
     }
 }

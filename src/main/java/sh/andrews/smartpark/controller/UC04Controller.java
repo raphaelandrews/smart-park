@@ -21,7 +21,7 @@ public class UC04Controller {
     }
 
     @GetMapping("/tickets/por-token/{token}")
-    public TicketResponseDTO consultar(@PathVariable UUID token) {
-        return service.consultar(token);
+    public TicketResponseDTO find(@PathVariable UUID token) {
+        return service.find(token);
     }
 }

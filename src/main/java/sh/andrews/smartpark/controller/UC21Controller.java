@@ -31,7 +31,7 @@ public class UC21Controller {
             @RequestBody @Valid TicketRequestDTO request) {
         TicketResponseDTO created = service.createTicket(request);
         return ResponseEntity
-                .created(URI.create("/usecases/uc21/tickets/" + created.getTicketID()))
+                .created(URI.create("/usecases/uc21/tickets/" + created.getTicketId()))
                 .body(created);
     }
 

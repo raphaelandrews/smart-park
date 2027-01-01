@@ -19,7 +19,7 @@ public class UC04Service {
     }
 
     @Transactional(readOnly = true)
-    public TicketResponseDTO consultar(UUID token) {
+    public TicketResponseDTO find(UUID token) {
         return repository.findByQrCodeTokenAndActiveTrue(token)
                 .map(TicketResponseDTO::fromEntity)
                 .orElseThrow(() -> new ResourceNotFoundException(

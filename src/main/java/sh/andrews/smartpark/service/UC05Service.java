@@ -21,14 +21,14 @@ public class UC05Service {
     }
 
     @Transactional(readOnly = true)
-    public PaymentResponseDTO consultar(Integer ticketID) {
-        ticketRepository.findByTicketIdAndActiveTrue(ticketID)
+    public PaymentResponseDTO find(Integer ticketId) {
+        ticketRepository.findByTicketIdAndActiveTrue(ticketId)
                 .orElseThrow(() -> new ResourceNotFoundException(
-                        "Ticket " + ticketID + " não encontrado ou inativo."));
+                        "Ticket " + ticketId + " não encontrado ou inativo."));
 
-        return paymentRepository.findByTicket_TicketIdAndActiveTrue(ticketID)
+        return paymentRepository.findByTicket_TicketIdAndActiveTrue(ticketId)
                 .map(PaymentResponseDTO::fromEntity)
                 .orElseThrow(() -> new ResourceNotFoundException(
-                        "Pagamento não encontrado para o ticket " + ticketID + "."));
+                        "Pagamento não encontrado para o ticket " + ticketId + "."));
     }
 }

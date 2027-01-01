@@ -1,5 +1,7 @@
 package sh.andrews.smartpark.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -16,11 +18,14 @@ public class ParkingSpaceTypeUpdateRequestDTO {
 
     @NotBlank(message = "O nome é obrigatório")
     @Size(max = 100, message = "O nome deve ter no máximo 100 caracteres")
-    private String nome;
+    @JsonProperty("nome")
+    private String name;
 
     @Size(max = 255, message = "A descrição deve ter no máximo 255 caracteres")
-    private String descricao;
+    @JsonProperty("descricao")
+    private String description;
 
     @NotNull(message = "Informe se o tipo de vaga exige credencial")
-    private Boolean exigeCredencial;
+    @JsonProperty("exigeCredencial")
+    private Boolean requiresCredential;
 }

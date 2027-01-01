@@ -21,8 +21,8 @@ public class UC25Controller {
     }
 
     @GetMapping("/pagamentos/resumo-diario")
-    public DailyPaymentSummaryResponseDTO consultar(@RequestParam LocalDate dataInicial,
-            @RequestParam LocalDate dataFinal) {
-        return service.consultar(dataInicial, dataFinal);
+    public DailyPaymentSummaryResponseDTO find(@RequestParam("dataInicial") LocalDate initialDate,
+            @RequestParam("dataFinal") LocalDate finalDate) {
+        return service.find(initialDate, finalDate);
     }
 }

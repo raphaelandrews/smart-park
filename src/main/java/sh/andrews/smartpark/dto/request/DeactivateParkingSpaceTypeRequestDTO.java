@@ -1,5 +1,7 @@
 package sh.andrews.smartpark.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -11,5 +13,6 @@ import lombok.Setter;
 public class DeactivateParkingSpaceTypeRequestDTO {
 
     @NotNull(message = "Informe o campo confirmar")
-    private Boolean confirmar;
+    @JsonProperty("confirmar")
+    private Boolean confirm;
 }

@@ -21,20 +21,20 @@ public class UC06Service {
     }
 
     @Transactional(readOnly = true)
-    public Page<ParkingSpaceTypeResponseDTO> consultar(String exige, Pageable pageable) {
-        if (!"true".equalsIgnoreCase(exige) && !"false".equalsIgnoreCase(exige)) {
+    public Page<ParkingSpaceTypeResponseDTO> find(String requiresCredentialValue, Pageable pageable) {
+        if (!"true".equalsIgnoreCase(requiresCredentialValue) && !"false".equalsIgnoreCase(requiresCredentialValue)) {
             throw new InvalidRequestException(
                     "O parâmetro 'exige' aceita somente os valores true ou false.");
         }
 
-        Boolean exigeCredencial = Boolean.parseBoolean(exige);
+        Boolean requiresCredential = Boolean.parseBoolean(requiresCredentialValue);
 
         Pageable ordem = PageRequest.of(
                 pageable.getPageNumber(),
                 pageable.getPageSize(),
                 Sort.by("name", "parkingSpaceTypeId"));
 
-        return repository.findByActiveTrueAndRequiresCredential(exigeCredencial, ordem)
+        return repository.findByActiveTrueAndRequiresCredential(requiresCredential, ordem)
                 .map(ParkingSpaceTypeResponseDTO::fromEntity);
     }
 }

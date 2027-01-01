@@ -22,8 +22,8 @@ public class UC23Controller {
     }
 
     @PostMapping("/tickets/{id}/transferencia")
-    public TicketResponseDTO transferir(@PathVariable Integer id,
+    public TicketResponseDTO transfer(@PathVariable Integer id,
             @RequestBody @Valid TicketTransferRequestDTO request) {
-        return service.transferir(id, request);
+        return service.transfer(id, request);
     }
 }

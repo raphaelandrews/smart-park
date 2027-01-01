@@ -44,18 +44,18 @@ public class TicketService {
 
     @Transactional
     public TicketResponseDTO register(TicketRequestDTO request) {
-        if (request.getVeiculoID() == null || request.getTarifaID() == null) {
+        if (request.getVehicleId() == null || request.getTariffId() == null) {
             throw new InvalidRequestException("O veículo e a tarifa são obrigatórios.");
         }
 
-        VehicleModel vehicle = findActiveVehicle(request.getVeiculoID());
-        TariffModel tariff = findActiveTariff(request.getTarifaID());
-        ParkingSpaceModel space = request.getVagaID() == null
+        VehicleModel vehicle = findActiveVehicle(request.getVehicleId());
+        TariffModel tariff = findActiveTariff(request.getTariffId());
+        ParkingSpaceModel space = request.getParkingSpaceId() == null
                 ? null
-                : findActiveSpace(request.getVagaID());
+                : findActiveSpace(request.getParkingSpaceId());
 
-        if (request.getDataHoraEntrada() == null) {
-            request.setDataHoraEntrada(LocalDateTime.now(clock).withNano(0));
+        if (request.getEntryTime() == null) {
+            request.setEntryTime(LocalDateTime.now(clock).withNano(0));
         }
 
         TicketModel saved = ticketRepository.save(request.toEntity(vehicle, space, tariff));
@@ -78,30 +78,30 @@ public class TicketService {
         TicketModel ticket = findActiveEntity(id);
 
         VehicleModel vehicle = ticket.getVehicle();
-        if (request.getVeiculoID() != null) {
-            vehicle = findActiveVehicle(request.getVeiculoID());
+        if (request.getVehicleId() != null) {
+            vehicle = findActiveVehicle(request.getVehicleId());
         }
 
         TariffModel tariff = ticket.getTariff();
-        if (request.getTarifaID() != null) {
-            tariff = findActiveTariff(request.getTarifaID());
+        if (request.getTariffId() != null) {
+            tariff = findActiveTariff(request.getTariffId());
         }
 
         ParkingSpaceModel space = ticket.getParkingSpace();
-        if (request.getVagaID() != null) {
-            space = findActiveSpace(request.getVagaID());
+        if (request.getParkingSpaceId() != null) {
+            space = findActiveSpace(request.getParkingSpaceId());
         }
 
-        if (request.getDataHoraEntrada() != null) {
-            ticket.setEntryTime(request.getDataHoraEntrada());
+        if (request.getEntryTime() != null) {
+            ticket.setEntryTime(request.getEntryTime());
         }
 
         ticket.setVehicle(vehicle);
         ticket.setTariff(tariff);
         ticket.setParkingSpace(space);
-        ticket.setExitTime(request.getDataHoraSaida());
-        if (request.getAtivo() != null) {
-            ticket.setActive(request.getAtivo());
+        ticket.setExitTime(request.getExitTime());
+        if (request.getActive() != null) {
+            ticket.setActive(request.getActive());
         }
 
         return TicketResponseDTO.fromEntity(ticketRepository.save(ticket));

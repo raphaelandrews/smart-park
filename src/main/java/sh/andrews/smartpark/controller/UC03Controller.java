@@ -25,9 +25,9 @@ public class UC03Controller {
     }
 
     @GetMapping("/tarifas/por-valor")
-    public Page<TariffResponseDTO> consultar(@RequestParam BigDecimal minimo,
-            @RequestParam BigDecimal maximo,
+    public Page<TariffResponseDTO> find(@RequestParam("minimo") BigDecimal minimum,
+            @RequestParam("maximo") BigDecimal maximum,
             @ParameterObject @PageableDefault(size = 10) Pageable pageable) {
-        return service.consultar(minimo, maximo, pageable);
+        return service.find(minimum, maximum, pageable);
     }
 }

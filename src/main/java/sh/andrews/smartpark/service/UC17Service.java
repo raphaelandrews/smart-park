@@ -35,10 +35,10 @@ public class UC17Service {
     }
 
     @Transactional(readOnly = true)
-    public TicketPriceSimulationResponseDTO simular(Integer id, String saida) {
+    public TicketPriceSimulationResponseDTO simulate(Integer id, String exitTimeText) {
         LocalDateTime exitTime;
         try {
-            exitTime = LocalDateTime.parse(saida, FORMATTER);
+            exitTime = LocalDateTime.parse(exitTimeText, FORMATTER);
         } catch (DateTimeParseException ex) {
             throw new InvalidRequestException(
                     "Data/hora inválida. Use o formato yyyy-MM-ddTHH:mm:ss.");

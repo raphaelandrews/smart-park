@@ -20,8 +20,8 @@ public class UC17Controller {
     }
 
     @GetMapping("/tickets/{id}/simulacao")
-    public TicketPriceSimulationResponseDTO simular(@PathVariable Integer id,
-            @RequestParam String saida) {
-        return service.simular(id, saida);
+    public TicketPriceSimulationResponseDTO simulate(@PathVariable Integer id,
+            @RequestParam("saida") String exitTimeText) {
+        return service.simulate(id, exitTimeText);
     }
 }

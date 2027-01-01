@@ -24,8 +24,8 @@ public class VehicleService {
 
     @Transactional
     public VehicleResponseDTO register(VehicleRequestDTO request) {
-        if (vehicleRepository.existsByLicensePlate(request.getPlaca())) {
-            throw new LicensePlateAlreadyRegisteredException(request.getPlaca());
+        if (vehicleRepository.existsByLicensePlate(request.getLicensePlate())) {
+            throw new LicensePlateAlreadyRegisteredException(request.getLicensePlate());
         }
 
         VehicleModel saved = vehicleRepository.save(request.toEntity());
@@ -46,9 +46,9 @@ public class VehicleService {
     @Transactional
     public VehicleResponseDTO update(Integer id, VehicleUpdateRequestDTO request) {
         VehicleModel vehicle = findActiveEntity(id);
-        vehicle.setModel(request.getModelo());
-        vehicle.setColor(request.getCor());
-        vehicle.setType(request.getTipo());
+        vehicle.setModel(request.getModel());
+        vehicle.setColor(request.getColor());
+        vehicle.setType(request.getType());
         return VehicleResponseDTO.fromEntity(vehicle);
     }
 

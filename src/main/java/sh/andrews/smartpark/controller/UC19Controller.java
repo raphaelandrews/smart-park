@@ -19,7 +19,7 @@ public class UC19Controller {
     }
 
     @GetMapping("/tipos-vaga/{id}/disponibilidade")
-    public ParkingSpaceAvailabilityResponseDTO consultar(@PathVariable Integer id) {
-        return service.consultar(id);
+    public ParkingSpaceAvailabilityResponseDTO find(@PathVariable Integer id) {
+        return service.find(id);
     }
 }

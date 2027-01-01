@@ -24,7 +24,7 @@ public class UC16Service {
     }
 
     @Transactional(readOnly = true)
-    public TicketSummaryResponseDTO consultar(Integer id) {
+    public TicketSummaryResponseDTO find(Integer id) {
         TicketModel ticket = ticketRepository.findByTicketIdAndActiveTrue(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Ticket " + id + " não encontrado."));

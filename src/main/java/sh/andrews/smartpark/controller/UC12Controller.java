@@ -32,7 +32,7 @@ public class UC12Controller {
             @RequestBody @Valid TicketRequestDTO request) {
         TicketResponseDTO created = service.createTicket(request);
         return ResponseEntity
-                .created(URI.create("/usecases/uc12/tickets/" + created.getTicketID()))
+                .created(URI.create("/usecases/uc12/tickets/" + created.getTicketId()))
                 .body(created);
     }
 
@@ -47,7 +47,7 @@ public class UC12Controller {
             @RequestBody @Valid PaymentRequestDTO request) {
         PaymentResponseDTO created = service.createPayment(request);
         return ResponseEntity
-                .created(URI.create("/usecases/uc12/pagamentos/" + created.getPagamentoID()))
+                .created(URI.create("/usecases/uc12/pagamentos/" + created.getPaymentId()))
                 .body(created);
     }
 

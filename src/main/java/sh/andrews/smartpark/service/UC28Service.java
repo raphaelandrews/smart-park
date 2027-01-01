@@ -37,13 +37,13 @@ public class UC28Service {
     }
 
     @Transactional
-    public TicketResponseDTO entradaAutomatica(AutomaticEntryRequestDTO request) {
-        VehicleModel vehicle = support.lockActiveVehicle(request.getVeiculoID());
-        support.lockActiveTariff(request.getTarifaID());
-        ParkingSpaceTypeModel type = support.lockActiveType(request.getTipoVagaID());
+    public TicketResponseDTO automaticEntry(AutomaticEntryRequestDTO request) {
+        VehicleModel vehicle = support.lockActiveVehicle(request.getVehicleId());
+        support.lockActiveTariff(request.getTariffId());
+        ParkingSpaceTypeModel type = support.lockActiveType(request.getParkingSpaceTypeId());
 
         if (Boolean.TRUE.equals(type.getRequiresCredential())
-                && !Boolean.TRUE.equals(request.getCredencialApresentada())) {
+                && !Boolean.TRUE.equals(request.getCredentialPresented())) {
             throw new BusinessRuleException(
                     "Este tipo de vaga exige a apresentação de credencial.");
         }
@@ -76,13 +76,13 @@ public class UC28Service {
                 .lockActiveSpaceForAssignment(selected.getParkingSpaceId());
 
         TicketRequestDTO ticketRequest = new TicketRequestDTO();
-        ticketRequest.setVeiculoID(request.getVeiculoID());
-        ticketRequest.setVagaID(lockedSpace.getParkingSpaceId());
-        ticketRequest.setTarifaID(request.getTarifaID());
-        ticketRequest.setDataHoraEntrada(request.getDataHoraEntrada() == null
+        ticketRequest.setVehicleId(request.getVehicleId());
+        ticketRequest.setParkingSpaceId(lockedSpace.getParkingSpaceId());
+        ticketRequest.setTariffId(request.getTariffId());
+        ticketRequest.setEntryTime(request.getEntryTime() == null
                 ? support.now()
-                : request.getDataHoraEntrada());
-        ticketRequest.setAtivo(true);
+                : request.getEntryTime());
+        ticketRequest.setActive(true);
 
         return ticketService.register(ticketRequest);
     }

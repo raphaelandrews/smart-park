@@ -1,5 +1,7 @@
 package sh.andrews.smartpark.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.Getter;
@@ -13,5 +15,6 @@ public class TicketTransferRequestDTO {
 
     @NotNull(message = "A vaga de destino é obrigatória")
     @Positive(message = "O ID da vaga de destino deve ser positivo")
-    private Integer vagaDestinoID;
+    @JsonProperty("vagaDestinoID")
+    private Integer destinationParkingSpaceId;
 }

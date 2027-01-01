@@ -23,8 +23,8 @@ public class UC06Controller {
     }
 
     @GetMapping("/tipos-vaga/por-credencial")
-    public Page<ParkingSpaceTypeResponseDTO> consultar(@RequestParam String exige,
+    public Page<ParkingSpaceTypeResponseDTO> find(@RequestParam("exige") String requiresCredentialValue,
             @ParameterObject @PageableDefault(size = 10) Pageable pageable) {
-        return service.consultar(exige, pageable);
+        return service.find(requiresCredentialValue, pageable);
     }
 }

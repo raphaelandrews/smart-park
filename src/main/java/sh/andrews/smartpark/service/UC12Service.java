@@ -43,13 +43,13 @@ public class UC12Service {
 
     @Transactional
     public TicketResponseDTO createTicket(TicketRequestDTO request) {
-        LocalDateTime entryTime = request.getDataHoraEntrada() == null
+        LocalDateTime entryTime = request.getEntryTime() == null
                 ? support.now()
-                : request.getDataHoraEntrada();
-        request.setDataHoraEntrada(entryTime);
+                : request.getEntryTime();
+        request.setEntryTime(entryTime);
 
-        if (request.getDataHoraSaida() != null
-                && request.getDataHoraSaida().isBefore(entryTime)) {
+        if (request.getExitTime() != null
+                && request.getExitTime().isBefore(entryTime)) {
             throw new BusinessRuleException(
                     "A saída do ticket não pode ser anterior à entrada.");
         }
@@ -63,10 +63,10 @@ public class UC12Service {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Ticket " + id + " não encontrado."));
 
-        LocalDateTime entryTime = request.getDataHoraEntrada() == null
+        LocalDateTime entryTime = request.getEntryTime() == null
                 ? ticket.getEntryTime()
-                : request.getDataHoraEntrada();
-        LocalDateTime exitTime = request.getDataHoraSaida();
+                : request.getEntryTime();
+        LocalDateTime exitTime = request.getExitTime();
 
         if (exitTime != null && exitTime.isBefore(entryTime)) {
             throw new BusinessRuleException(
@@ -89,18 +89,18 @@ public class UC12Service {
 
     @Transactional
     public PaymentResponseDTO createPayment(PaymentRequestDTO request) {
-        if (request.getTicketID() == null) {
+        if (request.getTicketId() == null) {
             throw new InvalidRequestException("O ticket é obrigatório.");
         }
 
-        TicketModel ticket = ticketRepository.findByTicketIdAndActiveTrue(request.getTicketID())
+        TicketModel ticket = ticketRepository.findByTicketIdAndActiveTrue(request.getTicketId())
                 .orElseThrow(() -> new ResourceNotFoundException(
-                        "Ticket " + request.getTicketID() + " não encontrado."));
+                        "Ticket " + request.getTicketId() + " não encontrado."));
 
-        LocalDateTime paymentDateTime = request.getDataHoraPagamento() == null
+        LocalDateTime paymentDateTime = request.getPaymentDateTime() == null
                 ? support.now()
-                : request.getDataHoraPagamento();
-        request.setDataHoraPagamento(paymentDateTime);
+                : request.getPaymentDateTime();
+        request.setPaymentDateTime(paymentDateTime);
 
         validatePaymentTime(ticket, paymentDateTime);
 
@@ -114,15 +114,15 @@ public class UC12Service {
                         "Pagamento " + id + " não encontrado."));
 
         TicketModel ticket = payment.getTicket();
-        if (request.getTicketID() != null) {
-            ticket = ticketRepository.findByTicketIdAndActiveTrue(request.getTicketID())
+        if (request.getTicketId() != null) {
+            ticket = ticketRepository.findByTicketIdAndActiveTrue(request.getTicketId())
                     .orElseThrow(() -> new ResourceNotFoundException(
-                            "Ticket " + request.getTicketID() + " não encontrado."));
+                            "Ticket " + request.getTicketId() + " não encontrado."));
         }
 
-        LocalDateTime paymentDateTime = request.getDataHoraPagamento() == null
+        LocalDateTime paymentDateTime = request.getPaymentDateTime() == null
                 ? payment.getPaymentDateTime()
-                : request.getDataHoraPagamento();
+                : request.getPaymentDateTime();
 
         validatePaymentTime(ticket, paymentDateTime);
 

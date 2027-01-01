@@ -1,5 +1,7 @@
 package sh.andrews.smartpark.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -8,6 +10,8 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class ParkingSpaceBlockRequestDTO {
-    private Boolean bloqueada;
-    private String motivoBloqueio;
+    @JsonProperty("bloqueada")
+    private Boolean blocked;
+    @JsonProperty("motivoBloqueio")
+    private String blockingReason;
 }

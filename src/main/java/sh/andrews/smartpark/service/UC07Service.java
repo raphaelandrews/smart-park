@@ -21,24 +21,24 @@ public class UC07Service {
     }
 
     @Transactional(readOnly = true)
-    public Page<VehicleResponseDTO> consultar(String trecho, Pageable pageable) {
-        String normalizado = trecho.trim();
+    public Page<VehicleResponseDTO> find(String fragment, Pageable pageable) {
+        String normalized = fragment.trim();
 
-        if (normalizado.length() < 2 || normalizado.length() > 50) {
+        if (normalized.length() < 2 || normalized.length() > 50) {
             throw new InvalidRequestException(
                     "O trecho do modelo deve ter entre 2 e 50 caracteres.");
         }
 
-        String escapado = normalizado.replace("!", "!!");
-        escapado = escapado.replace("%", "!%");
-        escapado = escapado.replace("_", "!_");
+        String escaped = normalized.replace("!", "!!");
+        escaped = escaped.replace("%", "!%");
+        escaped = escaped.replace("_", "!_");
 
         Pageable ordem = PageRequest.of(
                 pageable.getPageNumber(),
                 pageable.getPageSize(),
                 Sort.by("model", "vehicleId"));
 
-        return repository.searchActiveByModel(escapado, ordem)
+        return repository.searchActiveByModel(escaped, ordem)
                 .map(VehicleResponseDTO::fromEntity);
     }
 }

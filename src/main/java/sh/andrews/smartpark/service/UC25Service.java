@@ -29,24 +29,24 @@ public class UC25Service {
     }
 
     @Transactional(readOnly = true)
-    public DailyPaymentSummaryResponseDTO consultar(LocalDate dataInicial, LocalDate dataFinal) {
-        if (dataInicial.isAfter(dataFinal)) {
+    public DailyPaymentSummaryResponseDTO find(LocalDate initialDate, LocalDate finalDate) {
+        if (initialDate.isAfter(finalDate)) {
             throw new InvalidRequestException(
                     "A data inicial deve ser anterior ou igual à data final.");
         }
 
-        long days = ChronoUnit.DAYS.between(dataInicial, dataFinal) + 1;
+        long days = ChronoUnit.DAYS.between(initialDate, finalDate) + 1;
         if (days > 31) {
             throw new InvalidRequestException("O período máximo é de 31 dias.");
         }
 
         Map<LocalDate, DailyTotal> totalsByDay = new LinkedHashMap<>();
-        for (LocalDate day = dataInicial; !day.isAfter(dataFinal); day = day.plusDays(1)) {
+        for (LocalDate day = initialDate; !day.isAfter(finalDate); day = day.plusDays(1)) {
             totalsByDay.put(day, new DailyTotal());
         }
 
-        LocalDateTime start = dataInicial.atStartOfDay();
-        LocalDateTime end = dataFinal.plusDays(1).atStartOfDay();
+        LocalDateTime start = initialDate.atStartOfDay();
+        LocalDateTime end = finalDate.plusDays(1).atStartOfDay();
         List<PaymentModel> payments = repository
                 .findByActiveTrueAndPaymentDateTimeGreaterThanEqualAndPaymentDateTimeLessThanOrderByPaymentDateTimeAsc(
                         start, end);

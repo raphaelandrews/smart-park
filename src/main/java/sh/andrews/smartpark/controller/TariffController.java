@@ -41,7 +41,7 @@ public class TariffController {
     public ResponseEntity<TariffResponseDTO> create(@RequestBody @Valid TariffRequestDTO request) {
         TariffResponseDTO created = service.register(request);
         return ResponseEntity
-                .created(URI.create("/tarifas/" + created.getTarifaID()))
+                .created(URI.create("/tarifas/" + created.getTariffId()))
                 .body(created);
     }
 

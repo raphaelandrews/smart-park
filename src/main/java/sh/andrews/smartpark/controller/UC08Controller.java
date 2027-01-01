@@ -23,9 +23,9 @@ public class UC08Controller {
     }
 
     @GetMapping("/tarifas/por-tolerancia")
-    public Page<TariffResponseDTO> consultar(@RequestParam Integer minutosMin,
-            @RequestParam Integer minutosMax,
+    public Page<TariffResponseDTO> find(@RequestParam("minutosMin") Integer minimumMinutes,
+            @RequestParam("minutosMax") Integer maximumMinutes,
             @ParameterObject @PageableDefault(size = 10) Pageable pageable) {
-        return service.consultar(minutosMin, minutosMax, pageable);
+        return service.find(minimumMinutes, maximumMinutes, pageable);
     }
 }

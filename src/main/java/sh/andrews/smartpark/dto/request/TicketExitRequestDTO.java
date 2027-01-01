@@ -1,5 +1,7 @@
 package sh.andrews.smartpark.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.time.LocalDateTime;
 
 import jakarta.validation.constraints.NotNull;
@@ -13,5 +15,6 @@ import lombok.Setter;
 public class TicketExitRequestDTO {
 
     @NotNull(message = "A data e hora de saída é obrigatória")
-    private LocalDateTime dataHoraSaida;
+    @JsonProperty("dataHoraSaida")
+    private LocalDateTime exitTime;
 }

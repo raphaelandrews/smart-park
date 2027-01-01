@@ -36,20 +36,20 @@ public class PaymentService {
 
     @Transactional
     public PaymentResponseDTO register(PaymentRequestDTO request) {
-        if (request.getTicketID() == null) {
+        if (request.getTicketId() == null) {
             throw new InvalidRequestException("O ticket é obrigatório.");
         }
-        if (request.getValor() == null) {
+        if (request.getAmount() == null) {
             throw new InvalidRequestException("O valor do pagamento é obrigatório.");
         }
 
-        TicketModel ticket = findActiveTicket(request.getTicketID());
+        TicketModel ticket = findActiveTicket(request.getTicketId());
         if (paymentRepository.existsByTicket_TicketId(ticket.getTicketId())) {
             throw new DuplicateResourceException("pagamento", "ticket", ticket.getTicketId());
         }
 
-        if (request.getDataHoraPagamento() == null) {
-            request.setDataHoraPagamento(LocalDateTime.now(clock).withNano(0));
+        if (request.getPaymentDateTime() == null) {
+            request.setPaymentDateTime(LocalDateTime.now(clock).withNano(0));
         }
 
         PaymentModel saved = paymentRepository.save(request.toEntity(ticket));
@@ -72,8 +72,8 @@ public class PaymentService {
         PaymentModel payment = findActiveEntity(id);
 
         TicketModel ticket = payment.getTicket();
-        if (request.getTicketID() != null) {
-            ticket = findActiveTicket(request.getTicketID());
+        if (request.getTicketId() != null) {
+            ticket = findActiveTicket(request.getTicketId());
         }
 
         if (!payment.getTicket().getTicketId().equals(ticket.getTicketId())
@@ -81,11 +81,11 @@ public class PaymentService {
             throw new DuplicateResourceException("pagamento", "ticket", ticket.getTicketId());
         }
 
-        BigDecimal amount = request.getValor() != null
-                ? request.getValor()
+        BigDecimal amount = request.getAmount() != null
+                ? request.getAmount()
                 : payment.getAmount();
-        LocalDateTime dateTime = request.getDataHoraPagamento() != null
-                ? request.getDataHoraPagamento()
+        LocalDateTime dateTime = request.getPaymentDateTime() != null
+                ? request.getPaymentDateTime()
                 : payment.getPaymentDateTime();
 
         payment.setTicket(ticket);

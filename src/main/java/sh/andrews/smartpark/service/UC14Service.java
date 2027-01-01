@@ -34,22 +34,22 @@ public class UC14Service {
 
     @Transactional
     public TicketResponseDTO createTicket(TicketRequestDTO request) {
-        if (request.getVeiculoID() == null || request.getTarifaID() == null) {
+        if (request.getVehicleId() == null || request.getTariffId() == null) {
             throw new InvalidRequestException("O veículo e a tarifa são obrigatórios.");
         }
 
-        VehicleModel vehicle = support.lockActiveVehicle(request.getVeiculoID());
-        support.lockActiveTariff(request.getTarifaID());
-        ParkingSpaceModel space = request.getVagaID() == null
+        VehicleModel vehicle = support.lockActiveVehicle(request.getVehicleId());
+        support.lockActiveTariff(request.getTariffId());
+        ParkingSpaceModel space = request.getParkingSpaceId() == null
                 ? null
-                : support.lockActiveSpaceForAssignment(request.getVagaID());
+                : support.lockActiveSpaceForAssignment(request.getParkingSpaceId());
 
-        LocalDateTime entryTime = request.getDataHoraEntrada() == null
+        LocalDateTime entryTime = request.getEntryTime() == null
                 ? support.now()
-                : request.getDataHoraEntrada();
-        request.setDataHoraEntrada(entryTime);
-        LocalDateTime exitTime = request.getDataHoraSaida();
-        Boolean active = request.getAtivo() == null ? true : request.getAtivo();
+                : request.getEntryTime();
+        request.setEntryTime(entryTime);
+        LocalDateTime exitTime = request.getExitTime();
+        Boolean active = request.getActive() == null ? true : request.getActive();
 
         support.validateTimeSequence(entryTime, exitTime);
 
@@ -70,25 +70,25 @@ public class UC14Service {
                         "Ticket " + id + " não encontrado."));
 
         VehicleModel vehicle = ticket.getVehicle();
-        if (request.getVeiculoID() != null) {
-            vehicle = support.lockActiveVehicle(request.getVeiculoID());
+        if (request.getVehicleId() != null) {
+            vehicle = support.lockActiveVehicle(request.getVehicleId());
         }
 
         TariffModel tariff = ticket.getTariff();
-        if (request.getTarifaID() != null) {
-            tariff = support.lockActiveTariff(request.getTarifaID());
+        if (request.getTariffId() != null) {
+            tariff = support.lockActiveTariff(request.getTariffId());
         }
 
         ParkingSpaceModel space = ticket.getParkingSpace();
-        if (request.getVagaID() != null) {
-            space = support.lockActiveSpaceForAssignment(request.getVagaID());
+        if (request.getParkingSpaceId() != null) {
+            space = support.lockActiveSpaceForAssignment(request.getParkingSpaceId());
         }
 
-        LocalDateTime entryTime = request.getDataHoraEntrada() == null
+        LocalDateTime entryTime = request.getEntryTime() == null
                 ? ticket.getEntryTime()
-                : request.getDataHoraEntrada();
-        LocalDateTime exitTime = request.getDataHoraSaida();
-        Boolean active = request.getAtivo() == null ? ticket.getActive() : request.getAtivo();
+                : request.getEntryTime();
+        LocalDateTime exitTime = request.getExitTime();
+        Boolean active = request.getActive() == null ? ticket.getActive() : request.getActive();
 
         support.validateTimeSequence(entryTime, exitTime);
 

@@ -23,9 +23,9 @@ public class UC11Service {
     }
 
     @Transactional(readOnly = true)
-    public Page<PaymentResponseDTO> consultar(LocalDateTime inicio, LocalDateTime fim,
+    public Page<PaymentResponseDTO> find(LocalDateTime start, LocalDateTime end,
             Pageable pageable) {
-        if (!inicio.isBefore(fim)) {
+        if (!start.isBefore(end)) {
             throw new InvalidRequestException("O início deve ser anterior ao fim.");
         }
 
@@ -36,7 +36,7 @@ public class UC11Service {
 
         return repository
                 .findByActiveTrueAndPaymentDateTimeGreaterThanEqualAndPaymentDateTimeLessThan(
-                        inicio, fim, ordem)
+                        start, end, ordem)
                 .map(PaymentResponseDTO::fromEntity);
     }
 }

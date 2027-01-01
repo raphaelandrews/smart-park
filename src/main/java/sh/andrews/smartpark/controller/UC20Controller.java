@@ -19,8 +19,8 @@ public class UC20Controller {
     }
 
     @DeleteMapping("/tarifas/{id}")
-    public ResponseEntity<Void> inativar(@PathVariable Integer id) {
-        service.inativar(id);
+    public ResponseEntity<Void> deactivate(@PathVariable Integer id) {
+        service.deactivate(id);
         return ResponseEntity.noContent().build();
     }
 }

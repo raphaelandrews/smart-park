@@ -23,7 +23,7 @@ public class UC13Service {
     }
 
     @Transactional(readOnly = true)
-    public List<VehicleTypeTotalResponseDTO> consultar() {
+    public List<VehicleTypeTotalResponseDTO> find() {
         Map<VehicleType, Long> totals = new HashMap<>();
         for (TotalByType row : repository.totalByVehicleType()) {
             totals.put(row.getVehicleType(), row.getTotal());

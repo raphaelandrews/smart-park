@@ -24,11 +24,11 @@ public class UC28Controller {
     }
 
     @PostMapping("/tickets/entrada-automatica")
-    public ResponseEntity<TicketResponseDTO> entradaAutomatica(
+    public ResponseEntity<TicketResponseDTO> automaticEntry(
             @RequestBody @Valid AutomaticEntryRequestDTO request) {
-        TicketResponseDTO created = service.entradaAutomatica(request);
+        TicketResponseDTO created = service.automaticEntry(request);
         return ResponseEntity
-                .created(URI.create("/usecases/uc28/tickets/" + created.getTicketID()))
+                .created(URI.create("/usecases/uc28/tickets/" + created.getTicketId()))
                 .body(created);
     }
 }

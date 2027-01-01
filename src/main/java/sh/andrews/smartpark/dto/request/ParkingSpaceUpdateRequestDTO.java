@@ -1,5 +1,7 @@
 package sh.andrews.smartpark.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
@@ -16,11 +18,14 @@ public class ParkingSpaceUpdateRequestDTO {
 
     @NotNull(message = "O tipo da vaga é obrigatório")
     @Positive(message = "O ID do tipo da vaga deve ser positivo")
-    private Integer tipoVagaID;
+    @JsonProperty("tipoVagaID")
+    private Integer parkingSpaceTypeId;
 
     @NotNull(message = "Informe se a vaga está bloqueada")
-    private Boolean bloqueada;
+    @JsonProperty("bloqueada")
+    private Boolean blocked;
 
     @Size(max = 255, message = "O motivo do bloqueio deve ter no máximo 255 caracteres")
-    private String motivoBloqueio;
+    @JsonProperty("motivoBloqueio")
+    private String blockingReason;
 }
